@@ -46,6 +46,17 @@ img{max-width:100%;height:auto;display:block}
 .btn svg{width:17px;height:17px;flex:none}
 .btn.main{background:var(--orange);color:var(--on)}
 .btn.main:hover{background:var(--orange2)}
+/* Botão dividido: o principal baixa o formato padrão; a seta abre os outros formatos do SO */
+.split{display:inline-flex}
+.split.has{gap:1px}
+.split.has #dl-main{border-radius:8px 0 0 8px}
+.btn.opts{padding:0 14px;border-radius:0 8px 8px 0;cursor:pointer}
+.btn.opts[hidden]{display:none}
+.menu{position:fixed;inset:auto;margin:0;min-width:220px;padding:6px;background:var(--panel);border:1px solid var(--line2);border-radius:8px;box-shadow:0 14px 36px rgb(0 0 0 / 50%);color:var(--ink)}
+.menu a{display:grid;gap:2px;padding:10px 12px;border-radius:6px;color:var(--ink);text-decoration:none;text-align:left}
+.menu a:hover,.menu a:focus-visible{background:var(--line);outline:none}
+.menu b{font-weight:600;font-size:15px}
+.menu span{font:500 12px var(--mono);color:var(--muted)}
 .btn.ghost{border-color:var(--line2);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--muted)}
 
@@ -158,7 +169,7 @@ footer .sp{margin-left:auto}
 @media (max-width:1180px){.tab span{display:none}.now{display:block}}
 @media (max-width:860px){.stack,.local,.pains>li,.pains>li:nth-child(even){grid-template-columns:minmax(0,1fr)}.lart{min-height:200px}.pains>li:nth-child(even) .ptxt{order:0}.links .hide{display:none}}
 @media (max-width:720px){.tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:16px;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;min-width:128px}}
-@media (max-width:600px){.phead{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.phead .mascot{width:220px}.phead h2{max-width:none}.nav .wrap{gap:12px}.links{gap:14px}.facts,.tools{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}}
+@media (max-width:600px){.phead{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.phead .mascot{width:220px}.phead h2{max-width:none}.nav .wrap{gap:12px}.links{gap:14px}.facts,.tools{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}.split{display:flex;width:100%}.btn.opts{width:auto;flex:none}}
 </style>
 </head>
 <body>
@@ -184,7 +195,8 @@ footer .sp{margin-left:auto}
     <h1 id="hero-title" aria-label="A crew of agents that fixes bugs, ships features, reviews PRs, writes tests and merges PRs."><span class="a" data-t="heroA" aria-hidden="true">A crew of agents that</span><span class="b" aria-hidden="true"><span id="rot">fixes bugs</span><span class="cur"></span></span></h1>
       <p class="lead" data-t="heroLead">Backlog stuck and PRs waiting for review? Bosun's agents take the tickets, write the code, review it and merge it on their own.</p>
       <div class="cta">
-        <a class="btn main" id="dl-main" href="#download"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span id="dl-main-label">Download</span></a>
+        <div class="split" id="dl-split"><a class="btn main" id="dl-main" href="#download"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span id="dl-main-label">Download</span></a><button class="btn main opts" id="dl-opts" type="button" popovertarget="dl-menu" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div>
+        <div class="menu" id="dl-menu" popover></div>
       </div>
       <p class="alt" id="alt"></p>
 
@@ -275,7 +287,7 @@ footer .sp{margin-left:auto}
   const OS = [
     { id: "mac", name: "macOS", file: ".dmg · Apple silicon", asset: "Bosun-mac-arm64.dmg" },
     { id: "win", name: "Windows", file: ".exe · x64", asset: "Bosun-windows-x64.exe" },
-    { id: "linux", name: "Linux", file: ".AppImage · x64", asset: "Bosun-linux-x86_64.AppImage" },
+    { id: "linux", name: "Linux", file: ".AppImage · x64", asset: "Bosun-linux-x86_64.AppImage", more: [["appimage", "Bosun-linux-x86_64.AppImage"], ["deb", "Bosun-linux-amd64.deb"]] },
   ];
   const MORE = [["macOS Intel (.dmg)", "Bosun-mac-x64.dmg"], ["Debian, Ubuntu (.deb)", "Bosun-linux-amd64.deb"]];
 
@@ -285,7 +297,8 @@ footer .sp{margin-left:auto}
       heroA: "A crew of agents that", heroAria: "A crew of agents that fixes bugs, ships features, reviews PRs, writes tests and merges PRs.",
       rot: ["fixes bugs", "ships features", "reviews PRs", "writes tests", "merges PRs"],
       heroLead: "Backlog stuck and PRs waiting for review? Bosun's agents take the tickets, write the code, review it and merge it on their own.",
-      heroAlso: "Also for", heroAll: "Available for", and: " and ",
+      heroAlso: "Also for", heroAll: "Available for", dlOpts: "Choose the format",
+      dlVar: { appimage: ["AppImage", "Any distribution · x64"], deb: [".deb", "Debian, Ubuntu · x64"] }, and: " and ",
       dlFor: (os) => `Download for ${os}`, dlAny: "Download", dlMore: "Other formats:",
       carLabel: "Product screens", tabsLabel: "Screens", of: (a, b) => `${a} of ${b}`,
       s: {
@@ -324,7 +337,8 @@ footer .sp{margin-left:auto}
       heroA: "Uma tripulação de agentes que", heroAria: "Uma tripulação de agentes que corrige bugs, entrega features, revisa PRs, escreve testes e faz o merge.",
       rot: ["corrige bugs", "entrega features", "revisa PRs", "escreve testes", "faz o merge"],
       heroLead: "Backlog parado e PRs esperando revisão? Os agentes do Bosun pegam as tarefas, escrevem o código, revisam e fazem o merge sozinhos.",
-      heroAlso: "Também para", heroAll: "Disponível para", and: " e ",
+      heroAlso: "Também para", heroAll: "Disponível para", dlOpts: "Escolher o formato",
+      dlVar: { appimage: ["AppImage", "Qualquer distribuição · x64"], deb: [".deb", "Debian, Ubuntu · x64"] }, and: " e ",
       dlFor: (os) => `Baixar para ${os}`, dlAny: "Baixar", dlMore: "Outros formatos:",
       carLabel: "Telas do produto", tabsLabel: "Telas", of: (a, b) => `${a} de ${b}`,
       s: {
@@ -423,6 +437,12 @@ footer .sp{margin-left:auto}
     $("dl-main").href = mine ? DL + mine.asset : "#download";
     $("dl-more").innerHTML = `${esc(t.dlMore)} ` + MORE.map(([n, f]) => `<a href="${DL + f}">${esc(n)}</a>`).join(" · ");
     $("dl-main-label").textContent = mine ? t.dlFor(mine.name) : t.dlAny;
+    const opts = mine?.more || [];
+    $("dl-split").classList.toggle("has", opts.length > 0);
+    $("dl-opts").hidden = !opts.length;
+    $("dl-opts").setAttribute("aria-label", t.dlOpts);
+    $("dl-menu").setAttribute("aria-label", t.dlOpts);
+    $("dl-menu").innerHTML = opts.map(([k, f]) => `<a href="${DL + f}"><b>${esc(t.dlVar[k][0])}</b><span>${esc(t.dlVar[k][1])}</span></a>`).join("");
     const others = mine ? OS.filter((o) => o !== mine) : OS;
     $("alt").innerHTML = `<span>${esc(mine ? t.heroAlso : t.heroAll)}</span>` + others.map((o) => `<a href="${DL + o.asset}">${osSvg(o.id)}${esc(o.name)}</a>`).join("");
     $("hero-title").setAttribute("aria-label", t.heroAria);
@@ -430,6 +450,19 @@ footer .sp{margin-left:auto}
     mark();
     restart();
   }
+
+  // Menu de formatos: popover (Esc e clique fora fecham sozinhos); abre sob o botão dividido e fecha ao rolar
+  const menu = $("dl-menu");
+  menu.addEventListener("beforetoggle", (e) => {
+    if (e.newState !== "open") return;
+    const r = $("dl-split").getBoundingClientRect();
+    menu.style.top = `${r.bottom + 6}px`;
+    menu.style.left = `${r.left}px`;
+    menu.style.minWidth = `${r.width}px`;
+  });
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.hidePopover(); });
+  addEventListener("scroll", () => menu.matches(":popover-open") && menu.hidePopover(), { passive: true });
+  addEventListener("resize", () => menu.matches(":popover-open") && menu.hidePopover());
 
   // Título: a segunda linha se escreve, segura e apaga, trocando o que os agentes fazem (com movimento reduzido, fica parada)
   const rot = $("rot");
