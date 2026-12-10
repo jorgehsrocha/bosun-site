@@ -26,4 +26,14 @@ A cada push na `main`, a Action `.github/workflows/deploy.yml` publica o site no
 
 Sem eles, a Action pula o deploy. O mesmo conteúdo também está no GitHub Pages, em https://jorgehsrocha.github.io/bosun-site/.
 
-O endereço dos instaladores fica na constante `RELEASES`, no script do `index.html`.
+## Instaladores
+
+Os botões de download baixam o arquivo direto de `https://releases.usebosun.dev/<arquivo>` (constante `DL` no script do `index.html`): o bucket R2 `buson-releases`, o mesmo do feed de atualização do app. O CI do app (`desktop-release`, a cada tag `v*`) grava ali cópias com nome fixo, sem a versão, para o link não mudar:
+
+| Arquivo | Sistema |
+|---|---|
+| `Bosun-mac-arm64.dmg` | macOS, Apple silicon |
+| `Bosun-mac-x64.dmg` | macOS, Intel |
+| `Bosun-windows-x64.exe` | Windows x64 |
+| `Bosun-linux-x86_64.AppImage` | Linux x64 |
+| `Bosun-linux-amd64.deb` | Debian, Ubuntu |
