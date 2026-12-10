@@ -1,6 +1,6 @@
 # Bosun — site
 
-Landing page do [Bosun](https://jorgehsrocha.github.io/bosun-site/), o app desktop em que um tech lead comanda uma tripulação de agentes de código (Claude Code, Codex e outros) da tarefa ao pull request mergeado.
+Landing page do [Bosun](https://bosun-site-93p.pages.dev), o app desktop em que um tech lead comanda uma tripulação de agentes de código (Claude Code, Codex e outros) da tarefa ao pull request mergeado.
 
 Página estática: HTML, CSS e JS num único `index.html`, sem build. Textos em inglês e português, com seletor de idioma.
 
@@ -19,7 +19,7 @@ Abra http://localhost:8080.
 
 ## Publicação
 
-A cada push na `main`, a Action `.github/workflows/deploy.yml` publica o site no Cloudflare Pages (projeto `bosun-site`, em https://bosun-site.pages.dev). Ela usa dois secrets do repositório:
+A cada push na `main`, a Action `.github/workflows/deploy.yml` publica o site no Cloudflare Pages (projeto `bosun-site`, em https://bosun-site-93p.pages.dev; o subdomínio sem sufixo já era de outra conta). Ela usa dois secrets do repositório:
 
 - `CLOUDFLARE_API_TOKEN`: token de API com a permissão **Account › Cloudflare Pages › Edit**.
 - `CLOUDFLARE_ACCOUNT_ID`: o ID da conta no Cloudflare.
