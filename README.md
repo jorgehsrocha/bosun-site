@@ -19,4 +19,11 @@ Abra http://localhost:8080.
 
 ## Publicação
 
-O site é servido pelo GitHub Pages a partir da branch `main`. O endereço dos instaladores fica na constante `RELEASES`, no script do `index.html`.
+A cada push na `main`, a Action `.github/workflows/deploy.yml` publica o site no Cloudflare Pages (projeto `bosun-site`, em https://bosun-site.pages.dev). Ela usa dois secrets do repositório:
+
+- `CLOUDFLARE_API_TOKEN`: token de API com a permissão **Account › Cloudflare Pages › Edit**.
+- `CLOUDFLARE_ACCOUNT_ID`: o ID da conta no Cloudflare.
+
+Sem eles, a Action pula o deploy. O mesmo conteúdo também está no GitHub Pages, em https://jorgehsrocha.github.io/bosun-site/.
+
+O endereço dos instaladores fica na constante `RELEASES`, no script do `index.html`.
