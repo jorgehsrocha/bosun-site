@@ -11,6 +11,8 @@ header{gap:24px;height:80px;border-bottom:1px solid var(--edge)}
 .brand b{color:var(--ink)}
 .button{background:#00796f;color:white;padding:10px 17px;border-radius:8px;display:inline-block}
 .button:hover{background:#00655c}
+.gh{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:inherit}
+.gh:hover{background:#e0eee9}
 main{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(220px,1fr);gap:10%;padding:75px 0}
 h1,h2{letter-spacing:-.035em;line-height:1.1;font-weight:560;text-wrap:balance}
 h1{font-size:clamp(40px,5vw,65px);margin:25px 0}
@@ -23,3 +25,4 @@ article .button{margin-top:20px}
 aside{display:flex;flex-direction:column;gap:17px;border-left:1px solid var(--edge);padding-left:28px;align-self:start}
 aside a{color:var(--text)}
 @media(max-width:760px){main{grid-template-columns:1fr;gap:50px;padding:42px 0}aside{border:0;padding:0}header{gap:12px;font-size:14px}.brand{font-size:18px}.brand img{width:27px;height:27px;margin-right:5px}.button{padding:9px 10px}section{gap:14px}h2{font-size:23px}}
+@media(max-width:360px){header{gap:6px}}
