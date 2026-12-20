@@ -1,582 +1,2862 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bosun — a crew of coding agents, from ticket to merged PR</title>
-<meta name="claude:search" content="Landing page for Bosun, a desktop app where a tech lead runs a crew of coding agents (Claude Code, Codex and others) from the team's tickets to merged pull requests. Cream and graphite page with a sailor illustration, orange buttons, an auto-playing carousel of real app screens, logos of supported agents and integrations (GitHub, GitLab, Bitbucket, Gitea, Jira, Linear) and download buttons for Linux, macOS and Windows. Product website, in English and Portuguese.">
-<meta name="description" content="Bosun turns your team's tickets into merged pull requests: put Claude Code, Codex or any of 16 coding agents on a task, each in its own worktree, then review and merge in one desktop app.">
-<link rel="canonical" href="https://usebosun.dev/">
-<!-- Card de compartilhamento (WhatsApp, Slack, LinkedIn, X): imagem 1200x630 com URL absoluta; a miniatura quadrada recorta o centro, onde fica o mascote -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Bosun">
-<meta property="og:url" content="https://usebosun.dev/">
-<meta property="og:title" content="Bosun — a crew of coding agents, from ticket to merged PR">
-<meta property="og:description" content="Your agents take the tickets, write the code, review it and merge the PR on their own. Claude Code, Codex and 14 more, in one desktop app for macOS, Windows and Linux.">
-<meta property="og:image" content="https://usebosun.dev/assets/og.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bosun's sailor mascot waving above the headline: A crew of coding agents, from ticket to merged PR.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<style>
-:root{
-  --bg:#faf6ec;--panel:#fffdf8;--line:#d5cfc2;--line2:#bbb6aa;
-  --ink:#171819;--ink2:#414140;--muted:#60605c;--orange:#ff641d;--orange2:#ff813f;--on:#131414;
-  --sans:"Geist",Arial,sans-serif;--mono:"JetBrains Mono",monospace;--dur:6s
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-::selection{background:color-mix(in srgb,var(--orange) 45%,transparent);color:#fff}
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,5vw,72px)}
-:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bosun — Do backlog à produção</title>
+    <meta
+      name="description"
+      content="Coordene dezenas de agentes em paralelo com o Bosun. Distribua tarefas, acompanhe a CI e revise mudanças antes de levá-las à produção. Para macOS, Windows e Linux."
+    />
+    <link rel="canonical" href="https://usebosun.dev/" />
+    <!-- Card de compartilhamento (WhatsApp, Slack, LinkedIn, X): imagem 1200x630 com URL absoluta; a miniatura quadrada recorta o centro, onde fica o Giro -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bosun" />
+    <meta property="og:url" content="https://usebosun.dev/" />
+    <meta property="og:title" content="Bosun — Do backlog à produção" />
+    <meta
+      property="og:description"
+      content="Coordene agentes de código em paralelo, agende tarefas e acompanhe testes, revisões e custos em um único app."
+    />
+    <meta property="og:image" content="https://usebosun.dev/assets/og.jpg?v=giro-plex" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Bosun Giro icon and wordmark. A crew of coding agents, from ticket to merged PR."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=giro-teal" />
+    <link rel="apple-touch-icon" href="assets/icon.png?v=giro-teal" />
+    <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "IBM Plex Sans";
+        src: url("assets/fonts/ibm-plex-sans.woff2") format("woff2");
+        font-weight: 100 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+        font-weight: 100 800;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 25px;
+      }
+      body {
+        margin: 0;
+        background: #f7f9f6;
+        color: #181b1b;
+        font:
+          16px/1.5 "IBM Plex Sans",
+          sans-serif;
+        --accent: #00796f;
+        --edge: #d6dedb;
+        font-kerning: normal;
+        -webkit-font-smoothing: antialiased;
+        --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      button,
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        font: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        transition: 0.18s;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #3e92dd;
+        outline-offset: 3px;
+      }
+      a:hover,
+      summary:hover {
+        color: #00655c;
+      }
+      .wrap {
+        width: min(1152px, 89%);
+        margin: auto;
+      }
+      header,
+      footer,
+      .row,
+      .brand,
+      nav,
+      .actions,
+      .logos,
+      .tools,
+      .titlebar,
+      .pair,
+      .keys {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .row,
+      .titlebar,
+      .pair {
+        justify-content: space-between;
+      }
+      header {
+        height: 80px;
+        border-bottom: 1px solid var(--edge);
+      }
+      .brand {
+        font: 700 21px var(--mono);
+        letter-spacing: -0.035em;
+        gap: 0;
+      }
+      .brand img {
+        width: 37px;
+        margin-right: 9px;
+      }
+      .brand b {
+        color: var(--accent);
+      }
+      nav {
+        gap: 30px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .ic,
+      .logo {
+        width: 1.16em;
+        height: 1.16em;
+        flex: none;
+      }
+      .ic {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .btn {
+        font-weight: 600;
+        letter-spacing: 0;
+        padding: 13px 21px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #ffffff;
+        box-shadow:
+          0 1px 3px #26130914,
+          inset 0 0 0 1px #58230621;
+      }
+      .btn:hover {
+        background: #00655c;
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+      .dark {
+        background: #202322;
+        color: white;
+        font-size: 14px;
+        padding: 9px 16px;
+        border-radius: 8px;
+      }
+      .dark:hover {
+        background: #383b39;
+        color: white;
+      }
+      .light {
+        color: #111617;
+        background: #ffffff;
+        border: 1px solid #cfdad7;
+        box-shadow: 0 1px 3px #2613090b;
+        padding: 12px 20px;
+      }
+      .light:hover {
+        background: white;
+      }
+      .hero {
+        text-align: center;
+        position: relative;
+        isolation: isolate;
+        padding-top: clamp(55px, 5.5vw, 100px);
+      }
+      .sea {
+        position: absolute;
+        z-index: -1;
+        width: 100%;
+        height: clamp(465px, 36vw, 620px);
+        left: 0;
+        top: 36px;
+        mask-image: linear-gradient(black 60%, transparent 99%);
+      }
+      h1,
+      h2 {
+        font-weight: 560;
+        line-height: 1.09;
+        letter-spacing: -0.033em;
+        text-wrap: balance;
+      }
+      .hero h1 {
+        font-size: clamp(3rem, 6.5vw, 6.5rem);
+        letter-spacing: -0.04em;
+      }
+      .hero > p:not(.hint) {
+        font-size: clamp(18px, 1.45vw, 21px);
+        line-height: 1.52;
+        margin: 22px auto 28px;
+        color: #4b504e;
+        max-width: 33em;
+        text-wrap: balance;
+      }
+      .actions {
+        gap: 12px;
+        justify-content: center;
+      }
+      .systems {
+        display: block;
+        color: #686a63;
+        font-size: 13px;
+        margin: 13px 0 0;
+      }
+      .window {
+        width: min(1130px, 80%);
+        margin: clamp(44px, 4vw, 85px) auto 0;
+        border-radius: 17px;
+        background: #111617;
+        color: #e6e9ea;
+        box-shadow:
+          0 0 0 6px #fff9,
+          0 0 0 7px #373a3420,
+          0 25px 54px -14px #27262452;
+        overflow: hidden;
+        text-align: left;
+        --line: #2c3536;
+        --muted: #a6aaae;
+        font-size: 14px;
+        letter-spacing: -0.012em;
+      }
+      .titlebar {
+        background: #191f20;
+        height: 46px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 19px;
+        font-size: 13px;
+        color: #c4c8ca;
+      }
+      .dots {
+        width: 64px;
+        display: flex;
+        gap: 7px;
+      }
+      .dots i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #ff655c;
+      }
+      .dots i + i {
+        background: #ffbe44;
+      }
+      .dots i:last-child {
+        background: #28cb58;
+      }
+      .tools {
+        gap: 10px;
+      }
+      .titlebar small {
+        font: 10px var(--mono);
+        color: #afb2b6;
+        letter-spacing: 0.08em;
+      }
+      .panes {
+        display: grid;
+        grid-template-columns: 24% 48% 28%;
+        min-height: 400px;
+      }
+      .side {
+        background: #0c1112;
+        padding: 16px 11px;
+        border-right: 1px solid var(--line);
+      }
+      .side strong {
+        display: block;
+        font-size: 18px;
+        padding: 0 9px;
+        letter-spacing: -0.04em;
+      }
+      .side strong b,
+      .orange {
+        color: #2dd4bf;
+      }
+      .label {
+        font: 11px var(--mono);
+        color: var(--muted);
+        letter-spacing: 0.09em;
+        margin: 24px 9px 10px;
+      }
+      .side button {
+        width: 100%;
+        display: flex;
+        gap: 11px;
+        text-align: left;
+        justify-content: start;
+        border-radius: 8px;
+        padding: 13px 10px;
+        color: #c8cacc;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .side button:hover,
+      .switch button:hover {
+        background: #202728;
+      }
+      .side button[aria-pressed="true"] {
+        background: #163432;
+        color: #ecfffa;
+        box-shadow: inset 0 0 0 1px #2dd4bf59;
+      }
+      .side small {
+        display: block;
+        font: 11px var(--mono);
+        color: #a6a9ac;
+        margin-top: 5px;
+      }
+      .pin {
+        height: 7px;
+        width: 7px;
+        border-radius: 50%;
+        background: #60d79b;
+        flex: none;
+      }
+      .side button:nth-of-type(2) .pin {
+        background: #f4af48;
+      }
+      .side button:last-child .pin {
+        background: #78b6fb;
+      }
+      .rail,
+      .switch {
+        height: 50px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 20px;
+        font-size: 13px;
+        font-weight: 520;
+      }
+      .rail .logo {
+        color: #fa9162;
+        width: 18px;
+        height: 18px;
+      }
+      .rail small {
+        margin-left: auto;
+        font: 11px var(--mono);
+        color: #abb0b2;
+      }
+      .thread {
+        padding: 20px 23px;
+      }
+      .ask {
+        margin-left: 8%;
+        background: #27292c;
+        padding: 13px 16px;
+        border-radius: 13px 13px 3px 13px;
+        line-height: 1.6;
+      }
+      .log {
+        color: #a9aeb4;
+        font-size: 12px;
+        margin: 22px 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .green,
+      .ok {
+        color: #69d49b;
+      }
+      .code {
+        font: 12px/1.9 var(--mono);
+        margin-top: 18px;
+        border: 1px solid #343638;
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .code div {
+        padding: 3px 13px;
+        overflow-wrap: anywhere;
+      }
+      .file {
+        color: #c5c9ce;
+        background: #1e2023;
+      }
+      .minus {
+        color: #ffafa3;
+        background: #372225;
+      }
+      .plus {
+        color: #a4ecc0;
+        background: #173027;
+      }
+      .inspector {
+        background: #191f20;
+        border-left: 1px solid var(--line);
+      }
+      .switch {
+        gap: 18px;
+      }
+      .switch button {
+        color: #a9abae;
+        height: 100%;
+        border-bottom: 2px solid transparent;
+      }
+      .switch button[aria-pressed="true"] {
+        color: white;
+        border-color: #2dd4bf;
+      }
+      #right {
+        padding: 19px;
+        font-size: 13px;
+      }
+      #right h3 {
+        font-size: 15px;
+        line-height: 1.4;
+        margin: 12px 0 17px;
+      }
+      .pair {
+        gap: 5px;
+        padding: 9px 0;
+        font-size: 13px;
+      }
+      .ok {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .ready {
+        margin-top: 14px;
+        background: #172a23;
+        border: 1px solid #335542;
+        color: #84deac;
+        text-align: center;
+        padding: 9px;
+        border-radius: 7px;
+      }
+      .sub {
+        color: #a3a7ab;
+        font-size: 12px;
+      }
+      .hint {
+        font-size: 13px;
+        color: #636760;
+        margin: 25px 15px 0;
+      }
+      .logos {
+        gap: 36px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 73px auto 95px;
+        color: #494d49;
+        letter-spacing: -0.018em;
+        font-size: 19px;
+        font-weight: 610;
+      }
+      .logos span,
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logos .logo {
+        width: 25px;
+        height: 25px;
+      }
+      .logos span:nth-child(4) {
+        padding-left: 36px;
+        border-left: 1px solid #c6c5bc;
+      }
+      .feature,
+      .faq {
+        padding: 95px 0;
+        display: grid;
+        grid-template-columns: 40% 52%;
+        align-items: center;
+        gap: 8%;
+        border-top: 1px solid var(--edge);
+      }
+      h2 {
+        font-size: clamp(2.625rem, 3.85vw, 3.75rem);
+      }
+      .feature h2 span {
+        display: block;
+      }
+      .feature p,
+      .end p {
+        font-size: 18px;
+        color: #555954;
+        margin: 22px 0 28px;
+        line-height: 1.6;
+        text-wrap: pretty;
+      }
+      .tag {
+        font: 500 12px/1.5 var(--mono);
+        letter-spacing: 0.05em;
+        color: #00655c;
+        margin-bottom: 21px;
+      }
+      .tag:before {
+        content: "";
+        width: 20px;
+        border-top: 2px solid #008c82;
+      }
+      .visual {
+        border-radius: 20px;
+        background: #dfebe6;
+        background-image: radial-gradient(#37462425 0.8px, transparent 0.8px);
+        background-size: 9px 9px;
+        padding: 8%;
+        overflow: hidden;
+      }
+      .browser {
+        background: white;
+        border: 1px solid #0001;
+        border-radius: 13px;
+        box-shadow: 0 13px 28px #16221118;
+        overflow: hidden;
+      }
+      .url {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px;
+        background: #202324;
+        color: #cbcfd2;
+        font: 12px var(--mono);
+      }
+      .url .dots i {
+        width: 9px;
+        height: 9px;
+      }
+      .store {
+        padding: 7% 9%;
+        color: #25372a;
+      }
+      .store strong {
+        font-size: 21px;
+        letter-spacing: -1px;
+      }
+      .store h3 {
+        font-size: clamp(26px, 2.4vw, 44px);
+        letter-spacing: -0.03em;
+        line-height: 1.07;
+        margin: 28px 0 8px;
+      }
+      .store small {
+        font-size: 14px;
+        color: #546254;
+      }
+      .store div {
+        margin-top: 25px;
+        font-size: 14px;
+        width: fit-content;
+        border: 1px solid #bac1b5;
+        padding: 6px 12px;
+        border-radius: 4px;
+        transition: 0.3s;
+      }
+      .changed .store div {
+        background: #204731;
+        color: #fff;
+        border-color: #204731;
+        border-radius: 9px;
+        padding: 12px 26px;
+        outline: 1px dashed #008c82;
+        outline-offset: 4px;
+      }
+      .control {
+        display: inline-flex;
+        border-radius: 11px;
+        padding: 4px;
+        border: 1px solid #dadad1;
+        background: #e6ecea;
+        gap: 3px;
+      }
+      .control button {
+        font-size: 14px;
+        font-weight: 550;
+        padding: 8px 15px;
+        border-radius: 7px;
+      }
+      .control [aria-pressed="true"] {
+        background: white;
+        box-shadow: 0 1px 5px #0002;
+      }
+      .night {
+        background: #111617;
+        color: #f1f5f4;
+      }
+      .night .feature {
+        grid-template-columns: 52% 40%;
+        border: 0;
+      }
+      .night .tag {
+        color: #2dd4bf;
+      }
+      .night p {
+        color: #c2c6c5;
+      }
+      .night .control {
+        background: #292b2d;
+        border-color: #3c3e40;
+      }
+      .night .control [aria-pressed="true"] {
+        background: #f9f6ed;
+        color: #151716;
+      }
+      .shot {
+        width: 100%;
+        display: block;
+        border-radius: 14px;
+        box-shadow: 0 16px 34px #0002;
+      }
+      .night .shot {
+        border: 1px solid #454646;
+      }
+      .chart {
+        background: #c4e9e1;
+        border-radius: 18px;
+        padding: 6%;
+      }
+      .faq {
+        align-items: start;
+      }
+      .faq h2 {
+        font-size: clamp(2.5rem, 3.6vw, 3.25rem);
+      }
+      details {
+        border-bottom: 1px solid var(--edge);
+        padding: 19px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: 550;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        letter-spacing: -0.01em;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "+";
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      details p {
+        margin: 12px 0;
+        color: #555a56;
+      }
+      .end {
+        text-align: center;
+        padding: 65px 20px 82px;
+        background: #e1eeea;
+      }
+      .end img {
+        filter: hue-rotate(145deg);
+        width: 170px;
+        margin-bottom: 15px;
+      }
+      .end h2 {
+        font-size: clamp(2.75rem, 4.25vw, 4rem);
+      }
+      footer {
+        padding: 25px 0;
+        font-size: 14px;
+      }
+      footer .brand {
+        font-size: 20px;
+      }
+      footer .brand img {
+        width: 30px;
+      }
+      @media (max-width: 1130px) {
+        .window {
+          width: 91%;
+        }
+        .panes {
+          grid-template-columns: 25% 46% 29%;
+        }
+        .side button,
+        .pair,
+        .window,
+        #right {
+          font-size: 12px;
+        }
+        .thread,
+        #right {
+          padding: 14px;
+        }
+        .rail small {
+          display: none;
+        }
+        .sea {
+          height: 480px;
+        }
+        .logos {
+          gap: 22px;
+        }
+        .logos span:nth-child(4) {
+          padding-left: 22px;
+        }
+        .feature {
+          gap: 5%;
+          grid-template-columns: 43% 52%;
+        }
+        .night .feature {
+          grid-template-columns: 52% 43%;
+        }
+      }
+      @media (max-width: 840px) {
+        nav {
+          display: none;
+        }
+        .sea {
+          top: 122px;
+          height: 380px;
+        }
+        .window {
+          margin-top: 105px;
+        }
+        .panes {
+          display: block;
+        }
+        .side {
+          display: flex;
+          gap: 6px;
+          overflow: auto;
+        }
+        .side strong,
+        .side .label {
+          display: none;
+        }
+        .side button {
+          width: auto;
+          flex: 1;
+          padding: 9px;
+          min-width: 0;
+          font-size: 12px;
+        }
+        .side small {
+          font-size: 10px;
+        }
+        .inspector {
+          border: 0;
+        }
+        .rail {
+          height: 42px;
+        }
+        .pair {
+          font-size: 14px;
+        }
+        .window {
+          font-size: 14px;
+        }
+        .feature,
+        .night .feature,
+        .faq {
+          grid-template-columns: 100%;
+          gap: 32px;
+          padding: 62px 0;
+        }
+        .night .shot {
+          order: 2;
+        }
+        .logos {
+          margin: 55px auto;
+          display: grid;
+          grid-template-columns: repeat(3, auto);
+          gap: 24px 32px;
+        }
+        .logos span:nth-child(4) {
+          border: none;
+          padding: 0;
+        }
+        .hero > p:not(.hint) {
+          max-width: 80%;
+        }
+        .feature p {
+          max-width: 560px;
+        }
+        .titlebar {
+          height: 40px;
+        }
+      }
+      @media (max-width: 600px) {
+        header {
+          height: 65px;
+        }
+        .brand {
+          font-size: 22px;
+        }
+        .brand img {
+          width: 31px;
+        }
+        .hero {
+          padding-top: 42px;
+        }
+        .hero h1 {
+          font-size: clamp(2.875rem, 13.5vw, 4.25rem);
+          margin: auto;
+        }
+        .hero h1 span {
+          display: block;
+        }
+        .hero > p:not(.hint) {
+          max-width: 92%;
+          font-size: 16px;
+          margin: 19px auto 22px;
+          line-height: 1.48;
+        }
+        .actions {
+          gap: 7px;
+        }
+        .actions .btn {
+          font-size: 14px;
+          padding: 12px 12px;
+        }
+        .actions .light {
+          padding: 11px;
+        }
+        .systems {
+          font-size: 12px;
+        }
+        .hero {
+          overflow: hidden;
+          padding-bottom: 42px;
+        }
+        .sea {
+          height: 215px;
+          top: 345px;
+          width: 100%;
+        }
+        .window {
+          margin-top: 102px;
+          border-radius: 12px;
+        }
+        .titlebar {
+          padding: 0 12px;
+          font-size: 11px;
+        }
+        .titlebar small {
+          font-size: 9px;
+        }
+        .dots {
+          width: 48px;
+          gap: 5px;
+        }
+        .dots i {
+          width: 8px;
+          height: 8px;
+        }
+        .side {
+          padding: 9px;
+          gap: 3px;
+        }
+        .side button {
+          flex-direction: column;
+          gap: 0;
+          text-align: center;
+          font-size: 11px;
+          padding: 8px 3px;
+        }
+        .side button small,
+        .side button .pin {
+          display: none;
+        }
+        .rail {
+          padding: 0 14px;
+        }
+        .thread {
+          font-size: 13px;
+        }
+        .code {
+          font-size: 11px;
+        }
+        .ask {
+          margin-left: 3%;
+        }
+        .logos {
+          margin: 10px auto 54px;
+          gap: 18px 22px;
+          font-size: 15px;
+          grid-template-columns: repeat(2, auto);
+        }
+        .logos .logo {
+          width: 21px;
+          height: 21px;
+        }
+        .feature p,
+        .end p {
+          font-size: 16px;
+        }
+        .feature h2,
+        .faq h2 {
+          font-size: clamp(2rem, 9.6vw, 2.625rem);
+        }
+        .feature,
+        .faq,
+        .night .feature {
+          padding: 48px 0;
+        }
+        .control button {
+          font-size: 13px;
+          padding: 9px 12px;
+        }
+        .visual,
+        .chart {
+          padding: 5%;
+        }
+        .store {
+          padding: 7%;
+        }
+        .end img {
+          width: 136px;
+        }
+        .url {
+          font-size: 10px;
+        }
+        .end {
+          padding: 48px 15px;
+        }
+        .end h2 {
+          font-size: 45px;
+        }
+        .store small {
+          display: block;
+        }
+        .hint {
+          font-size: 12px;
+        }
+        footer {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+      .anchor {
+        position: relative;
+        z-index: -1;
+      }
+      .sea {
+        top: calc(-1 * clamp(465px, 36vw, 620px) * 0.6 + 14px);
+      }
+      @media (min-width: 1131px) {
+        .sea {
+          top: calc(-1 * clamp(465px, 36vw, 620px) * 0.6 + 4px);
+        }
+      }
+      @media (max-width: 840px) {
+        .sea {
+          top: -178px;
+        }
+      }
+      @media (max-width: 600px) {
+        .sea {
+          top: -53px;
+        }
+        .window {
+          margin-top: 120px;
+        }
+      }
+      @media (max-width: 360px) {
+        .actions .btn {
+          padding-inline: 9px;
+          font-size: 13px;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
 
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 27px var(--sans);letter-spacing:-.04em}
-.brand img{border-radius:11px}
-.links{display:flex;align-items:center;gap:clamp(18px,3vw,42px);margin-left:auto;font-size:15px;font-weight:600}
-.links a{text-decoration:none}
-.links a:hover,footer a:hover,.alt a:hover{text-decoration:underline;text-underline-offset:5px}
-.links a[href="#download"]{order:1;border:1.5px solid;border-radius:7px;padding:8px 17px}
-.links a[href="#download"]:hover{background:var(--ink);color:var(--bg);text-decoration:none}
-.lang{display:flex;align-items:center}
-.lang button{background:none;border:none;padding:9px 6px;cursor:pointer;font:500 13px var(--mono);color:var(--muted)}
-.lang:before{content:"/";order:1;color:var(--line2)}
-#lang-pt{order:2}
-.lang button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline 2px var(--orange);text-underline-offset:5px}
+      .hero > p:not(.hint) {
+        max-width: min(32em, 56%);
+      }
+      nav {
+        gap: 25px;
+      }
+      .catalog {
+        margin: 65px auto 83px;
+      }
+      .catalog .logos {
+        margin: 0;
+        gap: clamp(18px, 2.1vw, 32px);
+        font-size: 18px;
+      }
+      .catalog .logos span:nth-child(5) {
+        border-left: 1px solid #c6c5bc;
+        padding-left: 28px;
+      }
+      #more {
+        font-size: 14px;
+        border: 1px solid #c9c9c1;
+        border-radius: 24px;
+        padding: 7px 14px;
+        font-weight: 600;
+        background: #ffffff;
+      }
+      #more:hover,
+      #more[aria-expanded="true"] {
+        background: #232626;
+        color: white;
+      }
+      #moreList {
+        margin: 32px auto 0;
+        max-width: 930px;
+        background: #e4efeb;
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .directory {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        font-size: 15px;
+      }
+      .directory span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .directory i {
+        font: 12px var(--mono);
+        text-align: center;
+        border: 1px solid #b7b7ae;
+        width: 18px;
+        border-radius: 5px;
+      }
+      #moreList p {
+        font-size: 14px;
+        color: #565c56;
+        margin-top: 24px;
+      }
+      .crew {
+        padding: 80px 0 90px;
+        text-align: center;
+        border-top: 1px solid var(--edge);
+      }
+      .crew .tag {
+        justify-content: center;
+      }
+      .crew .tag:after {
+        content: "";
+        width: 20px;
+        border-top: 2px solid var(--accent);
+      }
+      .crew p {
+        margin: 22px auto 40px;
+        max-width: 665px;
+        color: #535854;
+        font-size: 18px;
+        text-wrap: balance;
+      }
+      .studio {
+        display: grid;
+        grid-template-columns: 35% 1fr;
+        align-items: center;
+        text-align: left;
+        padding: 40px 6%;
+        background:
+          radial-gradient(#55504c20 1px, transparent 1px) 0 0/10px 10px,
+          #e0ebe7;
+        border-radius: 22px;
+        gap: 8%;
+      }
+      #routines {
+        display: grid;
+        gap: 14px;
+      }
+      #routines button {
+        padding: 18px;
+        justify-content: start;
+        background: #f7f9f6;
+        border: 1px solid #dad8ce;
+        border-radius: 12px;
+        text-align: left;
+        gap: 15px;
+        position: relative;
+        font-size: 17px;
+        font-weight: 610;
+        letter-spacing: -0.03em;
+      }
+      #routines button:hover {
+        border-color: #009b8e;
+      }
+      #routines button[aria-pressed="true"] {
+        background: #1f2223;
+        color: #fff;
+        box-shadow: 0 6px 14px #10111214;
+      }
+      #routines button[aria-pressed="true"]:after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        width: 24%;
+        border-top: 2px dashed #008c82;
+      }
+      #routines b {
+        color: #007268;
+        font: 14px var(--mono);
+      }
+      #routines [aria-pressed="true"] b {
+        color: #5eead4;
+      }
+      #routines small {
+        font-weight: 420;
+        font-size: 14px;
+        opacity: 0.8;
+        display: block;
+        margin-top: 3px;
+        letter-spacing: 0;
+      }
+      #thread {
+        background: #ffffff;
+        border: 1px solid #d9d7cf;
+        border-radius: 15px;
+        padding: 24px 26px;
+        box-shadow: 0 16px 30px #2f251311;
+        min-height: 365px;
+      }
+      #thread small,
+      .ci small {
+        font: 11px var(--mono);
+        letter-spacing: 0.055em;
+        opacity: 0.77;
+      }
+      .question {
+        padding: 11px 15px;
+        background: #e7f3f0;
+        border-radius: 11px 11px 2px 11px;
+        margin: 15px 0 17px 8%;
+        font-size: 15px;
+      }
+      .botMsg {
+        display: flex;
+        align-items: start;
+        gap: 12px;
+        margin: 13px 0;
+        color: #505452;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .botMsg b {
+        color: #121717;
+        margin-right: 5px;
+      }
+      .botMsg i {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 29px;
+        height: 29px;
+        font: 19px "IBM Plex Sans";
+        background: #ddede4;
+        color: #1e5546;
+        border-radius: 8px;
+      }
+      .botMsg:nth-child(4) i {
+        color: #924114;
+        background: #ffe0c3;
+      }
+      .botMsg:nth-child(5) i {
+        color: #503498;
+        background: #e8e1ff;
+      }
+      .outcomes,
+      .leaders {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        border-top: 1px solid var(--edge);
+        padding-top: 16px;
+        margin-top: 20px;
+        font-size: 13px;
+      }
+      .outcomes span:before,
+      .leaders span:before {
+        content: "";
+        display: inline-block;
+        background: #379168;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-right: 7px;
+      }
+      .try {
+        font-weight: 610;
+        font-size: 15px;
+      }
+      #guide {
+        font-size: 15px;
+        color: #5c5b52;
+        margin-top: 5px;
+      }
+      .visual {
+        padding: 6%;
+      }
+      .store {
+        padding: 6% 8%;
+      }
+      .store h3 {
+        margin: 17px 0 8px;
+      }
+      .store .target {
+        padding: 0;
+        border: 0;
+        position: relative;
+      }
+      #example {
+        border-radius: 7px;
+        padding: 9px 21px;
+        border: 1px solid #b9c6bb;
+        min-height: 39px;
+        outline: 1.5px dashed #008c82;
+        outline-offset: 4px;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+      #example:hover {
+        background: #edf6f1;
+      }
+      .pointer {
+        pointer-events: none;
+        position: absolute;
+        width: 27px;
+        right: -17px;
+        bottom: -15px;
+        filter: drop-shadow(0px 2px 2px #0002);
+      }
+      .editing .pointer {
+        display: none;
+      }
+      .editbar {
+        padding: 18px;
+        background: #202324;
+        color: white;
+        font-size: 13px;
+      }
+      .editbar .row button {
+        font-size: 12px;
+        color: #d7d9d8;
+      }
+      .editbar .row button:hover {
+        text-decoration: underline;
+      }
+      .editbar code,
+      .ciLog code {
+        font: 12px var(--mono);
+        color: #94ebe0;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: minmax(100px, 1fr) auto auto;
+        gap: 16px;
+        margin: 15px 0;
+        color: #cbcfcf;
+      }
+      .fields input,
+      .fields select,
+      .ci textarea {
+        display: block;
+        color: white;
+        border: 1px solid #484b4c;
+        border-radius: 6px;
+        font: 14px "IBM Plex Sans";
+        background: #141617;
+        padding: 8px;
+        width: 100%;
+        min-width: 0;
+        margin-top: 5px;
+        height: 38px;
+      }
+      .fields label {
+        min-width: 0;
+      }
+      .swatches {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 38px;
+        margin-top: 5px;
+      }
+      .swatches button {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1px solid #fff6;
+      }
+      .swatches [aria-pressed="true"] {
+        outline: 2px solid white;
+        outline-offset: 2px;
+      }
+      .demoBtn {
+        display: flex;
+        width: 100%;
+        background: #2dd4bf;
+        border-radius: 8px;
+        color: #151515;
+        font-size: 15px;
+        padding: 11px;
+        font-weight: 620;
+      }
+      .demoBtn:hover {
+        background: #5eead4;
+      }
+      .demoBtn:disabled {
+        color: #92ded4;
+        background: #20413c;
+        cursor: progress;
+      }
+      #snippet {
+        font: 13px/1.65 var(--mono);
+        color: #a4e1c5;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .ci {
+        padding: clamp(18px, 2.5vw, 38px);
+        border: 1px solid #434649;
+        border-radius: 18px;
+        background: radial-gradient(ellipse at top right, #243a39 0, transparent 60%), #1f2224;
+        box-shadow: 0 14px 34px #0003;
+      }
+      .ci h3 {
+        margin: 25px 0 20px;
+        font-size: clamp(25px, 2.25vw, 40px);
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+      .phase0 {
+        color: #ff9481;
+      }
+      .phase1 {
+        color: #ffbf83;
+      }
+      .phase2 {
+        color: #87e1ac;
+      }
+      .checklist {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .checklist span {
+        border-radius: 7px;
+        background: #121516;
+        padding: 9px 4px;
+        text-align: center;
+        flex: 1;
+        font-size: 14px;
+        font-weight: 550;
+      }
+      .ciLog {
+        padding: 15px 18px;
+        background: #131516;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #d4d8d6;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      #message {
+        margin-top: 6px;
+      }
+      .note {
+        font-size: 14px;
+        margin-top: 14px;
+        color: #e3e4e1;
+      }
+      .ci .demoBtn {
+        margin-top: 22px;
+      }
+      .ci textarea {
+        height: 85px;
+        resize: vertical;
+        margin-top: 12px;
+      }
+      .chart {
+        padding: 5%;
+        background: #ffffff;
+        border: 1px solid #cbd9d4;
+        box-shadow: 0 18px 32px #301b080c;
+      }
+      .chart .control {
+        width: 100%;
+      }
+      .chart .control button {
+        flex: 1;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr 0.8fr;
+        margin: 26px 0;
+        gap: 10px;
+        color: #66655f;
+        font-size: 14px;
+      }
+      .stats strong {
+        display: block;
+        font-variant-numeric: tabular-nums;
+        color: #1e2322;
+        font-size: clamp(23px, 2.12vw, 35px);
+        letter-spacing: -0.03em;
+        line-height: 1.45;
+        font-weight: 630;
+      }
+      .axis {
+        font-size: 13px;
+        color: #424741;
+        font-weight: 550;
+      }
+      .bars {
+        display: flex;
+        gap: 4%;
+        align-items: flex-end;
+        justify-content: space-between;
+        background: repeating-linear-gradient(0deg, transparent 0 35px, #dfe7e4 35px 36px);
+        background-position: 0 -24px;
+        padding-top: 12px;
+      }
+      .bars div {
+        text-align: center;
+        flex: 1;
+        font-size: 13px;
+      }
+      .bars b {
+        font-weight: 570;
+        font-variant-numeric: tabular-nums;
+      }
+      .bars i {
+        display: block;
+        border-radius: 5px 5px 1px 1px;
+        background: #293c38;
+        margin: 6px auto 5px;
+        width: 90%;
+      }
+      .bars i.peak {
+        background: repeating-linear-gradient(-45deg, #008c82 0 4px, #41cdb8 4px 6px);
+      }
+      .bars small {
+        font-size: 12px;
+        color: #595c55;
+      }
+      .leaders {
+        justify-content: space-between;
+      }
+      .leaders span:first-child:before {
+        background: #292d2c;
+      }
+      .leaders span + span:before {
+        background: #008c82;
+      }
+      .chart figcaption {
+        margin-top: 16px;
+        color: #6a675e;
+        font-size: 12px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes arrive {
+          from {
+            opacity: 0;
+            transform: translateY(7px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @keyframes bar {
+          from {
+            transform: scaleY(0.05);
+          }
+        }
+        @keyframes aim {
+          50% {
+            transform: translate(-5px, -4px);
+          }
+        }
+        .pointer {
+          animation: aim 1.7s ease 3;
+        }
+        .botMsg,
+        .outcomes,
+        .ciLog,
+        .editbar {
+          animation: arrive 0.3s ease both;
+        }
+        .botMsg:nth-child(4) {
+          animation-delay: 0.13s;
+        }
+        .botMsg:nth-child(5) {
+          animation-delay: 0.26s;
+        }
+        .outcomes {
+          animation-delay: 0.4s;
+        }
+        .bars i {
+          transform-origin: bottom;
+          animation: bar 0.45s ease both;
+        }
+      }
+      @media (max-width: 1100px) {
+        .catalog .logos {
+          font-size: 16px;
+          gap: 18px;
+        }
+        .catalog .logos span:nth-child(5) {
+          padding-left: 18px;
+        }
+        .studio {
+          padding: 25px 3%;
+          gap: 5%;
+          grid-template-columns: 36% 59%;
+        }
+        #routines button[aria-pressed="true"]:after {
+          width: 14%;
+        }
+        nav {
+          gap: 17px;
+        }
+        .stats {
+          font-size: 12px;
+        }
+        .stats strong {
+          font-size: 22px;
+        }
+      }
+      @media (max-width: 940px) {
+        .catalog .logos {
+          display: flex;
+          max-width: 580px;
+          justify-content: center;
+        }
+        .catalog .logos span:nth-child(5) {
+          border: 0;
+          padding-left: 0;
+        }
+        nav {
+          display: none;
+        }
+        #routines button {
+          font-size: 15px;
+          padding: 14px;
+          gap: 8px;
+        }
+        #routines small {
+          font-size: 12px;
+        }
+        .fields {
+          grid-template-columns: 1fr 1fr;
+        }
+        .fields label:first-child {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 840px) {
+        .hero > p:not(.hint) {
+          max-width: 80%;
+        }
+        .crew {
+          padding: 58px 0;
+        }
+        .catalog {
+          margin: 45px auto 60px;
+        }
+        .directory {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .studio {
+          display: block;
+          padding: 22px;
+        }
+        #routines {
+          display: flex;
+          gap: 6px;
+          margin-bottom: 14px;
+        }
+        #routines button {
+          flex: 1;
+          justify-content: center;
+          text-align: center;
+          line-height: 1.35;
+        }
+        #routines b,
+        #routines small,
+        #routines button:after {
+          display: none;
+        }
+        .night .ci {
+          order: 2;
+        }
+        .stats strong {
+          font-size: 27px;
+        }
+        #thread {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .hero > p:not(.hint) {
+          max-width: 92%;
+        }
+        .catalog {
+          margin-top: 5px;
+        }
+        .catalog .logos {
+          display: grid;
+          grid-template-columns: auto auto;
+          font-size: 15px;
+          gap: 18px 20px;
+        }
+        .catalog .logos span:nth-child(7) {
+          grid-column: 1/-1;
+          justify-self: center;
+        }
+        #moreList {
+          padding: 16px;
+        }
+        .directory {
+          font-size: 13px;
+          grid-template-columns: 1fr 1fr;
+          gap: 13px 7px;
+        }
+        .crew {
+          padding: 48px 0;
+        }
+        .crew h2 {
+          font-size: clamp(2rem, 9.6vw, 2.625rem);
+        }
+        .crew p {
+          font-size: 16px;
+          margin: 20px auto 27px;
+        }
+        .studio {
+          margin: 0 -6px;
+          padding: 12px;
+        }
+        #routines button {
+          font-size: 13px;
+          padding: 10px 4px;
+          border-radius: 8px;
+        }
+        #thread {
+          padding: 15px;
+        }
+        .question {
+          margin-left: 0;
+          font-size: 14px;
+        }
+        .botMsg {
+          font-size: 13px;
+          gap: 8px;
+        }
+        #thread small,
+        .ci small {
+          font-size: 10px;
+        }
+        .fields {
+          gap: 10px;
+        }
+        .editbar {
+          padding: 13px;
+        }
+        #metrics button {
+          font-size: 12px;
+          padding: 9px 5px;
+        }
+        .stats {
+          font-size: 11px;
+          gap: 5px;
+        }
+        .stats strong {
+          font-size: clamp(16px, 4.95vw, 23px);
+        }
+        .bars {
+          gap: 2%;
+        }
+        .bars div,
+        .bars small {
+          font-size: 11px;
+        }
+        .leaders {
+          font-size: 12px;
+        }
+        .chart {
+          padding: 14px;
+        }
+        .ci {
+          padding: 16px;
+        }
+        .checklist {
+          gap: 5px;
+        }
+        .checklist span {
+          font-size: 13px;
+        }
+      }
 
-.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:8px;font:700 16px var(--sans);text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background .15s,border-color .15s}
-.btn svg{width:17px;height:17px;flex:none}
-.btn.main{background:var(--orange);color:var(--on)}
-.btn.main:hover{background:var(--orange2)}
-/* Botão dividido: o principal baixa o formato padrão; a seta abre os outros formatos do SO */
-.split{display:inline-flex}
-.split.has{gap:1px}
-.split.has #dl-main{border-radius:8px 0 0 8px}
-.btn.opts{padding:0 14px;border-radius:0 8px 8px 0;cursor:pointer}
-.btn.opts[hidden]{display:none}
-.menu{position:fixed;inset:auto;margin:0;min-width:220px;padding:6px;background:var(--panel);border:1px solid var(--line2);border-radius:8px;box-shadow:0 14px 36px rgb(0 0 0 / 50%);color:var(--ink)}
-.menu a{display:grid;gap:2px;padding:10px 12px;border-radius:6px;color:var(--ink);text-decoration:none;text-align:left}
-.menu a:hover,.menu a:focus-visible{background:var(--line);outline:none}
-.menu b{font-weight:600;font-size:15px}
-.menu span{font:500 12px var(--mono);color:var(--muted)}
-
-.hero{display:grid;grid-template-columns:1.17fr 1fr;align-items:center;gap:4%;padding-block:clamp(52px,5.6vw,86px)}
-h1{margin:0;font-size:clamp(44px,6.15vw,87px);font-weight:800;letter-spacing:-.04em;line-height:1}
-h1 span{display:block}
-.stroke{position:relative;width:fit-content}
-.stroke svg{position:absolute;width:100%;left:0;top:96%;height:.18em;fill:var(--orange)}
-.lead{margin:32px 0 0;max-width:48ch;font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--ink2);text-wrap:pretty}
-.cta{margin-top:28px}
-.split{border:2px solid var(--ink);border-radius:10px;box-shadow:0 4px var(--ink);background:var(--ink)}
-.split:active{transform:translateY(2px);box-shadow:0 2px var(--ink)}
-.alt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:18px 0 0;font-size:14px;color:var(--muted)}
-.alt a{display:inline-flex;align-items:center;gap:6px;height:32px;color:var(--ink);text-decoration:none;font-weight:600}
-.alt svg{width:16px;height:16px;fill:currentColor}
-.art{position:relative;isolation:isolate}
-.art img{width:85%;margin:auto;transform:rotate(-5deg)}
-.sea{position:absolute;inset:-9% -5%;width:110%;height:118%;z-index:-1}
-.showcase,.end,footer{
-  --bg:#171819;--panel:#202123;--line:#38393a;--line2:#505152;
-  --ink:#faf6ec;--ink2:#e1ded7;--muted:#b9b8b2;
-  background:var(--bg);color:var(--ink)
-}
-.showcase{padding-block:36px clamp(48px,6vw,88px)}
-.frame{margin-top:20px;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel);aspect-ratio:1440/800}
-.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
-.slide img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:20px}
-.tab{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-self:start;text-align:left;cursor:pointer;padding-top:14px;color:var(--muted)}
-.tab::before,.tab i{content:"";position:absolute;top:0;left:0;height:2px;border-radius:4px}
-.tab::before{right:0;background:var(--line2)}
-.tab i{width:0;background:var(--orange)}
-.tab b{display:block;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink2)}
-.tab span{display:block;margin-top:4px;font-size:13px;line-height:1.45}
-.tab:hover b{color:var(--ink)}
-.tab[aria-selected=true] b{color:var(--ink)}
-.tab[aria-selected=true] i{width:100%}
-.car.play .tab[aria-selected=true] i{animation:fill var(--dur) linear forwards}
-.tab:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
-.now{display:none;margin:10px 0 0;color:var(--ink2);font-size:15px}
-
-.sec{padding-block:clamp(64px,9vw,128px);border-top:1px solid var(--line)}
-h2{margin:0;font-weight:800;font-size:clamp(2rem,4vw,3.5rem);line-height:1.06;letter-spacing:-.03em;text-wrap:balance;max-width:22ch;color:var(--ink)}
-.sec .intro{margin:16px 0 0;max-width:62ch;color:var(--ink2);font-size:17px}
-
-.stack{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start;grid-column:1/-1;margin-top:24px;border-top:2px solid;padding-top:36px}
-.grp h3{margin:0;font-weight:700;font-size:22px;color:var(--ink)}
-.grp p{margin:4px 0 0;font-size:14px;color:var(--muted)}
-.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
-.chips li{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:500}
-.chips svg{width:21px;height:21px;flex:none;fill:currentColor}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px;margin:20px 0 0;padding:0;list-style:none}
-.tools li{display:flex;align-items:center;gap:14px}
-.tools svg{width:24px;height:24px;flex:none;fill:var(--ink)}
-.tools b{display:block;font-weight:600;font-size:15px}
-.tools span{display:block;font-size:13px;color:var(--muted)}
-.mcp{margin:14px 0 0;font-size:14px;color:var(--muted)}
-
-.local{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);align-items:stretch}
-/* Mascote de joinha na coluna da esquerda, com a altura do bloco do título e dos fatos */
-.lart{position:relative;min-height:240px}
-.thumbs{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;transform:rotate(-3deg);transform-origin:30% 50%}
-.lbody h2{margin-bottom:clamp(28px,3.5vw,44px)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin:0;padding:0;list-style:none}
-.facts b{display:block;font-weight:600;font-size:clamp(1.0625rem,1.35vw,1.1875rem)}
-.facts span{display:block;margin-top:8px;color:var(--ink2);font-size:clamp(1.0625rem,1.4vw,1.125rem);line-height:1.6}
-
-
-.phead{display:grid;grid-template-columns:auto minmax(0,auto);justify-content:space-between;align-items:center;gap:clamp(20px,4vw,64px);margin-bottom:48px}
-.phead h2{max-width:none;font-size:clamp(2rem,4.3vw,4rem)}
-/* Uma frase por bloco: a quebra fica entre as frases, não no meio delas */
-#pains-title span{display:block}
-.mascot{display:block;order:1;width:clamp(140px,17vw,240px);height:auto}
-.pains{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.pains>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(36px,5vw,80px);align-items:center;padding-block:clamp(44px,6vw,88px);border-bottom:1px solid var(--line)}
-.pains>li:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.pains>li:nth-child(even) .ptxt{order:2}
-.pains .ptxt p{margin-top:18px}
-.pains figure{margin:0;border:1px solid var(--ink);border-radius:8px;overflow:hidden;background:#171819;box-shadow:0 10px 18px #21180218}
-.pains figure img{width:100%}
-.pains h3{margin:0;font-weight:600;font-size:clamp(1.625rem,2.6vw,2.25rem);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-.pains p{margin:0;max-width:50ch;font-size:clamp(1.0625rem,1.35vw,1.1875rem);line-height:1.6;color:var(--ink2)}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-#integrations .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px}
-#integrations .intro{margin:0}
-#pains{background:#f1ebde}
-.pains{counter-reset:feature}
-.ptxt:before{counter-increment:feature;content:counter(feature,decimal-leading-zero);display:block;margin-bottom:16px;font:700 16px var(--mono);color:#a43c09}
-.tags span{border:0;padding:0;font:500 13px var(--mono);white-space:normal}
-.tags span:before{content:"#";color:#a43c09}
-.facts li{border-top:2px solid;padding-top:14px}
-.end h2{color:var(--orange)}
-.end .wrap{text-align:center}
-.end h2,.end .intro{margin-inline:auto}
-.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:40px auto 0;max-width:980px;text-align:left}
-.os{display:grid;align-content:start;gap:18px;padding:22px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}
-.os.me{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 5%,var(--bg))}
-.osh{display:flex;align-items:center;gap:12px}
-.osh svg{width:26px;height:26px;flex:none;fill:var(--ink)}
-.osh b{font-weight:600;font-size:18px}
-.fmts{display:grid;gap:8px}
-.fmts a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:6px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;transition:border-color .15s,background .15s}
-.fmts a:hover{border-color:var(--orange)}
-.fmts svg{width:14px;height:14px;flex:none}
-.fmts span{margin-left:auto;font:500 12px var(--mono);color:var(--muted)}
-.os.me .fmts a:first-child{background:var(--orange);border-color:var(--orange);color:var(--on)}
-.os.me .fmts a:first-child:hover{background:var(--orange2);border-color:var(--orange2)}
-.os.me .fmts a:first-child span{color:rgb(0 0 0 / 62%)}
-
-footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
-footer .brand{font-size:15px;color:var(--ink)}
-footer .brand img{width:30px;height:30px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
-
-@keyframes fill{from{width:0}to{width:100%}}
-
-@keyframes underline{
-  from{clip-path:inset(0 100% 0 0)}
-  to{clip-path:inset(0)}
-}
-@keyframes salute{
-  0%{transform:translateY(10px) rotate(-9deg)}
-  48%{transform:translateY(-4px) rotate(-2deg)}
-  76%{transform:rotate(-6deg)}
-  100%{transform:rotate(-5deg)}
-}
-@keyframes download{
-  40%{transform:translateY(3px)}
-  75%{transform:translateY(-1px)}
-}
-@media(prefers-reduced-motion:no-preference){
-  .art img{animation:salute 850ms ease-in-out}
-  .stroke svg{animation:underline 460ms 180ms cubic-bezier(.25,.7,.3,1) backwards}
-  .btn.opts svg{transition:transform 180ms ease-out}
-  .cta:has(.menu:popover-open) .opts svg{transform:rotate(180deg)}
-  #dl-main:is(:hover,:focus-visible) svg,.fmts a:is(:hover,:focus-visible) svg{animation:download 360ms ease-out}
-}
-
-@media(max-width:1180px){
-  .tab span{display:none}
-  .now{display:block;min-height:3em}
-}
-@media(max-width:960px){
-  .stack,.local,.pains>li,.pains>li:nth-child(even){grid-template-columns:1fr}
-  .lart{min-height:180px}
-  .thumbs{object-position:center}
-  .pains>li:nth-child(even) .ptxt{order:0}
-  .dl{grid-template-columns:1fr;max-width:480px}
-  .tabs{grid-template-columns:repeat(3,1fr)}
-  .links{gap:16px}
-}
-@media(max-width:740px){
-  .nav .wrap{height:60px;gap:8px}
-  .brand{font-size:21px;gap:6px}
-  .brand img{width:32px;height:32px}
-  .links{gap:10px;font-size:13px}
-  .links .hide{display:none}
-  .links a[href="#download"]{padding:7px 10px}
-  .hero{grid-template-columns:1fr;text-align:center;justify-items:center;gap:36px;padding-block:42px 34px}
-  h1{font-size:clamp(38px,11vw,68px)}
-  .stroke{margin:auto}
-  .lead{margin:22px auto 0;font-size:16px}
-  .cta{margin-top:20px}
-  .alt{justify-content:center;gap:4px 10px}
-  .art{width:min(78%,310px)}
-  .showcase{padding-block:24px 36px}
-  .tabs{gap:12px}
-  .tab{padding-block:8px;align-self:stretch}
-  .tab b{font-size:13px}
-  #integrations .wrap,.phead,.facts{grid-template-columns:1fr;gap:22px}
-  .phead{justify-items:center;text-align:center}
-  .stack{margin-top:10px}
-  .tools li{gap:8px}
-  .btn{padding-inline:14px}
-}
-</style>
-</head>
-<body>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Bosun"><img src="assets/icon.png" alt="" width="40" height="40"><span>bosun</span></a>
-    <nav class="links" aria-label="Main">
-      <a class="hide" href="#product" data-t="navProduct">Product</a>
-      <a class="hide" href="#integrations" data-t="navIntegrations">Integrations</a>
-      <a href="#download" data-t="navDownload">Download</a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" id="lang-pt" data-lang="pt" aria-pressed="false">PT</button>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero wrap" aria-labelledby="hero-title">
-
-    <div>
-      <h1 id="hero-title"><span data-t="heroA">From ticket to</span>
-        <span class="stroke"><span data-t="heroB">merged PR.</span>
-          <svg viewBox="0 0 500 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12Q171 -7 466 6L498 12Q276 6 14 16Z"/></svg>
-        </span>
-      </h1>
-      <p class="lead" data-t="heroLead">Run Claude Code, Codex and other coding agents in parallel. Assign tickets, review changes and merge pull requests in one desktop app.</p>
-      <div class="cta">
-        <div class="split" id="dl-split"><a class="btn main" id="dl-main" href="#download"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span id="dl-main-label">Download</span></a><button class="btn main opts" id="dl-opts" type="button" popovertarget="dl-menu" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div>
-        <div class="menu" id="dl-menu" popover></div>
-      </div>
-      <p class="alt" id="alt"></p>
-
-    </div>
-    <div class="art" aria-hidden="true">
-      <svg class="sea" viewBox="0 0 560 410" fill="none">
-        <defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.25" fill="#f47733"/></pattern></defs>
-        <circle cx="296" cy="205" r="201" fill="url(#dots)"/>
-        <g stroke="currentColor" stroke-linecap="round" stroke-width="3.5">
-          <path d="M29 92q17 -4 28 10 3 -16 21 -22M83 54q12 0 18 8 4 -11 15 -13M445 40q14 -2 22 9 5 -14 20 -15"/>
-          <path d="M12 310h104m-85 13h107m287 -13h121m-98 13h75M75 349q12 9 24 0 12 9 24 0 12 9 24 0m254 7q12 9 24 0 12 9 24 0 12 9 24 0"/>
-        </g>
-      </svg>
-      <img src="assets/wave.webp" width="751" height="640" alt="" fetchpriority="high">
-    </div>
-  </section>
-
-  <section class="showcase" id="product">
-    <div class="car wrap" role="region" aria-roledescription="carousel" aria-label="Product screens">
-      <div class="tabs" id="tabs" role="tablist" aria-label="Screens"></div>
-      <p class="now" id="now" aria-live="polite"></p>
-      <div class="frame"><div class="track" id="track"></div></div>
-    </div>
-  </section>
-
-  <section class="sec" id="integrations" aria-labelledby="int-title">
-    <div class="wrap">
-      <h2 id="int-title" data-t="intTitle">Works with your agents and your stack.</h2>
-      <p class="intro" data-t="intLead">Bosun drives the agent CLIs on your machine, with your own logins and subscriptions, and works on the tasks and pull requests where your team already is.</p>
-      <div class="stack">
-        <div class="grp">
-          <h3 data-t="agentsH">Coding agents</h3>
-          <p data-t="agentsP">Pick one per session and run several at once.</p>
-          <ul class="chips" id="agents"></ul>
+      @media (min-width: 601px) and (max-width: 680px) {
+        .actions .btn {
+          padding-inline: 15px;
+        }
+      }
+      .headActions,
+      .langs,
+      .installer-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .langs {
+        gap: 0;
+        font: 500 13px var(--mono);
+      }
+      .langs button {
+        border-radius: 6px;
+        color: #526561;
+        padding: 8px;
+      }
+      .langs button:hover,
+      .langs button[aria-pressed="true"] {
+        color: #005b53;
+        background: #deede8;
+      }
+      .installers {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        max-width: 850px;
+        margin: auto;
+        justify-content: center;
+      }
+      .installers > div {
+        padding: 20px;
+        background: #f7f9f6;
+        border: 1px solid #bed6d0;
+        border-radius: 14px;
+        flex: 1 1 220px;
+        max-width: 310px;
+      }
+      .installers h3 {
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+      }
+      .installer-links {
+        justify-content: center;
+        gap: 8px;
+      }
+      .installer-links a {
+        font-size: 14px;
+        padding: 10px 13px;
+        border-radius: 8px;
+      }
+      .installers small {
+        display: block;
+        font: 12px var(--mono);
+        margin-top: 13px;
+        color: #48615d;
+      }
+      @media (max-width: 1050px) {
+        header nav {
+          display: none;
+        }
+      }
+      @media (max-width: 480px) {
+        .headActions {
+          gap: 7px;
+        }
+        .langs button {
+          padding: 8px 6px;
+        }
+        .headActions .dark {
+          font-size: 13px;
+          padding: 8px 10px;
+        }
+        .headActions svg {
+          display: none;
+        }
+      }
+      @media (max-width: 370px) {
+        .headActions .dark {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body id="inicio">
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="branch" viewBox="0 0 24 24">
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="6" r="3" />
+        <path d="M6 15V3m12 6q0 6-10 7" />
+      </symbol>
+    </svg>
+    <header id="top" class="wrap">
+      <a href="#inicio" class="brand"><img src="assets/icon.png?v=giro-teal" alt="" />bosun<b>_</b></a>
+      <nav>
+        <a href="#produto" data-en="Product">Produto</a><a href="#bots">Bots</a
+        ><a href="#interface" data-en="Visual editor">Editor visual</a><a href="#revisao" data-en="Review">Revisão</a
+        ><a href="#custos" data-en="Metrics">Métricas</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="headActions">
+        <div class="langs" role="group" aria-label="Idioma" data-label-en="Language">
+          <button id="lang-pt" lang="pt-BR" aria-label="Português" data-lang="pt">PT</button
+          ><button id="lang-en" lang="en" aria-label="English" data-lang="en">EN</button>
         </div>
-        <div class="grp">
-          <h3 data-t="toolsH">Code and tasks</h3>
-          <p data-t="toolsP">Connected per workspace, each with its own encrypted tokens.</p>
-          <ul class="tools" id="tools"></ul>
-          <p class="mcp" data-t="mcp">Plus any MCP server you add to a workspace.</p>
+        <a class="btn dark" href="#baixar"
+          >Download <svg class="ic"><use href="#download-icon" /></svg
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <h1 id="hero-title" data-en="From backlog">Do backlog <span data-en="to production.">à produção.</span></h1>
+        <p
+          data-en="Run dozens of agents in parallel. Assign tasks, track tests, and approve the changes that ship to production."
+        >
+          Coordene dezenas de agentes em paralelo. Distribua tarefas, acompanhe os testes e aprove as mudanças que vão para
+          produção.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#baixar" data-en="Download Bosun"
+            ><svg class="ic"><use href="#download-icon" /></svg>Baixar o Bosun</a
+          ><a class="btn light" href="#produto" data-en="Explore the app"
+            >Explorar o app <svg class="ic"><use href="#arrow" /></svg
+          ></a>
         </div>
-      </div>
-    </div>
-  </section>
+        <small class="systems">macOS &nbsp; · &nbsp; Windows &nbsp; · &nbsp; Linux</small>
+        <div id="product" class="anchor"><img class="sea" alt="" src="assets/sea.svg" /></div>
+        <div id="produto" class="window">
+          <div class="titlebar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <div class="tools">
+              <svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+              acme / storefront
+            </div>
+            <small>DEMO</small>
+          </div>
+          <div class="panes">
+            <div class="side">
+              <strong>bosun<b>_</b></strong>
+              <div class="label" data-en="SESSIONS   3">SESSÕES &nbsp; 3</div>
+              <button aria-pressed="true">
+                <i class="pin"></i><span data-en="Update checkout">Ajustar checkout<small>WEB-142 · Claude Code</small></span>
+              </button>
+              <button aria-pressed="false">
+                <i class="pin"></i><span data-en="Fix login">Corrigir login<small>WEB-139 · Codex</small></span>
+              </button>
+              <button aria-pressed="false">
+                <i class="pin"></i><span data-en="Test coupons">Testar cupons<small>WEB-128 · Claude Code</small></span>
+              </button>
+            </div>
+            <div id="conversation" aria-live="polite"></div>
+            <div class="inspector">
+              <div class="switch">
+                <button aria-pressed="true">Pull request</button><button aria-pressed="false" data-en="Files">Arquivos</button>
+              </div>
+              <div id="right" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <p class="hint" data-en="Demo with sample data. Select a session to see the changes.">
+          Demonstração com dados de exemplo. Selecione uma sessão para ver as alterações.
+        </p>
+      </section>
+      <section id="integrations" class="catalog wrap" aria-label="Integrações e agentes" data-label-en="Integrations and agents">
+        <div class="logos" id="agents">
+          <span
+            ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"
+              />
+            </svg>
+            Claude Code</span
+          ><span
+            ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"
+              />
+            </svg>
+            Codex</span
+          ><span
+            ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"
+              />
+            </svg>
+            Gemini CLI</span
+          >
+          <button id="more" aria-controls="moreList" aria-expanded="false" data-en="+13 agents">+13 agentes</button>
+          <span id="tools"
+            ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+            GitHub</span
+          ><span
+            ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"
+              />
+            </svg>
+            Linear</span
+          ><span
+            ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"
+              />
+            </svg>
+            Jira</span
+          >
+        </div>
+        <div id="moreList" hidden>
+          <div class="tag" data-en="16 SUPPORTED AGENTS">16 AGENTES COMPATÍVEIS</div>
+          <div class="directory">
+            <span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"
+                />
+              </svg>
+              Claude Code</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"
+                />
+              </svg>
+              Codex</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 24H2V0h20zM17 4.8H7v14.4h10z" />
+              </svg>
+              OpenCode</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"
+                />
+              </svg>
+              Gemini CLI</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"
+                />
+              </svg>
+              GitHub Copilot</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"
+                />
+              </svg>
+              Cursor</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M21.765.351C22.998.351 24 1.353 24 2.586S22.998 4.82 21.765 4.82h-1.974c-.15 0-.26-.12-.26-.26V2.586A2.237 2.237 0 0 1 21.765.35M9.41 13.388l8.447-8.377c.16-.16.07-.471-.14-.471h-4.55s-.1.02-.14.06l-9.099 9.029c-.14.14-.35.02-.35-.21V4.81c0-.15-.1-.27-.221-.27H.22c-.12 0-.22.12-.22.27v18.57c0 .15.1.27.22.27h3.137c.12 0 .22-.12.22-.27v-3.79c0-.08.03-.16.08-.21l2.826-2.796c.07-.07.16-.08.241-.03l7.546 5.551a8.9 8.9 0 0 0 4.018 1.493c.12.01.23-.11.23-.27V19.76c0-.14-.08-.25-.19-.26a5.8 5.8 0 0 1-2.355-.942l-6.533-4.73c-.14-.09-.15-.32-.03-.441"
+                />
+              </svg>
+              Kimi Code</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"
+                />
+              </svg>
+              Qwen Code</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="m23.365 13.556-1.442-2.895V8.994c0-2.764-2.218-5.002-4.954-5.002h-2.464c.178-.367.276-.779.276-1.213A2.77 2.77 0 0 0 12.018 0a2.77 2.77 0 0 0-2.763 2.779c0 .434.098.846.276 1.213H7.067c-2.736 0-4.954 2.238-4.954 5.002v1.667L.64 13.549c-.149.29-.149.636 0 .927l1.472 2.855v1.667C2.113 21.762 4.33 24 7.067 24h9.902c2.736 0 4.954-2.238 4.954-5.002V17.33l1.44-2.865c.143-.286.143-.622.002-.91m-12.854 2.36a2.27 2.27 0 0 1-2.261 2.273 2.27 2.27 0 0 1-2.261-2.273v-4.042A2.27 2.27 0 0 1 8.249 9.6a2.267 2.267 0 0 1 2.262 2.274zm7.285 0a2.27 2.27 0 0 1-2.26 2.273 2.27 2.27 0 0 1-2.262-2.273v-4.042A2.267 2.267 0 0 1 15.535 9.6a2.267 2.267 0 0 1 2.261 2.274z"
+                />
+              </svg>
+              Cline</span
+            ><span
+              ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"
+                />
+              </svg>
+              Mistral Vibe</span
+            ><span><i>G</i> goose</span><span><i>F</i> Factory Droid</span><span><i>J</i> Junie</span><span><i>A</i> Amp</span
+            ><span><i>G</i> Grok</span><span><i>K</i> Kilo Code</span>
+          </div>
+          <p
+            data-en="Keep your existing CLIs and subscriptions. Choose an agent for each session or run the same agent in several sessions at once."
+          >
+            Use as CLIs e assinaturas que você já tem. Escolha um agente por sessão e abra várias sessões com o mesmo agente.
+          </p>
+        </div>
+      </section>
 
-  <section class="sec" id="pains" aria-labelledby="pains-title">
-    <div class="wrap">
-      <div class="phead">
-        <h2 id="pains-title"><span>Orchestrate multiple agents.</span> <span>Turn complexity into productivity.</span></h2>
-        <img class="mascot" src="assets/conductor.webp" width="657" height="820" loading="lazy" alt="">
-      </div>
-      <ul class="pains" id="pains-list"></ul>
-    </div>
-  </section>
+      <section class="crew wrap" id="bots">
+        <div class="tag" data-en="BOTS AND AUTOMATIONS">BOTS E AUTOMAÇÕES</div>
+        <h2 data-en="Schedule the routine. Split the work.">Agende a rotina. Divida o&nbsp;trabalho.</h2>
+        <p
+          data-en="Schedule recurring tasks or bring bots into a group chat. They discuss the approach, split up tasks, and work in parallel."
+        >
+          Programe tarefas recorrentes ou reúna bots em uma conversa. Eles discutem a solução, dividem as tarefas e trabalham em
+          paralelo.
+        </p>
+        <div class="studio" id="pains">
+          <div id="routines">
+            <button aria-pressed="true">
+              <b>01</b
+              ><span data-en="Daily triage">Triagem diária<small data-en="Weekdays at 9 AM">Segunda a sexta, às 9h</small></span>
+            </button>
+            <button aria-pressed="false">
+              <b>02</b
+              ><span data-en="Group chat"
+                >Conversa em grupo<small data-en="Plan the new checkout">Planejar o novo checkout</small></span
+              >
+            </button>
+            <button aria-pressed="false">
+              <b>03</b
+              ><span data-en="PR review">Revisão de PRs<small data-en="Every day at 4 PM">Todos os dias, às 16h</small></span>
+            </button>
+          </div>
+          <div id="thread" aria-live="polite"></div>
+        </div>
+      </section>
 
-  <section class="sec" aria-labelledby="local-title">
-    <div class="wrap local">
-      <div class="lart"><img class="thumbs" src="assets/thumbs.webp" width="608" height="640" loading="lazy" alt=""></div>
-      <div class="lbody">
-        <h2 id="local-title" data-t="localTitle">Runs on your machine.</h2>
-        <ul class="facts" id="facts"></ul>
-      </div>
-    </div>
-  </section>
+      <section id="interface" class="feature wrap">
+        <div>
+          <div class="tag" data-en="VISUAL EDITOR">EDITOR VISUAL</div>
+          <h2 data-en="Your agent makes it."><span data-en="Point to a change.">Aponte na tela.</span> O agente ajusta.</h2>
+          <p
+            data-en="Select an element in the Bosun browser. Adjust the copy, color, or spacing and send the preview to your agent to update the code."
+          >
+            Selecione um elemento no navegador do Bosun e ajuste o texto, a cor ou o espaçamento. Envie a prévia ao agente para
+            ele aplicar a mudança no código.
+          </p>
+          <div class="try" data-en="Try it in the demo">Experimente no exemplo</div>
+          <div id="guide" aria-live="polite" data-en="Click “Pay” to open the editor.">
+            Clique em “Pagar” para abrir o editor.
+          </div>
+        </div>
+        <div class="visual" id="preview">
+          <div class="browser">
+            <div class="url">
+              <span class="dots"><i></i><i></i><i></i></span>localhost:5173/checkout
+            </div>
+            <div class="store">
+              <strong>flora.</strong>
+              <h3 data-en="Your order">Seu pedido</h3>
+              <small data-en="Garden kit · 3 pieces   /   $89.00">Kit jardim · 3 peças &nbsp; / &nbsp; R$ 89,00</small>
+              <div class="target">
+                <button id="example" aria-controls="editControls" aria-expanded="false" data-en="Pay">Pagar</button>
+                <svg class="pointer" aria-hidden="true" viewBox="0 0 29 33">
+                  <path d="M2 2l5 26 6-7 6 10 5-3-6-10 9-2Z" fill="#1a1c1c" stroke="white" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+            <div class="editbar" id="editControls" hidden>
+              <div class="row"><code>button.checkout</code><button id="reset" data-en="Start over ↺">Recomeçar ↺</button></div>
+              <div class="fields">
+                <label data-en="Text">Texto<input id="caption" maxlength="26" value="Finalizar compra" /></label>
+                <div data-en="Color">
+                  Cor
+                  <div class="swatches">
+                    <button aria-label="Verde" data-label-en="Green" aria-pressed="true" style="background: #204731"></button
+                    ><button aria-label="Azul" data-label-en="Blue" aria-pressed="false" style="background: #3644ae"></button
+                    ><button
+                      aria-label="Terracota"
+                      data-label-en="Terracotta"
+                      aria-pressed="false"
+                      style="background: #a13816"
+                    ></button>
+                  </div>
+                </div>
+                <label data-en="Padding"
+                  >Espaço<select id="pad">
+                    <option>8px</option>
+                    <option selected>12px</option>
+                    <option>16px</option>
+                  </select></label
+                >
+              </div>
+              <button class="demoBtn" id="apply" data-en="Send to agent">
+                Enviar ao agente <svg class="ic"><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <div id="editResult" class="editbar" hidden>
+              <div class="row">
+                <span class="ok" data-en="✓ Updated Checkout.tsx">✓ Checkout.tsx atualizado</span
+                ><button id="again" data-en="Try again ↺">Repetir ↺</button>
+              </div>
+              <pre id="snippet"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <section class="sec end" id="download" aria-labelledby="dl-title">
+      <section id="revisao" class="night">
+        <div class="feature wrap">
+          <div class="ci" id="shot">
+            <div class="row">
+              <strong class="tools"
+                ><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  />
+                </svg>
+                PR #248</strong
+              ><small>DEMO · CHECKOUT</small>
+            </div>
+            <div id="checks" aria-live="polite"></div>
+            <button class="demoBtn" id="feedback" data-en="Send feedback to agent">
+              Enviar feedback ao agente <svg class="ic"><use href="#arrow" /></svg>
+            </button>
+          </div>
+          <div>
+            <div class="tag" data-en="CI AND CODE REVIEW">CI E REVISÃO DE CÓDIGO</div>
+            <h2 data-en="Send the error to your agent.">
+              <span data-en="CI failed?">A CI falhou?</span> Envie o erro ao&nbsp;agente.
+            </h2>
+            <p
+              data-en="Send CI failures and review comments to the agent that made the change in one click. It already has the PR context. Track the fix and check the tests before merging."
+            >
+              Com um clique, envie as falhas da CI e os comentários de revisão ao agente que fez a alteração. Ele já tem o
+              contexto do PR. Acompanhe a correção e confira os testes antes do merge.
+            </p>
+            <div class="control" id="review">
+              <button aria-pressed="true" data-en="CI failure">Falha na CI</button
+              ><button aria-pressed="false" data-en="AI review">Revisão com IA</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <div class="wrap">
-      <h2 id="dl-title" data-t="dlTitle">Put your crew to work today.</h2>
-      <p class="intro" data-t="dlLead">Download Bosun, connect a repository and start an agent on your first ticket.</p>
-      <div class="dl" id="dl"></div>
-    </div>
-  </section>
-</main>
+      <section id="custos" class="feature wrap">
+        <div>
+          <div class="tag" data-en="DELIVERY METRICS">MÉTRICAS DE ENTREGA</div>
+          <h2 data-en="How does your team ship?">Como o&nbsp;time entrega?</h2>
+          <p
+            data-en="See individual contributions, PR review times, and activity by repository. Track token usage and estimated costs per agent, and set spending limits for bots."
+          >
+            Veja as contribuições de cada pessoa, o tempo de revisão dos PRs e a atividade por repositório. Acompanhe tokens e
+            custos estimados por agente e defina limites de gasto para os bots.
+          </p>
+          <a href="#limites" id="help" data-en="How are costs estimated?"
+            >Como funciona a estimativa? <svg class="ic"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <figure class="chart">
+          <div class="control" id="metrics">
+            <button aria-pressed="true" data-en="Agents">Agentes</button
+            ><button aria-pressed="false" data-en="People">Pessoas</button
+            ><button aria-pressed="false" data-en="Repositories">Repositórios</button>
+          </div>
+          <div id="plot" aria-live="polite"></div>
+          <figcaption data-en="Sample data · Last 7 days">Dados ilustrativos · Últimos 7 dias</figcaption>
+        </figure>
+      </section>
+      <section class="faq wrap" id="faq">
+        <h2 id="facts" data-en="Frequently asked questions.">Perguntas frequentes.</h2>
+        <div>
+          <details>
+            <summary data-en="Do I need to switch agents?">Preciso trocar de agente?</summary>
+            <p
+              data-en="Bosun uses the command-line tools already on your machine with your existing accounts and subscriptions. Choose an agent for each session."
+            >
+              O Bosun usa as ferramentas de linha de comando já instaladas na sua máquina, com os seus logins e assinaturas. Você
+              escolhe o agente de cada sessão.
+            </p>
+          </details>
+          <details>
+            <summary data-en="How do I keep tasks separate?">Como evito que uma tarefa interfira na outra?</summary>
+            <p
+              data-en="Each session runs in its own Git worktree. Test changes in parallel and review diffs before merging branches. Merge conflicts can still occur."
+            >
+              Cada sessão usa um worktree Git próprio. Assim você pode testar mudanças em paralelo e revisar os diffs antes de
+              integrar as branches. Ainda podem ocorrer conflitos no merge.
+            </p>
+          </details>
+          <details>
+            <summary data-en="Where is my code processed?">Onde meu código é processado?</summary>
+            <p
+              data-en="The app, database, and worktrees stay on your computer. Agents may send code and context to AI providers based on each tool’s settings."
+            >
+              O app, o banco de dados e os worktrees ficam no computador. Os agentes podem enviar código e contexto aos provedores
+              de IA conforme a configuração de cada ferramenta.
+            </p>
+          </details>
+          <details id="limites">
+            <summary data-en="How does Bosun estimate costs?">Como o Bosun estima os custos?</summary>
+            <p
+              data-en="The dashboard combines the usage data available for each session. Sessions without a dollar amount are excluded from the total. Check your provider’s account for final charges."
+            >
+              O painel reúne os dados de uso disponíveis por sessão. Sessões sem informação de custo em dólares ficam fora do
+              total. Confira a cobrança final na conta do provedor.
+            </p>
+          </details>
+          <details>
+            <summary data-en="Can I approve changes before merging?">Posso aprovar as mudanças antes do merge?</summary>
+            <p
+              data-en="Yes. Set the bot’s autonomy level and configure required checks and approvals. Review files and ask your agent for changes before merging."
+            >
+              Sim. Escolha o nível de autonomia do bot e configure as verificações e aprovações necessárias. Você pode revisar os
+              arquivos e pedir ajustes ao agente.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="end" id="baixar">
+        <img src="assets/thumbs.webp" alt="" />
+        <h2 id="dl-title" data-en="What’s your next task?">Qual é a próxima tarefa?</h2>
+        <p data-en="Connect a repository and start your first session.">Conecte um repositório e abra sua primeira sessão.</p>
+        <div id="download" class="installers">
+          <div>
+            <h3>macOS</h3>
+            <div class="installer-links">
+              <a class="btn" href="https://releases.usebosun.dev/Bosun-mac-arm64.dmg">Apple Silicon</a>
+              <a class="btn light" href="https://releases.usebosun.dev/Bosun-mac-x64.dmg">Intel</a>
+            </div>
+            <small>.dmg</small>
+          </div>
+          <div>
+            <h3>Windows</h3>
+            <div class="installer-links">
+              <a class="btn" href="https://releases.usebosun.dev/Bosun-windows-x64.exe">Windows x64</a>
+            </div>
+            <small>.exe</small>
+          </div>
+          <div>
+            <h3>Linux</h3>
+            <div class="installer-links">
+              <a class="btn" href="https://releases.usebosun.dev/Bosun-linux-x86_64.AppImage">AppImage</a>
+              <a class="btn light" href="https://releases.usebosun.dev/Bosun-linux-amd64.deb">.deb</a>
+            </div>
+            <small>x86_64</small>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#inicio"><img src="assets/icon.png?v=giro-teal" alt="" />bosun<b>_</b></a
+      ><a href="#inicio" data-en="Back to top ↑">Voltar ao topo ↑</a>
+    </footer>
+    <script>
+      function language() {
+        const query = new URL(location.href).searchParams.get("lang");
+        if (["pt", "en"].includes(query)) return query;
+        try {
+          const saved = localStorage.getItem("bosun-lang");
+          if (["pt", "en"].includes(saved)) return saved;
+        } catch {}
+        return navigator.language.startsWith("pt") ? "pt" : "en";
+      }
+      const lang = language();
+      const translate = (pt, en) => (lang === "en" ? en : pt);
+      document.documentElement.lang = translate("pt-BR", "en");
+      document.querySelectorAll(".langs button").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.lang === lang);
+        button.onclick = () => {
+          const next = button.dataset.lang;
+          if (next === lang) return;
+          const url = new URL(location.href);
+          try {
+            localStorage.setItem("bosun-lang", next);
+            url.searchParams.delete("lang");
+          } catch {
+            url.searchParams.set("lang", next);
+          }
+          if (url.href === location.href) location.reload();
+          else location.assign(url);
+        };
+      });
+      if (lang === "en") {
+        document.title = "Bosun — From backlog to production";
+        document.querySelectorAll("[data-en]").forEach((el) => {
+          const node = [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+          if (node) node.textContent = node.textContent.replace(node.textContent.trim(), el.dataset.en);
+        });
+        document.querySelectorAll("[data-label-en]").forEach((el) => el.setAttribute("aria-label", el.dataset.labelEn));
+        document.querySelector("#caption").value = "Place order";
+      }
 
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30"><span>bosun</span></a>
-    <a href="#product" data-t="navProduct">Product</a>
-    <a href="#download" data-t="navDownload">Download</a>
-  </div>
-</footer>
-
-<script>
-{
-  // Instaladores no bucket R2 do feed de update: o CI (desktop-release) grava a cada tag v* uma cópia com nome fixo,
-  // sem a versão, para o link não mudar a cada release.
-  const DL = "https://releases.usebosun.dev/";
-
-  // Logos: Simple Icons 16.36.0 (CC0); OpenAI da 13.21.0, a mesma de frontend/src/components/AgentLogo.tsx
-  const LOGO = {"github":"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12","gitlab":"m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z","bitbucket":"M.778 1.213a.768.768 0 00-.768.892l3.263 19.81c.084.5.515.868 1.022.873H19.95a.772.772 0 00.77-.646l3.27-20.03a.768.768 0 00-.768-.891zM14.52 15.53H9.522L8.17 8.466h7.561z","gitea":"M4.209 4.603c-.247 0-.525.02-.84.088-.333.07-1.28.283-2.054 1.027C-.403 7.25.035 9.685.089 10.052c.065.446.263 1.687 1.21 2.768 1.749 2.141 5.513 2.092 5.513 2.092s.462 1.103 1.168 2.119c.955 1.263 1.936 2.248 2.89 2.367 2.406 0 7.212-.004 7.212-.004s.458.004 1.08-.394c.535-.324 1.013-.893 1.013-.893s.492-.527 1.18-1.73c.21-.37.385-.729.538-1.068 0 0 2.107-4.471 2.107-8.823-.042-1.318-.367-1.55-.443-1.627-.156-.156-.366-.153-.366-.153s-4.475.252-6.792.306c-.508.011-1.012.023-1.512.027v4.474l-.634-.301c0-1.39-.004-4.17-.004-4.17-1.107.016-3.405-.084-3.405-.084s-5.399-.27-5.987-.324c-.187-.011-.401-.032-.648-.032zm.354 1.832h.111s.271 2.269.6 3.597C5.549 11.147 6.22 13 6.22 13s-.996-.119-1.641-.348c-.99-.324-1.409-.714-1.409-.714s-.73-.511-1.096-1.52C1.444 8.73 2.021 7.7 2.021 7.7s.32-.859 1.47-1.145c.395-.106.863-.12 1.072-.12zm8.33 2.554c.26.003.509.127.509.127l.868.422-.529 1.075a.686.686 0 0 0-.614.359.685.685 0 0 0 .072.756l-.939 1.924a.69.69 0 0 0-.66.527.687.687 0 0 0 .347.763.686.686 0 0 0 .867-.206.688.688 0 0 0-.069-.882l.916-1.874a.667.667 0 0 0 .237-.02.657.657 0 0 0 .271-.137 8.826 8.826 0 0 1 1.016.512.761.761 0 0 1 .286.282c.073.21-.073.569-.073.569-.087.29-.702 1.55-.702 1.55a.692.692 0 0 0-.676.477.681.681 0 1 0 1.157-.252c.073-.141.141-.282.214-.431.19-.397.515-1.16.515-1.16.035-.066.218-.394.103-.814-.095-.435-.48-.638-.48-.638-.467-.301-1.116-.58-1.116-.58s0-.156-.042-.27a.688.688 0 0 0-.148-.241l.516-1.062 2.89 1.401s.48.218.583.619c.073.282-.019.534-.069.657-.24.587-2.1 4.317-2.1 4.317s-.232.554-.748.588a1.065 1.065 0 0 1-.393-.045l-.202-.08-4.31-2.1s-.417-.218-.49-.596c-.083-.31.104-.691.104-.691l2.073-4.272s.183-.37.466-.497a.855.855 0 0 1 .35-.077z","jira":"M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z","linear":"M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z","claude":"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z","googlegemini":"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81","githubcopilot":"M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z","cursor":"M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23","qwen":"M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z","cline":"m23.365 13.556-1.442-2.895V8.994c0-2.764-2.218-5.002-4.954-5.002h-2.464c.178-.367.276-.779.276-1.213A2.77 2.77 0 0 0 12.018 0a2.77 2.77 0 0 0-2.763 2.779c0 .434.098.846.276 1.213H7.067c-2.736 0-4.954 2.238-4.954 5.002v1.667L.64 13.549c-.149.29-.149.636 0 .927l1.472 2.855v1.667C2.113 21.762 4.33 24 7.067 24h9.902c2.736 0 4.954-2.238 4.954-5.002V17.33l1.44-2.865c.143-.286.143-.622.002-.91m-12.854 2.36a2.27 2.27 0 0 1-2.261 2.273 2.27 2.27 0 0 1-2.261-2.273v-4.042A2.27 2.27 0 0 1 8.249 9.6a2.267 2.267 0 0 1 2.262 2.274zm7.285 0a2.27 2.27 0 0 1-2.26 2.273 2.27 2.27 0 0 1-2.262-2.273v-4.042A2.267 2.267 0 0 1 15.535 9.6a2.267 2.267 0 0 1 2.261 2.274z","mistralai":"M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z","kimi":"M21.765.351C22.998.351 24 1.353 24 2.586S22.998 4.82 21.765 4.82h-1.974c-.15 0-.26-.12-.26-.26V2.586A2.237 2.237 0 0 1 21.765.35M9.41 13.388l8.447-8.377c.16-.16.07-.471-.14-.471h-4.55s-.1.02-.14.06l-9.099 9.029c-.14.14-.35.02-.35-.21V4.81c0-.15-.1-.27-.221-.27H.22c-.12 0-.22.12-.22.27v18.57c0 .15.1.27.22.27h3.137c.12 0 .22-.12.22-.27v-3.79c0-.08.03-.16.08-.21l2.826-2.796c.07-.07.16-.08.241-.03l7.546 5.551a8.9 8.9 0 0 0 4.018 1.493c.12.01.23-.11.23-.27V19.76c0-.14-.08-.25-.19-.26a5.8 5.8 0 0 1-2.355-.942l-6.533-4.73c-.14-.09-.15-.32-.03-.441","opencode":"M22 24H2V0h20zM17 4.8H7v14.4h10z","openai":"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"};
-  const AGENTS = [["Claude Code", "claude"], ["Codex", "openai"], ["OpenCode", "opencode"], ["Gemini CLI", "googlegemini"], ["GitHub Copilot", "githubcopilot"], ["Cursor", "cursor"], ["Kimi Code", "kimi"], ["Qwen Code", "qwen"], ["Cline", "cline"], ["Mistral Vibe", "mistralai"], ["goose"], ["Factory Droid"], ["Junie"], ["Amp"], ["Grok"], ["Kilo Code"]];
-  const TOOLS = [["GitHub", "github", "t_gh"], ["GitLab", "gitlab", "t_gl"], ["Bitbucket", "bitbucket", "t_bb"], ["Gitea", "gitea", "t_gt"], ["Jira", "jira", "t_jira"], ["Linear", "linear", "t_lin"]];
-  const SLIDES = ["copilot", "dev", "tasks", "bots", "chat", "review"];
-  const PAIN_IMG = [["pain-ui.png", 686, 766], ["pain-auto.png", 1104, 480], ["pain-cost.png", 864, 583], ["pain-limit.png", 686, 389], ["pain-memory.png", 658, 611]];
-  // Ícones dos sistemas: Apple e Linux do Simple Icons 16.36.0 (CC0); Windows desenhado (a marca saiu do Simple Icons)
-  const OSI = {"mac":"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701","win":"M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z","linux":"M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"};
-  const osSvg = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${OSI[id]}"/></svg>`;
-  const OS = [
-    // files: [rótulo, detalhe, arquivo] na ordem dos botões do card; o primeiro é o padrão do botão do topo
-    { id: "mac", name: "macOS", asset: "Bosun-mac-arm64.dmg", files: [["Apple silicon", ".dmg", "Bosun-mac-arm64.dmg"], ["Intel", ".dmg", "Bosun-mac-x64.dmg"]] },
-    { id: "win", name: "Windows", asset: "Bosun-windows-x64.exe", files: [["x64", ".exe", "Bosun-windows-x64.exe"]] },
-    { id: "linux", name: "Linux", asset: "Bosun-linux-x86_64.AppImage", files: [["AppImage", "x64", "Bosun-linux-x86_64.AppImage"], [".deb", "Debian, Ubuntu", "Bosun-linux-amd64.deb"]], more: [["appimage", "Bosun-linux-x86_64.AppImage"], ["deb", "Bosun-linux-amd64.deb"]] },
-  ];
-  const DLI = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>`;
-
-  const T = {
-    en: {
-      navProduct: "Product", navIntegrations: "Integrations", navDownload: "Download",
-      heroA: "From ticket to", heroB: "merged PR.",
-      heroLead: "Run Claude Code, Codex and other coding agents in parallel. Assign tickets, review changes and merge pull requests in one desktop app.",
-      heroAlso: "Also for", heroAll: "Available for", dlOpts: "Choose the format",
-      dlVar: { appimage: ["AppImage", "Any distribution · x64"], deb: [".deb", "Debian, Ubuntu · x64"] }, and: " and ",
-      dlFor: (os) => `Download for ${os}`, dlAny: "Download",
-      carLabel: "Product screens", tabsLabel: "Screens", of: (a, b) => `${a} of ${b}`,
-      s: {
-        dev: ["Dozens of agents", "On dozens of tasks, all at the same time.", "Dev mode: agent sessions on the left, a finished session's conversation in the middle, its changed files and open pull request on the right"],
-        tasks: ["From ticket to merge", "Jira, Linear or GitHub: solve and merge in a few clicks.", "Tasks page with Jira tickets, their status, assignee and the pull request opened by an agent"],
-        review: ["AI code review", "Findings you edit before they reach GitHub.", "AI review of a pull request: verdict, findings with file and line, and side effects"],
-        bots: ["Autonomous bots", "They code, test and open the PR on their own.", "Bot editor with the Autonomous level selected, open a PR when done, verification commands and an option to let the bot merge"],
-        copilot: ["An effective copilot", "Say what needs doing and it does it end to end.", "Copilot home with the prompt box and shortcuts for sessions, tasks and pull requests"],
-        chat: ["Agent chat", "Bots discuss, split the work and run it alone.", "Group conversation: the person asks, three bots answer with their plans and the Copilot hands each one a session"],
-      },
-      intTitle: "Works with your agents and your stack.",
-      intLead: "Bosun drives the agent CLIs on your machine, with your own logins and subscriptions, and works on the tasks and pull requests where your team already is.",
-      agentsH: "Coding agents", agentsP: "Pick one per session and run several at once.", agentsLabel: "Supported coding agents",
-      toolsH: "Code and tasks", toolsP: "Connected per workspace, each with its own encrypted tokens.", toolsLabel: "Integrations",
-      t_gh: "Repos, pull requests and issues", t_gl: "Repos and merge requests", t_bb: "Repos and pull requests", t_gt: "Repos, pull requests and issues", t_jira: "Tasks", t_lin: "Tasks",
-      mcp: "Plus any MCP server you add to a workspace.",
-      localTitle: "Runs on your machine.",
-      facts: [["Your code stays local", "Agents work in git worktrees on your disk, one per session."], ["Your keys stay yours", "Tokens are encrypted on disk with your system keychain."], ["Your agents, your plans", "Bosun calls the CLIs you installed; usage goes to your own accounts."], ["No Bosun cloud", "The app and its database run on your computer and talk straight to your providers."]],
-      painsTitle: ["Orchestrate multiple agents.", "Turn complexity into productivity."],
-      pains: [
-        ["Fixing UI turned into back-and-forth with the agent?", "Point instead of describing: click an element in the built-in browser, annotate it, draw on the page or edit text, spacing and colors in place. The agent gets it all with a picture and applies it to the code.", ["Built-in browser", "Annotations", "Drawing", "Element editor"], "Built-in browser with the element editor open on a page button: text, spacing and typography, ready to send to the agent"],
-        ["Afraid to let AI work on its own?", "You set the leash: supervised, accepts edits or autonomous, with a dry run first. Comment on diff lines, hand failed checks and review comments back to the agent in one click, and merge only goes through with green checks, approval and no conflicts.", ["Autonomy levels", "Dry run", "Diff comments", "Check feedback", "Merge gate"], "Session with lint, tests and build passing, a button to send feedback to the agent and the merge button for the pull request"],
-        ["Agents are expensive and you find out at month's end?", "See each session's estimated cost while it runs, cost per agent, per task and per merged PR, and give every bot a budget per run and per month.", ["Cost per session", "Cost per agent", "Cost per merged PR", "Bot budget"], "Usage page with tokens consumed, estimated spend and a weekly chart of tokens and spend"],
-        ["Hit your plan's limit in the middle of a task?", "Track each account's usage live and switch accounts without losing anything: the conversation comes along and the agent picks up where it stopped.", ["Several accounts per agent", "Live usage", "Switch without losing context"], "Account switched in a session: the conversation came along, with the usage of the new account at the bottom"],
-        ["Explaining everything again in every new session?", "Bots keep a memory of what they learn, with your approval; skills become reusable recipes; and the technical plan stays saved on the task for the next session.", ["Bot memory", "Skills", "Plan saved on the task"], "Bot memory with what it learned about the repository: CI commands, labels, frozen folders and review rules"],
-      ],
-      dlTitle: "Put your crew to work today.",
-      dlLead: "Download Bosun, connect a repository and start an agent on your first ticket.",
-      metaDesc: "Bosun turns your team's tickets into merged pull requests: put Claude Code, Codex or any of 16 coding agents on a task, each in its own worktree, then review and merge in one desktop app.",
-      langLabel: "Language", navLabel: "Main",
-    },
-    pt: {
-      navProduct: "Produto", navIntegrations: "Integrações", navDownload: "Download",
-      heroA: "Da tarefa", heroB: "ao merge.",
-      heroLead: "Rode Claude Code, Codex e outros agentes de código em paralelo. Distribua tarefas, revise alterações e faça o merge dos PRs em um só app para desktop.",
-      heroAlso: "Também para", heroAll: "Disponível para", dlOpts: "Escolher o formato",
-      dlVar: { appimage: ["AppImage", "Qualquer distribuição · x64"], deb: [".deb", "Debian, Ubuntu · x64"] }, and: " e ",
-      dlFor: (os) => `Baixar para ${os}`, dlAny: "Baixar",
-      carLabel: "Telas do produto", tabsLabel: "Telas", of: (a, b) => `${a} de ${b}`,
-      s: {
-        dev: ["Dezenas de agentes", "Em dezenas de tarefas, todos ao mesmo tempo.", "Dev mode: sessões de agente à esquerda, a conversa de uma sessão concluída no meio e, à direita, os arquivos alterados e o pull request aberto"],
-        tasks: ["Da tarefa ao merge", "Jira, Linear ou GitHub: resolva e mergeie em poucos cliques.", "Página de tarefas com tickets do Jira, status, responsável e o pull request aberto por um agente"],
-        review: ["Revisão com IA", "Achados que você edita antes de irem ao GitHub.", "Revisão com IA de um pull request: veredito, achados com arquivo e linha, e efeitos colaterais"],
-        bots: ["Bots autônomos", "Editam, testam e abrem o PR sozinhos.", "Editor de bot com o nível Autônomo selecionado, abrir PR ao terminar, comandos de verificação e a opção de deixar o bot fazer merge"],
-        copilot: ["Um copiloto eficaz", "Diga o que deve ser feito e ele faz de ponta a ponta.", "Início do Copiloto com o campo de pedido e atalhos para sessões, tarefas e pull requests"],
-        chat: ["Chat dos agentes", "Os bots debatem, dividem e executam sozinhos.", "Conversa em grupo: a pessoa pede, três bots respondem com o plano de cada um e o Copiloto entrega uma sessão a cada bot"],
-      },
-      intTitle: "Funciona com os seus agentes e as suas ferramentas.",
-      intLead: "O Bosun comanda as CLIs de agente da sua máquina, com os seus logins e assinaturas, e trabalha nas tarefas e nos pull requests onde o seu time já está.",
-      agentsH: "Agentes de código", agentsP: "Escolha um por sessão e rode vários ao mesmo tempo.", agentsLabel: "Agentes de código compatíveis",
-      toolsH: "Código e tarefas", toolsP: "Conectadas por workspace, cada uma com os seus tokens cifrados.", toolsLabel: "Integrações",
-      t_gh: "Repositórios, pull requests e issues", t_gl: "Repositórios e merge requests", t_bb: "Repositórios e pull requests", t_gt: "Repositórios, pull requests e issues", t_jira: "Tarefas", t_lin: "Tarefas",
-      mcp: "E qualquer servidor MCP que você adicionar a um workspace.",
-      localTitle: "Roda na sua máquina.",
-      facts: [["Seu código fica local", "Os agentes trabalham em worktrees git no seu disco, um por sessão."], ["Suas chaves são suas", "Os tokens ficam cifrados no disco com o keychain do sistema."], ["Seus agentes, seus planos", "O Bosun chama as CLIs que você instalou; o uso vai para as suas contas."], ["Sem nuvem do Bosun", "O app e o banco rodam no seu computador e falam direto com os seus provedores."]],
-      painsTitle: ["Orquestre múltiplos agentes.", "Transforme complexidade em produtividade."],
-      pains: [
-        ["Ajustar a interface virou um vai e vem com o agente?", "Aponte em vez de descrever: clique no elemento no navegador embutido, anote, desenhe na página ou edite texto, espaçamento e cores ali mesmo. O agente recebe tudo com a imagem e aplica no código.", ["Navegador embutido", "Anotações", "Desenho", "Editor de elementos"], "Navegador embutido com o editor de elementos aberto num botão da página: texto, espaçamento e tipografia, prontos para mandar ao agente"],
-        ["Medo de deixar a IA mexer sozinha?", "Você define a rédea: supervisionado, aceita edições ou autônomo, com ensaio antes. Comente linhas do diff, devolva ao agente os checks que falharam e os comentários do review com um clique, e o merge só passa com checks verdes, aprovação e sem conflito.", ["Níveis de autonomia", "Ensaio", "Comentários no diff", "Feedback de checks", "Portão de merge"], "Sessão com lint, testes e build passando, o botão para mandar feedback ao agente e o botão de merge do pull request"],
-        ["Agente é caro e você só descobre no fim do mês?", "Veja o custo estimado de cada sessão enquanto ela roda, o custo por agente, por tarefa e por PR mergeado, e dê a cada bot um orçamento por execução e por mês.", ["Custo por sessão", "Custo por agente", "Custo por PR mergeado", "Orçamento do bot"], "Página de consumo com tokens, gasto estimado e um gráfico semanal de tokens e gasto"],
-        ["O limite da assinatura acabou no meio da tarefa?", "Acompanhe o uso de cada conta em tempo real e troque de conta sem perder nada: a conversa vem junto e o agente continua de onde parou.", ["Várias contas por agente", "Uso em tempo real", "Troca sem perder o contexto"], "Conta trocada numa sessão: a conversa veio junto, com o uso da conta nova no rodapé"],
-        ["Toda sessão nova é explicar tudo de novo?", "Os bots guardam memória do que aprendem, com a sua aprovação; habilidades viram receitas reutilizáveis; e o plano técnico fica salvo na tarefa para a próxima sessão.", ["Memória dos bots", "Habilidades", "Plano salvo na tarefa"], "Memória de um bot com o que ele aprendeu sobre o repositório: comandos do CI, labels, pastas congeladas e regras de revisão"],
-      ],
-      dlTitle: "Coloque ainda hoje a sua tripulação para trabalhar.",
-      dlLead: "Baixe o Bosun, conecte um repositório e coloque um agente na sua primeira tarefa.",
-      metaDesc: "O Bosun transforma as tarefas do time em pull requests mergeados: coloque o Claude Code, o Codex ou qualquer um de 16 agentes numa tarefa, cada um no seu worktree, e revise e faça o merge num só app desktop.",
-      langLabel: "Idioma", navLabel: "Principal",
-    },
-  };
-
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const svg = (k) => (LOGO[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${LOGO[k]}"/></svg>` : "");
-  const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
-  const myOs = /mac|iphone|ipad/i.test(ua) ? "mac" : /win/i.test(ua) ? "win" : /linux|x11|cros/i.test(ua) ? "linux" : null;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  $("agents").innerHTML = AGENTS.map(([n, k]) => `<li>${svg(k)}${esc(n)}</li>`).join("");
-  $("track").innerHTML = SLIDES.map((k, i) => `<div class="slide" id="slide-${k}" role="group" aria-roledescription="slide"><img src="assets/slide-${k}.png" width="1440" height="800" ${i ? 'decoding="async"' : 'fetchpriority="high"'} alt=""></div>`).join("");
-
-  const car = $("product"), track = $("track"), tabsEl = $("tabs");
-  let lang = "en", cur = 0, timer = 0, userPaused = reduce /* movimento reduzido: sem troca automática */, hover = false, focusIn = false, seen = true;
-  const running = () => !userPaused && !hover && !focusIn && seen && !document.hidden;
-
-  function show(i, smooth) {
-    cur = (i + SLIDES.length) % SLIDES.length;
-    track.scrollTo({ left: cur * track.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" });
-    mark();
-    restart();
-  }
-  function mark() {
-    const t = T[lang];
-    [...tabsEl.children].forEach((b, j) => { b.setAttribute("aria-selected", String(j === cur)); b.tabIndex = j === cur ? 0 : -1; });
-    [...track.children].forEach((s, j) => { s.setAttribute("aria-hidden", String(j !== cur)); s.setAttribute("aria-label", t.of(j + 1, SLIDES.length)); });
-    $("now").textContent = t.s[SLIDES[cur]][1];
-  }
-  function restart() {
-    clearTimeout(timer);
-    car.classList.remove("play");
-    if (!running()) return;
-    void car.offsetWidth; // reinicia a barra de progresso da aba
-    car.classList.add("play");
-    timer = setTimeout(() => show(cur + 1, true), 6000);
-  }
-
-  function render(next) {
-    lang = next;
-    const t = T[lang];
-    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-    for (const el of document.querySelectorAll("[data-t]")) if (typeof t[el.dataset.t] === "string") el.textContent = t[el.dataset.t];
-    document.querySelector('meta[name="description"]').content = t.metaDesc;
-    car.setAttribute("aria-label", t.carLabel);
-    tabsEl.setAttribute("aria-label", t.tabsLabel);
-    $("agents").setAttribute("aria-label", t.agentsLabel);
-    $("tools").setAttribute("aria-label", t.toolsLabel);
-    document.querySelector(".lang").setAttribute("aria-label", t.langLabel);
-    document.querySelector(".links").setAttribute("aria-label", t.navLabel);
-    for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-
-    tabsEl.innerHTML = SLIDES.map((k, j) => `<button type="button" class="tab" role="tab" id="tab-${k}" aria-controls="slide-${k}"><i></i><b>${esc(t.s[k][0])}</b><span>${esc(t.s[k][1])}</span></button>`).join("");
-    [...track.querySelectorAll("img")].forEach((img, j) => { img.alt = t.s[SLIDES[j]][2]; });
-    $("tools").innerHTML = TOOLS.map(([n, k, d]) => `<li>${svg(k)}<div><b>${esc(n)}</b><span>${esc(t[d])}</span></div></li>`).join("");
-    $("facts").innerHTML = t.facts.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
-    $("pains-title").innerHTML = t.painsTitle.map((x) => `<span>${esc(x)}</span>`).join(" ");
-    $("pains-list").innerHTML = t.pains.map(([q, a, tags, alt], j) => {
-      const [img, w, h] = PAIN_IMG[j];
-      return `<li><div class="ptxt"><h3>${esc(q)}</h3><p>${esc(a)}</p><div class="tags">${tags.map((g) => `<span>${esc(g)}</span>`).join("")}</div></div><figure><img src="assets/${img}" width="${w}" height="${h}" loading="lazy" alt="${esc(alt)}"></figure></li>`;
-    }).join("");
-    $("dl").innerHTML = OS.map((o) => `<div class="os${o.id === myOs ? " me" : ""}"><div class="osh">${osSvg(o.id)}<b>${esc(o.name)}</b></div><div class="fmts">${o.files.map(([n, d, f]) => `<a href="${DL + f}" aria-label="${esc(`${o.name} ${n} ${d}`)}">${DLI}${esc(n)}<span>${esc(d)}</span></a>`).join("")}</div></div>`).join("");
-    const mine = OS.find((o) => o.id === myOs);
-    $("dl-main").href = mine ? DL + mine.asset : "#download";
-    $("dl-main-label").textContent = mine ? t.dlFor(mine.name) : t.dlAny;
-    const opts = mine?.more || [];
-    $("dl-split").classList.toggle("has", opts.length > 0);
-    $("dl-opts").hidden = !opts.length;
-    $("dl-opts").setAttribute("aria-label", t.dlOpts);
-    $("dl-menu").setAttribute("aria-label", t.dlOpts);
-    $("dl-menu").innerHTML = opts.map(([k, f]) => `<a href="${DL + f}"><b>${esc(t.dlVar[k][0])}</b><span>${esc(t.dlVar[k][1])}</span></a>`).join("");
-    const others = mine ? OS.filter((o) => o !== mine) : OS;
-    $("alt").innerHTML = `<span>${esc(mine ? t.heroAlso : t.heroAll)}</span>` + others.map((o) => `<a href="${DL + o.asset}">${osSvg(o.id)}${esc(o.name)}</a>`).join("");
-    mark();
-    restart();
-  }
-
-  // Menu de formatos: popover (Esc e clique fora fecham sozinhos); abre sob o botão dividido e fecha ao rolar
-  const menu = $("dl-menu");
-  menu.addEventListener("beforetoggle", (e) => {
-    if (e.newState !== "open") return;
-    const r = $("dl-split").getBoundingClientRect();
-    menu.style.top = `${r.bottom + 6}px`;
-    menu.style.left = `${r.left}px`;
-    menu.style.minWidth = `${r.width}px`;
-  });
-  menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.hidePopover(); });
-  addEventListener("scroll", () => menu.matches(":popover-open") && menu.hidePopover(), { passive: true });
-  addEventListener("resize", () => menu.matches(":popover-open") && menu.hidePopover());
-
-  tabsEl.addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) show([...tabsEl.children].indexOf(b), true); });
-  tabsEl.addEventListener("keydown", (e) => {
-    const n = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
-    if (n === undefined) return;
-    e.preventDefault();
-    show(n, true);
-    tabsEl.children[cur].focus();
-  });
-  car.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { hover = true; restart(); } });
-  car.addEventListener("pointerleave", () => { if (hover) { hover = false; restart(); } });
-  car.addEventListener("focusin", () => { focusIn = true; restart(); });
-  car.addEventListener("focusout", (e) => { if (!car.contains(e.relatedTarget)) { focusIn = false; restart(); } });
-  document.addEventListener("visibilitychange", restart);
-  const seenObs = new IntersectionObserver(([en]) => { seen = en.isIntersecting; restart(); }, { threshold: 0.35 });
-  seenObs.observe(car);
-  let swipe = 0; // arrasto ou rolagem lateral: a aba acompanha o slide que parou na tela
-  track.addEventListener("scroll", () => {
-    clearTimeout(swipe);
-    swipe = setTimeout(() => { const j = Math.round(track.scrollLeft / track.clientWidth); if (j !== cur) { cur = j; mark(); restart(); } }, 140);
-  });
-  const sizeObs = new ResizeObserver(() => { track.scrollLeft = cur * track.clientWidth; });
-  sizeObs.observe(track);
-
-  let saved = "";
-  try { saved = localStorage.getItem("bosun-lang") || ""; } catch { saved = ""; }
-  render(T[saved] ? saved : /^pt\b/i.test(navigator.language || "") ? "pt" : "en");
-  for (const b of document.querySelectorAll(".lang button")) b.addEventListener("click", () => {
-    render(b.dataset.lang);
-    try { localStorage.setItem("bosun-lang", b.dataset.lang); } catch { /* sem armazenamento: vale só nesta visita */ }
-  });
-}
-</script>
-</body>
+      const $ = (q) => document.querySelector(q),
+        ic = (name) => '<svg class="ic"><use href="#' + name + '"/></svg>';
+      const sessions = [
+        [
+          "Claude Code",
+          '<svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>',
+          "checkout",
+          translate(
+            "Dê mais destaque ao botão do checkout e troque “Pagar” por “Finalizar compra”.",
+            "Make the checkout button stand out and change “Pay” to “Place order”.",
+          ),
+          translate(
+            "Ajustei o botão e atualizei o teste de acessibilidade. A prévia está pronta para revisão.",
+            "I updated the button and its accessibility test. The preview is ready for review.",
+          ),
+          "Checkout.tsx",
+          translate('&lt;Button size="sm"&gt;Pagar&lt;/Button&gt;', '&lt;Button size="sm"&gt;Pay&lt;/Button&gt;'),
+          '&lt;Button size="lg" variant="primary"&gt;',
+          translate("  Finalizar compra", "  Place order"),
+          "&lt;/Button&gt;",
+          translate("Destacar ação de compra", "Highlight checkout action"),
+          248,
+          "Checkout.test.tsx",
+          "+8 −3",
+          "+2 −1",
+        ],
+        [
+          "Codex",
+          '<svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>',
+          "login",
+          translate(
+            "Quando a sessão expirar, redirecione para o login e preserve o caminho de volta.",
+            "Redirect expired sessions to login and preserve the return path.",
+          ),
+          translate(
+            "Incluí a rota de retorno e um teste para a sessão expirada. Preciso da sua revisão.",
+            "I added the return path and a test for expired sessions. Ready for your review.",
+          ),
+          "auth.ts",
+          "if (!user) return null",
+          "if (!user) {",
+          "  return login({ from: path })",
+          "}",
+          translate("Redirecionar sessão expirada", "Redirect expired sessions"),
+          246,
+          "auth.test.ts",
+          "+5 −1",
+          "+12 −0",
+        ],
+        [
+          "Claude Code",
+          '<svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>',
+          translate("cupons", "coupons"),
+          translate(
+            "Cubra o caso em que o cupom vale até a meia-noite do último dia.",
+            "Cover coupons that remain valid until midnight on the last day.",
+          ),
+          translate(
+            "Adicionei o teste de limite. A suíte de integração ainda está rodando.",
+            "I added a boundary test. The integration suite is still running.",
+          ),
+          "coupon.test.ts",
+          "expect(valid(end)).toBe(false)",
+          "expect(valid(end)).toBe(true)",
+          "expect(valid(end + 1)).toBe(false)",
+          "",
+          "Testar validade do cupom",
+          244,
+          "fixtures.ts",
+          "+4 −2",
+          "+1 −0",
+        ],
+      ];
+      let selected = 0,
+        view = 0;
+      function render() {
+        const [agent, logo, branch, prompt, reply, file, del, a, b, c, title, id, test, n1, n2] = sessions[selected];
+        $("#conversation").innerHTML =
+          '<div class="rail">' +
+          logo +
+          agent +
+          "<small>" +
+          ic("branch") +
+          " web/" +
+          branch +
+          '</small></div><div class="thread"><div class="ask">' +
+          prompt +
+          '</div><div class="log"><span class="green">' +
+          ic("check") +
+          "</span> " +
+          translate("2 arquivos alterados · 1 comando", "2 changed files · 1 command") +
+          "</div>" +
+          reply +
+          '<div class="code"><div class="file">' +
+          file +
+          '</div><div class="minus">− ' +
+          del +
+          "</div>" +
+          [a, b, c]
+            .filter(Boolean)
+            .map((t) => '<div class="plus">+ ' + t + "</div>")
+            .join("") +
+          "</div></div>";
+        $("#right").innerHTML = view
+          ? [
+              [file, n1],
+              [test, n2],
+            ]
+              .map(([f, n]) => '<div class="pair">' + f + '<span class="sub">' + n + "</span></div>")
+              .join("")
+          : '<span class="tools sub"><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> #' +
+            id +
+            "</span><h3>" +
+            title +
+            "</h3>" +
+            ["Lint", translate("Testes", "Tests"), "Build"]
+              .map(
+                (s, i) =>
+                  '<div class="pair"><span class="ok">' +
+                  (selected === 2 && i === 1 ? "◌" : ic("check")) +
+                  '<span style="color:#e7e8e9">' +
+                  s +
+                  '</span></span><span class="sub">' +
+                  (selected === 2 && i === 1 ? translate("Rodando", "Running") : ["14 s", "38 s", "1 min"][i]) +
+                  "</span></div>",
+              )
+              .join("") +
+            '<div class="ready">' +
+            [
+              translate("Pronto para merge", "Ready to merge"),
+              translate("Aguardando revisão", "Awaiting review"),
+              translate("Verificações em curso", "Checks running"),
+            ][selected] +
+            "</div>";
+      }
+      function group(q, fn) {
+        const bs = document.querySelectorAll(q + " button");
+        bs.forEach(
+          (b, i) =>
+            (b.onclick = () => {
+              bs.forEach((t) => t.setAttribute("aria-pressed", t === b));
+              fn(i);
+            }),
+        );
+      }
+      group(".side", (i) => {
+        selected = i;
+        render();
+      });
+      group(".switch", (i) => {
+        view = i;
+        render();
+      });
+      render();
+      $("#help").onclick = () => ($("#limites").open = true);
+      $("#more").onclick = () => {
+        const list = $("#moreList");
+        list.hidden = !list.hidden;
+        $("#more").setAttribute("aria-expanded", !list.hidden);
+        $("#more").textContent = list.hidden ? translate("+13 agentes", "+13 agents") : translate("Ocultar lista", "Hide list");
+      };
+      const flows = [
+        [
+          "09:00",
+          translate("Triagem agendada", "Scheduled triage"),
+          translate(
+            "Classifique os novos tickets do Jira e sinalize os bloqueios.",
+            "Triage new Jira tickets and flag blockers.",
+          ),
+          [
+            translate("Triagem", "Triage"),
+            translate(
+              "Encontrei 6 tickets. O WEB-142 bloqueia o checkout no celular.",
+              "I found 6 tickets. WEB-142 blocks checkout on mobile.",
+            ),
+          ],
+          [
+            "Frontend",
+            translate("O botão fica fora da tela. Posso corrigir o layout.", "The button is off screen. I can fix the layout."),
+          ],
+          [
+            "QA",
+            translate("Vou cobrir telas pequenas com um teste de regressão.", "I’ll add a regression test for small screens."),
+          ],
+          translate("6 tickets classificados", "6 tickets triaged"),
+          translate("1 bloqueio identificado", "1 blocker found"),
+        ],
+        [
+          "10:30",
+          translate("Você no grupo Checkout", "You in the Checkout group"),
+          translate("Como podemos reduzir o abandono na última etapa?", "How can we reduce drop-off at the last step?"),
+          [
+            translate("Produto", "Product"),
+            translate(
+              "O custo de entrega aparece tarde. Podemos antecipar o total?",
+              "Shipping costs appear too late. Can we show the total sooner?",
+            ),
+          ],
+          [
+            "Backend",
+            translate(
+              "Sim. Vou devolver o frete junto com os itens do carrinho.",
+              "Yes. I’ll return shipping costs with the cart items.",
+            ),
+          ],
+          [
+            "Frontend",
+            translate(
+              "Com esse valor, já consigo exibir o total antes do pagamento.",
+              "With that data, I can show the total before payment.",
+            ),
+          ],
+          translate("API do carrinho", "Cart API"),
+          translate("Resumo do pedido", "Order summary"),
+        ],
+        [
+          "16:00",
+          translate("Revisão agendada", "Scheduled review"),
+          translate("Confira os PRs abertos no repositório storefront.", "Check open PRs in the storefront repository."),
+          [
+            translate("Revisão", "Review"),
+            translate(
+              "O PR #248 mudou o botão, mas o teste ainda procura “Pagar”.",
+              "PR #248 changed the button, but the test still looks for “Pay”.",
+            ),
+          ],
+          [
+            "QA",
+            translate(
+              "Reproduzi a falha no teste do checkout. Os outros 23 passaram.",
+              "I reproduced the checkout failure. The other 23 tests passed.",
+            ),
+          ],
+          [
+            translate("Revisão", "Review"),
+            translate(
+              "Preparei um comentário na linha 18 para você aprovar.",
+              "I drafted a comment on line 18 for your approval.",
+            ),
+          ],
+          translate("3 PRs analisados", "3 PRs reviewed"),
+          translate("1 comentário pendente", "1 pending comment"),
+        ],
+      ];
+      function showFlow(i) {
+        const [time, who, question, ...rows] = flows[i];
+        $("#thread").innerHTML =
+          '<div class="row"><strong>' +
+          who +
+          "</strong><small>" +
+          translate("EXEMPLO ·", "EXAMPLE ·") +
+          " " +
+          time +
+          '</small></div><div class="question">' +
+          question +
+          "</div>" +
+          rows
+            .slice(0, 3)
+            .map(
+              ([bot, reply], j) =>
+                '<div class="botMsg"><i aria-hidden="true">' +
+                ["◈", "✳", "◒"][j] +
+                "</i><div><b>" +
+                bot +
+                "</b> " +
+                reply +
+                "</div></div>",
+            )
+            .join("") +
+          '<div class="outcomes"><span>' +
+          rows[3] +
+          "</span><span>" +
+          rows[4] +
+          "</span></div>";
+      }
+      group("#routines", showFlow);
+      showFlow(0);
+      const example = $("#example"),
+        label = $("#caption"),
+        pad = $("#pad"),
+        editor = $("#editControls"),
+        result = $("#editResult");
+      let tone = 0;
+      const colors = ["#204731", "#3644ae", "#a13816"];
+      function update() {
+        example.textContent = label.value.trim() || translate("Pagar", "Pay");
+        example.style.background = colors[tone];
+        example.style.padding = pad.value + " 20px";
+        example.style.color = "#fff";
+      }
+      function edit() {
+        if (!editor.hidden) return;
+        result.hidden = true;
+        editor.hidden = false;
+        example.setAttribute("aria-expanded", "true");
+        $("#preview").classList.add("editing");
+        $("#guide").textContent = translate(
+          "Ajuste a sugestão e clique em “Enviar ao agente” para ver a alteração simulada.",
+          "Adjust the suggestion and click “Send to agent” to preview the change.",
+        );
+        update();
+      }
+      example.onclick = edit;
+      group(".swatches", (i) => {
+        tone = i;
+        update();
+      });
+      label.oninput = update;
+      pad.onchange = update;
+      $("#apply").onclick = () => {
+        editor.hidden = true;
+        result.hidden = false;
+        example.setAttribute("aria-expanded", "false");
+        $("#snippet").textContent =
+          translate("− Pagar\n+ ", "− Pay\n+ ") +
+          example.textContent +
+          "\n+ background: " +
+          colors[tone] +
+          ";\n+ padding: " +
+          pad.value +
+          " 20px;";
+        $("#guide").textContent = translate(
+          "O agente aplicou a mudança no exemplo. Confira o texto e os estilos no trecho de código.",
+          "Your agent updated the example. Check the text and styles in the code snippet.",
+        );
+      };
+      $("#reset").onclick = $("#again").onclick = () => {
+        label.value = translate("Finalizar compra", "Place order");
+        pad.value = "12px";
+        $(".swatches button").click();
+        result.hidden = editor.hidden = true;
+        example.removeAttribute("style");
+        example.textContent = translate("Pagar", "Pay");
+        example.setAttribute("aria-expanded", "false");
+        $("#preview").classList.remove("editing");
+        $("#guide").textContent = translate("Clique em “Pagar” para abrir o editor.", "Click “Pay” to open the editor.");
+        example.focus({ preventScroll: true });
+      };
+      let mode = 0,
+        phase = 0,
+        timer;
+      function ci() {
+        const steps = mode
+          ? [
+              translate("Revisão com IA", "AI review"),
+              translate("Sugestão preparada", "Suggestion ready"),
+              translate("Comentário revisado", "Comment reviewed"),
+            ]
+          : [
+              translate("1 teste falhou", "1 test failed"),
+              translate("Correção em andamento", "Fix in progress"),
+              translate("3 verificações aprovadas", "3 checks passed"),
+            ];
+        const logs = mode
+          ? [
+              translate(
+                "O teste procura “Pagar”, mas o botão agora se chama “Finalizar compra”.",
+                "The test looks for “Pay”, but the button now says “Place order”.",
+              ),
+              translate(
+                "Sugestão da IA · Confira o texto antes de publicar no GitHub.",
+                "AI suggestion · Check the wording before posting to GitHub.",
+              ),
+              translate(
+                "Comentário pronto para publicar no GitHub. Nada foi enviado nesta demonstração.",
+                "Comment ready for GitHub. Nothing was posted in this demo.",
+              ),
+            ]
+          : [
+              translate("Esperado “Pagar” · Encontrado “Finalizar compra”", "Expected “Pay” · Found “Place order”"),
+              translate(
+                "O agente recebeu a falha e o comentário do PR. Atualizando o teste e verificando a suíte…",
+                "The agent received the failure and PR comment. Updating the test and running the suite…",
+              ),
+              translate(
+                "O teste agora procura “Finalizar compra”. Todos os 24 testes passaram.",
+                "The test now looks for “Place order”. All 24 tests passed.",
+              ),
+            ];
+        const c = $("#checks"),
+          btn = $("#feedback");
+        c.innerHTML =
+          '<h3 class="phase' +
+          phase +
+          '">' +
+          steps[phase] +
+          "</h3>" +
+          (mode
+            ? ""
+            : '<div class="checklist">' +
+              ["Lint", translate("Testes", "Tests"), "Build"]
+                .map(
+                  (s, j) =>
+                    '<span class="' +
+                    (j === 1 && phase < 2 ? "phase" + phase : "phase2") +
+                    '">' +
+                    (j === 1 && phase < 2 ? ["×", "◷"][phase] : "✓") +
+                    " " +
+                    s +
+                    "</span>",
+                )
+                .join("") +
+              "</div>") +
+          '<div class="ciLog"><code>Checkout.test.tsx · 18</code><div id="message"></div></div>';
+        $("#message").textContent = logs[phase];
+        if (mode && phase === 1) {
+          const t = document.createElement("textarea");
+          t.setAttribute("aria-label", translate("Editar comentário de revisão", "Edit review comment"));
+          t.value = translate("Atualize o teste para buscar “Finalizar compra”.", "Update the test to look for “Place order”.");
+          c.append(t);
+        }
+        if (!mode && phase === 0)
+          c.insertAdjacentHTML(
+            "beforeend",
+            '<div class="note">' +
+              translate("Revisão · “Atualize também o teste do botão.”", "Review · “Please update the button test too.”") +
+              "</div>",
+          );
+        if (!mode && phase === 2)
+          c.insertAdjacentHTML(
+            "beforeend",
+            '<div class="note">✓ ' + translate("Correção pronta para revisão", "Fix ready for review") + "</div>",
+          );
+        btn.disabled = !mode && phase === 1;
+        btn.textContent = (
+          mode
+            ? [
+                translate("Editar sugestão", "Edit suggestion"),
+                translate("Concluir revisão", "Finish review"),
+                translate("Repetir exemplo", "Try again"),
+              ]
+            : [
+                translate("Enviar feedback ao agente", "Send feedback to agent"),
+                translate("Executando testes…", "Running tests…"),
+                translate("Simular outra vez", "Try again"),
+              ]
+        )[phase];
+        if (phase === 0) btn.insertAdjacentHTML("beforeend", ic("arrow"));
+      }
+      $("#feedback").onclick = () => {
+        const edited = $("#checks textarea")?.value;
+        phase = (phase + 1) % 3;
+        ci();
+        if (edited)
+          $("#message").textContent = "“" + edited + translate("” — prévia local, sem publicação.", "” — local preview only.");
+        if (!mode && phase === 1)
+          timer = setTimeout(() => {
+            phase = 2;
+            ci();
+          }, 2000);
+      };
+      group("#review", (i) => {
+        clearTimeout(timer);
+        mode = i;
+        phase = 0;
+        ci();
+      });
+      ci();
+      const charts = [
+        [
+          ["Tokens", translate("2,42 mi", "2.42M")],
+          [translate("Custo estimado", "Est. cost"), translate("US$ 14,98", "$14.98")],
+          [translate("Sessões", "Sessions"), "14"],
+          translate("Tokens por dia · milhares", "Daily tokens · thousands"),
+          [180, 340, 230, 412, 275, 391, 588],
+          ["Claude Code", translate("1,52 mi", "1.52M")],
+          ["Codex", translate("896 mil", "896K")],
+        ],
+        [
+          [translate("Pessoas", "People"), "8"],
+          [translate("PRs revisados", "PRs reviewed"), "38"],
+          [translate("Revisão média", "Avg. review"), "2h 14m"],
+          translate("PRs revisados por dia", "PRs reviewed per day"),
+          [4, 8, 3, 6, 9, 5, 3],
+          ["Ana", translate("12 revisões", "12 reviews")],
+          ["Caio", translate("9 revisões", "9 reviews")],
+        ],
+        [
+          [translate("Repositórios", "Repositories"), "4"],
+          [translate("PRs integrados", "Merged PRs"), "27"],
+          [translate("PRs abertos", "Open PRs"), "6"],
+          translate("PRs integrados por dia", "PRs merged per day"),
+          [3, 7, 4, 6, 4, 2, 1],
+          ["storefront", "13 PRs"],
+          ["checkout-api", "8 PRs"],
+        ],
+      ];
+      function draw(i) {
+        const series = charts[i],
+          v = series[4],
+          max = Math.max(...v);
+        $("#plot").innerHTML =
+          '<div class="stats">' +
+          series
+            .slice(0, 3)
+            .map(([a, b]) => "<div>" + a + "<strong>" + b + "</strong></div>")
+            .join("") +
+          '</div><div class="axis">' +
+          series[3] +
+          '</div><div class="bars">' +
+          v
+            .map(
+              (n, j) =>
+                "<div><b>" +
+                n +
+                '</b><i style="height:' +
+                Math.round((n / max) * 110) +
+                'px" class="' +
+                (n === max ? "peak" : "") +
+                '"></i><small>' +
+                [
+                  translate("Seg", "Mon"),
+                  translate("Ter", "Tue"),
+                  translate("Qua", "Wed"),
+                  translate("Qui", "Thu"),
+                  translate("Sex", "Fri"),
+                  translate("Sáb", "Sat"),
+                  translate("Dom", "Sun"),
+                ][j] +
+                "</small></div>",
+            )
+            .join("") +
+          '</div><div class="leaders">' +
+          series
+            .slice(5)
+            .map(([a, b]) => "<span>" + a + " <b>" + b + "</b></span>")
+            .join("") +
+          "</div>";
+      }
+      group("#metrics", draw);
+      draw(0);
+    </script>
+  </body>
 </html>

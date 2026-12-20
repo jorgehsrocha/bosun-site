@@ -1,6 +1,6 @@
 # Bosun — site
 
-Landing page do [Bosun](https://usebosun.dev), o app desktop em que um tech lead comanda uma tripulação de agentes de código (Claude Code, Codex e outros) da tarefa ao pull request mergeado.
+Landing page do [Bosun](https://usebosun.dev), o app desktop para coordenar agentes de código em paralelo, do backlog à produção.
 
 Página estática: HTML, CSS e JS num único `index.html`, sem build. Textos em inglês e português, com seletor de idioma.
 
@@ -14,8 +14,8 @@ Abra http://localhost:8080.
 
 ## Estrutura
 
-- `index.html`: a página inteira (estilos, textos dos dois idiomas e scripts do carrossel e do download).
-- `assets/`: telas reais do app (dados de exemplo), mascotes, ícone e favicon. A origem de cada imagem está gravada no próprio PNG ou no `.json` ao lado dela.
+- `index.html`: a página inteira (estilos, textos dos dois idiomas e demonstrações interativas e links dos instaladores).
+- `assets/`: ilustração do farol, ícones, imagens, fontes e suas licenças.
 
 ## Publicação
 
@@ -28,7 +28,7 @@ Sem eles, a Action pula o deploy. O mesmo conteúdo também está no GitHub Page
 
 ## Instaladores
 
-Os botões de download baixam o arquivo direto de `https://releases.usebosun.dev/<arquivo>` (constante `DL` no script do `index.html`): o bucket R2 `buson-releases`, o mesmo do feed de atualização do app. O CI do app (`desktop-release`, a cada tag `v*`) grava ali cópias com nome fixo, sem a versão, para o link não mudar:
+Os botões de download baixam o arquivo direto de `https://releases.usebosun.dev/<arquivo>` (links na seção `#download` do `index.html`): o bucket R2 `buson-releases`, o mesmo do feed de atualização do app. O CI do app (`desktop-release`, a cada tag `v*`) grava ali cópias com nome fixo, sem a versão, para o link não mudar:
 
 | Arquivo | Sistema |
 |---|---|
