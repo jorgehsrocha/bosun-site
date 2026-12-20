@@ -108,17 +108,13 @@
       .actions,
       .logos,
       .tools,
-      .titlebar,
-      .pair,
       .keys {
         display: flex;
         align-items: center;
       }
       header,
       footer,
-      .row,
-      .titlebar,
-      .pair {
+      .row {
         justify-content: space-between;
       }
       header {
@@ -236,30 +232,179 @@
         font-size: 13px;
         margin: 13px 0 0;
       }
-      .window {
-        width: min(1130px, 80%);
+      .demo {
+        width: min(1344px, 88%);
         margin: clamp(44px, 4vw, 85px) auto 0;
-        border-radius: 17px;
+      }
+      .window {
+        display: grid;
+        grid-template-columns: 336fr 591fr 417fr;
+        overflow: hidden;
+        border-radius: 16px;
         background: #111617;
-        color: #e6e9ea;
         box-shadow:
           0 0 0 6px #fff9,
           0 0 0 7px #373a3420,
           0 25px 54px -14px #27262452;
-        overflow: hidden;
-        text-align: left;
-        --line: #2c3536;
-        --muted: #a6aaae;
-        font-size: 14px;
-        letter-spacing: -0.012em;
       }
-      .titlebar {
-        background: #191f20;
-        height: 46px;
-        border-bottom: 1px solid var(--line);
-        padding: 0 19px;
-        font-size: 13px;
-        color: #c4c8ca;
+      .demo-panel {
+        position: relative;
+        min-width: 0;
+      }
+      .demo-panel picture,
+      .demo-panel img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .demo-panel img {
+        user-select: none;
+      }
+      .demo-panel button,
+      .demo-feedback {
+        border-radius: 5px;
+      }
+      .demo-panel button:hover,
+      .demo-feedback:hover,
+      .demo-panel :focus-visible {
+        background: #2dd4bf16;
+        box-shadow: inset 0 0 0 1px #5eead4a8;
+      }
+      .demo-panel :focus-visible {
+        outline: 2px solid #5eead4;
+        outline-offset: -2px;
+      }
+      .demo-choices,
+      .demo-tabs,
+      .demo-todos,
+      .demo-feedback,
+      .demo-back,
+      .demo-forward {
+        position: absolute;
+      }
+      .demo-choices {
+        display: grid;
+        grid-template-rows: repeat(3, 1fr);
+        top: calc(474 / 820 * 100%);
+        left: calc(38 / 336 * 100%);
+        height: calc(108 / 820 * 100%);
+        width: calc(285 / 336 * 100%);
+      }
+      .demo-todos {
+        top: calc(56 / 820 * 100%);
+        left: 0;
+        width: 100%;
+        height: calc(42 / 820 * 100%);
+      }
+      .demo-tabs {
+        inset: 0 0 auto 0;
+        height: calc(40 / 820 * 100%);
+      }
+      .demo-tabs button {
+        position: absolute;
+        top: 0;
+        height: 100%;
+      }
+      .demo-feedback {
+        left: calc(16 / 417 * 100%);
+        height: calc(32 / 820 * 100%);
+      }
+      .demo-status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .demo-nav,
+      .demo-forward,
+      .demo-back {
+        display: none;
+      }
+      @media (max-width: 1130px) {
+        .demo {
+          width: 91%;
+        }
+      }
+      @media (max-width: 840px) {
+        .demo {
+          width: min(91%, 417px);
+          margin-top: 105px;
+        }
+        .demo-nav {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          padding: 4px;
+          border: 1px solid var(--edge);
+          border-radius: 12px;
+          background: #f7f9f6;
+          margin-bottom: 14px;
+          font-size: 14px;
+          font-weight: 600;
+        }
+        .demo-nav button {
+          min-height: 39px;
+          border-radius: 8px;
+        }
+        .demo-nav [aria-pressed="true"] {
+          background: #dbeee9;
+          color: #005b53;
+        }
+        .window {
+          display: flex;
+          aspect-ratio: 390/720;
+          border-radius: 12px;
+          justify-content: center;
+        }
+        .window[data-panel="demo-sessions"] {
+          background: #0c1112;
+        }
+        .window[data-panel="demo-review"] {
+          background: #191f20;
+        }
+        .demo-panel {
+          display: none;
+          height: 100%;
+        }
+        .window[data-panel="demo-chat"] #demo-chat,
+        .window[data-panel="demo-sessions"] #demo-sessions,
+        .window[data-panel="demo-review"] #demo-review {
+          display: block;
+        }
+        #demo-chat {
+          width: 100%;
+        }
+        #demo-sessions {
+          aspect-ratio: 336/820;
+        }
+        #demo-review {
+          aspect-ratio: 417/820;
+        }
+        .demo-back,
+        .demo-forward {
+          display: flex;
+          top: 0;
+          width: 11%;
+          height: 7.8%;
+        }
+        .demo-back {
+          left: 0;
+        }
+        .demo-forward {
+          right: 0;
+        }
+        .demo-todos {
+          top: calc(56 / 720 * 100%);
+          height: calc(42 / 720 * 100%);
+        }
+        .demo-panel :focus-visible {
+          outline-width: 2px;
+        }
+      }
+      @media (max-width: 600px) {
+        .demo {
+          margin-top: 120px;
+        }
       }
       .dots {
         width: 64px;
@@ -281,190 +426,11 @@
       .tools {
         gap: 10px;
       }
-      .titlebar small {
-        font: 10px var(--mono);
-        color: #afb2b6;
-        letter-spacing: 0.08em;
-      }
-      .panes {
-        display: grid;
-        grid-template-columns: 24% 48% 28%;
-        min-height: 400px;
-      }
-      .side {
-        background: #0c1112;
-        padding: 16px 11px;
-        border-right: 1px solid var(--line);
-      }
-      .side strong {
-        display: block;
-        font-size: 18px;
-        padding: 0 9px;
-        letter-spacing: -0.04em;
-      }
-      .side strong b,
-      .orange {
-        color: #2dd4bf;
-      }
-      .label {
-        font: 11px var(--mono);
-        color: var(--muted);
-        letter-spacing: 0.09em;
-        margin: 24px 9px 10px;
-      }
-      .side button {
-        width: 100%;
-        display: flex;
-        gap: 11px;
-        text-align: left;
-        justify-content: start;
-        border-radius: 8px;
-        padding: 13px 10px;
-        color: #c8cacc;
-        font-size: 13px;
-        line-height: 1.35;
-      }
-      .side button:hover,
-      .switch button:hover {
-        background: #202728;
-      }
-      .side button[aria-pressed="true"] {
-        background: #163432;
-        color: #ecfffa;
-        box-shadow: inset 0 0 0 1px #2dd4bf59;
-      }
-      .side small {
-        display: block;
-        font: 11px var(--mono);
-        color: #a6a9ac;
-        margin-top: 5px;
-      }
-      .pin {
-        height: 7px;
-        width: 7px;
-        border-radius: 50%;
-        background: #60d79b;
-        flex: none;
-      }
-      .side button:nth-of-type(2) .pin {
-        background: #f4af48;
-      }
-      .side button:last-child .pin {
-        background: #78b6fb;
-      }
-      .rail,
-      .switch {
-        height: 50px;
-        border-bottom: 1px solid var(--line);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 0 20px;
-        font-size: 13px;
-        font-weight: 520;
-      }
-      .rail .logo {
-        color: #fa9162;
-        width: 18px;
-        height: 18px;
-      }
-      .rail small {
-        margin-left: auto;
-        font: 11px var(--mono);
-        color: #abb0b2;
-      }
-      .thread {
-        padding: 20px 23px;
-      }
-      .ask {
-        margin-left: 8%;
-        background: #27292c;
-        padding: 13px 16px;
-        border-radius: 13px 13px 3px 13px;
-        line-height: 1.6;
-      }
-      .log {
-        color: #a9aeb4;
-        font-size: 12px;
-        margin: 22px 0 10px;
+      .ok {
         display: flex;
         align-items: center;
         gap: 7px;
-      }
-      .green,
-      .ok {
         color: #69d49b;
-      }
-      .code {
-        font: 12px/1.9 var(--mono);
-        margin-top: 18px;
-        border: 1px solid #343638;
-        border-radius: 9px;
-        overflow: hidden;
-      }
-      .code div {
-        padding: 3px 13px;
-        overflow-wrap: anywhere;
-      }
-      .file {
-        color: #c5c9ce;
-        background: #1e2023;
-      }
-      .minus {
-        color: #ffafa3;
-        background: #372225;
-      }
-      .plus {
-        color: #a4ecc0;
-        background: #173027;
-      }
-      .inspector {
-        background: #191f20;
-        border-left: 1px solid var(--line);
-      }
-      .switch {
-        gap: 18px;
-      }
-      .switch button {
-        color: #a9abae;
-        height: 100%;
-        border-bottom: 2px solid transparent;
-      }
-      .switch button[aria-pressed="true"] {
-        color: white;
-        border-color: #2dd4bf;
-      }
-      #right {
-        padding: 19px;
-        font-size: 13px;
-      }
-      #right h3 {
-        font-size: 15px;
-        line-height: 1.4;
-        margin: 12px 0 17px;
-      }
-      .pair {
-        gap: 5px;
-        padding: 9px 0;
-        font-size: 13px;
-      }
-      .ok {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .ready {
-        margin-top: 14px;
-        background: #172a23;
-        border: 1px solid #335542;
-        color: #84deac;
-        text-align: center;
-        padding: 9px;
-        border-radius: 7px;
-      }
-      .sub {
-        color: #a3a7ab;
-        font-size: 12px;
       }
       .hint {
         font-size: 13px;
@@ -703,25 +669,6 @@
         width: 30px;
       }
       @media (max-width: 1130px) {
-        .window {
-          width: 91%;
-        }
-        .panes {
-          grid-template-columns: 25% 46% 29%;
-        }
-        .side button,
-        .pair,
-        .window,
-        #right {
-          font-size: 12px;
-        }
-        .thread,
-        #right {
-          padding: 14px;
-        }
-        .rail small {
-          display: none;
-        }
         .sea {
           height: 480px;
         }
@@ -746,43 +693,6 @@
         .sea {
           top: 122px;
           height: 380px;
-        }
-        .window {
-          margin-top: 105px;
-        }
-        .panes {
-          display: block;
-        }
-        .side {
-          display: flex;
-          gap: 6px;
-          overflow: auto;
-        }
-        .side strong,
-        .side .label {
-          display: none;
-        }
-        .side button {
-          width: auto;
-          flex: 1;
-          padding: 9px;
-          min-width: 0;
-          font-size: 12px;
-        }
-        .side small {
-          font-size: 10px;
-        }
-        .inspector {
-          border: 0;
-        }
-        .rail {
-          height: 42px;
-        }
-        .pair {
-          font-size: 14px;
-        }
-        .window {
-          font-size: 14px;
         }
         .feature,
         .night .feature,
@@ -809,9 +719,6 @@
         }
         .feature p {
           max-width: 560px;
-        }
-        .titlebar {
-          height: 40px;
         }
       }
       @media (max-width: 600px) {
@@ -862,17 +769,6 @@
           top: 345px;
           width: 100%;
         }
-        .window {
-          margin-top: 102px;
-          border-radius: 12px;
-        }
-        .titlebar {
-          padding: 0 12px;
-          font-size: 11px;
-        }
-        .titlebar small {
-          font-size: 9px;
-        }
         .dots {
           width: 48px;
           gap: 5px;
@@ -880,33 +776,6 @@
         .dots i {
           width: 8px;
           height: 8px;
-        }
-        .side {
-          padding: 9px;
-          gap: 3px;
-        }
-        .side button {
-          flex-direction: column;
-          gap: 0;
-          text-align: center;
-          font-size: 11px;
-          padding: 8px 3px;
-        }
-        .side button small,
-        .side button .pin {
-          display: none;
-        }
-        .rail {
-          padding: 0 14px;
-        }
-        .thread {
-          font-size: 13px;
-        }
-        .code {
-          font-size: 11px;
-        }
-        .ask {
-          margin-left: 3%;
         }
         .logos {
           margin: 10px auto 54px;
@@ -992,9 +861,6 @@
       @media (max-width: 600px) {
         .sea {
           top: -53px;
-        }
-        .window {
-          margin-top: 120px;
         }
       }
       @media (max-width: 360px) {
@@ -1826,15 +1692,6 @@
     <svg style="display: none" aria-hidden="true">
       <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
-      <symbol id="check" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="m8 12 3 3 5-6" />
-      </symbol>
-      <symbol id="branch" viewBox="0 0 24 24">
-        <circle cx="6" cy="18" r="3" />
-        <circle cx="18" cy="6" r="3" />
-        <path d="M6 15V3m12 6q0 6-10 7" />
-      </symbol>
     </svg>
     <header id="top" class="wrap">
       <a href="#inicio" class="brand"><img src="assets/icon.png?v=giro-teal" alt="" />bosun<b>_</b></a>
@@ -1871,45 +1728,61 @@
         </div>
         <small class="systems">macOS &nbsp; · &nbsp; Windows &nbsp; · &nbsp; Linux</small>
         <div id="product" class="anchor"><img class="sea" alt="" src="assets/sea.svg" /></div>
-        <div id="produto" class="window">
-          <div class="titlebar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <div class="tools">
-              <svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                />
-              </svg>
-              acme / storefront
-            </div>
-            <small>DEMO</small>
+        <figure id="produto" class="demo" aria-label="Prévia interativa do Bosun" data-label-en="Interactive Bosun preview">
+          <div class="demo-nav" role="group" aria-label="Painel da prévia" data-label-en="Preview panel">
+            <button aria-controls="demo-sessions" data-en="Sessions">Sessões</button>
+            <button aria-controls="demo-chat" data-en="Chat" aria-pressed="true">Conversa</button>
+            <button aria-controls="demo-review" data-en="Review">Revisão</button>
           </div>
-          <div class="panes">
-            <div class="side">
-              <strong>bosun<b>_</b></strong>
-              <div class="label" data-en="SESSIONS   3">SESSÕES &nbsp; 3</div>
-              <button aria-pressed="true">
-                <i class="pin"></i><span data-en="Update checkout">Ajustar checkout<small>WEB-142 · Claude Code</small></span>
-              </button>
-              <button aria-pressed="false">
-                <i class="pin"></i><span data-en="Fix login">Corrigir login<small>WEB-139 · Codex</small></span>
-              </button>
-              <button aria-pressed="false">
-                <i class="pin"></i><span data-en="Test coupons">Testar cupons<small>WEB-128 · Claude Code</small></span>
-              </button>
-            </div>
-            <div id="conversation" aria-live="polite"></div>
-            <div class="inspector">
-              <div class="switch">
-                <button aria-pressed="true">Pull request</button><button aria-pressed="false" data-en="Files">Arquivos</button>
+          <div class="window" data-panel="demo-chat">
+            <div id="demo-sessions" class="demo-panel">
+              <img width="672" height="1640" alt="" />
+              <div class="demo-choices" role="group" aria-label="Sessões" data-label-en="Sessions">
+                <button data-session="login" aria-pressed="true" aria-label="Corrigir login" data-label-en="Fix login"></button>
+                <button
+                  data-session="email"
+                  aria-pressed="false"
+                  aria-label="Validar e-mail"
+                  data-label-en="Validate email"
+                ></button>
+                <button
+                  data-session="api"
+                  aria-pressed="false"
+                  aria-label="Documentar a API"
+                  data-label-en="Document the API"
+                ></button>
               </div>
-              <div id="right" aria-live="polite"></div>
+            </div>
+            <div id="demo-chat" class="demo-panel">
+              <picture>
+                <source media="(max-width: 840px)" width="780" height="1440" />
+                <img width="1182" height="1640" alt="" fetchpriority="high" />
+              </picture>
+              <button class="demo-back" aria-label="Ver sessões" data-label-en="View sessions"></button>
+              <button class="demo-forward" aria-label="Ver revisão" data-label-en="View review"></button>
+              <button class="demo-todos" aria-expanded="true" aria-label="Tarefas do agente" data-label-en="Agent tasks"></button>
+            </div>
+            <div id="demo-review" class="demo-panel">
+              <img width="834" height="1640" alt="" />
+              <div class="demo-tabs" role="group" aria-label="Painéis da sessão" data-label-en="Session panels">
+                <button data-tab="changes" aria-label="Alterações" data-label-en="Changes"></button>
+                <button data-tab="files" aria-label="Todos os arquivos" data-label-en="All files"></button>
+                <button data-tab="checks" aria-label="Verificações" data-label-en="Checks"></button>
+                <button data-tab="comments" aria-label="Comentários" data-label-en="Comments"></button>
+              </div>
+              <a
+                href="#revisao"
+                class="demo-feedback"
+                aria-label="Explorar o envio de feedback ao agente"
+                data-label-en="Explore agent feedback"
+              ></a>
             </div>
           </div>
-        </div>
-        <p class="hint" data-en="Demo with sample data. Select a session to see the changes.">
-          Demonstração com dados de exemplo. Selecione uma sessão para ver as alterações.
-        </p>
+          <figcaption class="hint" data-en="Bosun with sample data. Select a session or explore the review tabs.">
+            Bosun com dados de exemplo. Selecione uma sessão ou explore as abas de revisão.
+          </figcaption>
+          <span class="demo-status" role="status"></span>
+        </figure>
       </section>
       <section id="integrations" class="catalog wrap" aria-label="Integrações e agentes" data-label-en="Integrations and agents">
         <div class="logos" id="agents">
@@ -2329,139 +2202,110 @@
 
       const $ = (q) => document.querySelector(q),
         ic = (name) => '<svg class="ic"><use href="#' + name + '"/></svg>';
-      const sessions = [
-        [
-          "Claude Code",
-          '<svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>',
-          "checkout",
-          translate(
-            "Dê mais destaque ao botão do checkout e troque “Pagar” por “Finalizar compra”.",
-            "Make the checkout button stand out and change “Pay” to “Place order”.",
-          ),
-          translate(
-            "Ajustei o botão e atualizei o teste de acessibilidade. A prévia está pronta para revisão.",
-            "I updated the button and its accessibility test. The preview is ready for review.",
-          ),
-          "Checkout.tsx",
-          translate('&lt;Button size="sm"&gt;Pagar&lt;/Button&gt;', '&lt;Button size="sm"&gt;Pay&lt;/Button&gt;'),
-          '&lt;Button size="lg" variant="primary"&gt;',
-          translate("  Finalizar compra", "  Place order"),
-          "&lt;/Button&gt;",
-          translate("Destacar ação de compra", "Highlight checkout action"),
-          248,
-          "Checkout.test.tsx",
-          "+8 −3",
-          "+2 −1",
-        ],
-        [
-          "Codex",
-          '<svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>',
-          "login",
-          translate(
-            "Quando a sessão expirar, redirecione para o login e preserve o caminho de volta.",
-            "Redirect expired sessions to login and preserve the return path.",
-          ),
-          translate(
-            "Incluí a rota de retorno e um teste para a sessão expirada. Preciso da sua revisão.",
-            "I added the return path and a test for expired sessions. Ready for your review.",
-          ),
-          "auth.ts",
-          "if (!user) return null",
-          "if (!user) {",
-          "  return login({ from: path })",
-          "}",
-          translate("Redirecionar sessão expirada", "Redirect expired sessions"),
-          246,
-          "auth.test.ts",
-          "+5 −1",
-          "+12 −0",
-        ],
-        [
-          "Claude Code",
-          '<svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>',
-          translate("cupons", "coupons"),
-          translate(
-            "Cubra o caso em que o cupom vale até a meia-noite do último dia.",
-            "Cover coupons that remain valid until midnight on the last day.",
-          ),
-          translate(
-            "Adicionei o teste de limite. A suíte de integração ainda está rodando.",
-            "I added a boundary test. The integration suite is still running.",
-          ),
-          "coupon.test.ts",
-          "expect(valid(end)).toBe(false)",
-          "expect(valid(end)).toBe(true)",
-          "expect(valid(end + 1)).toBe(false)",
-          "",
-          "Testar validade do cupom",
-          244,
-          "fixtures.ts",
-          "+4 −2",
-          "+1 −0",
-        ],
-      ];
-      let selected = 0,
-        view = 0;
-      function render() {
-        const [agent, logo, branch, prompt, reply, file, del, a, b, c, title, id, test, n1, n2] = sessions[selected];
-        $("#conversation").innerHTML =
-          '<div class="rail">' +
-          logo +
-          agent +
-          "<small>" +
-          ic("branch") +
-          " web/" +
-          branch +
-          '</small></div><div class="thread"><div class="ask">' +
-          prompt +
-          '</div><div class="log"><span class="green">' +
-          ic("check") +
-          "</span> " +
-          translate("2 arquivos alterados · 1 comando", "2 changed files · 1 command") +
-          "</div>" +
-          reply +
-          '<div class="code"><div class="file">' +
-          file +
-          '</div><div class="minus">− ' +
-          del +
-          "</div>" +
-          [a, b, c]
-            .filter(Boolean)
-            .map((t) => '<div class="plus">+ ' + t + "</div>")
-            .join("") +
-          "</div></div>";
-        $("#right").innerHTML = view
-          ? [
-              [file, n1],
-              [test, n2],
-            ]
-              .map(([f, n]) => '<div class="pair">' + f + '<span class="sub">' + n + "</span></div>")
-              .join("")
-          : '<span class="tools sub"><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> #' +
-            id +
-            "</span><h3>" +
-            title +
-            "</h3>" +
-            ["Lint", translate("Testes", "Tests"), "Build"]
-              .map(
-                (s, i) =>
-                  '<div class="pair"><span class="ok">' +
-                  (selected === 2 && i === 1 ? "◌" : ic("check")) +
-                  '<span style="color:#e7e8e9">' +
-                  s +
-                  '</span></span><span class="sub">' +
-                  (selected === 2 && i === 1 ? translate("Rodando", "Running") : ["14 s", "38 s", "1 min"][i]) +
-                  "</span></div>",
-              )
-              .join("") +
-            '<div class="ready">' +
-            [
-              translate("Pronto para merge", "Ready to merge"),
-              translate("Aguardando revisão", "Awaiting review"),
-              translate("Verificações em curso", "Checks running"),
-            ][selected] +
-            "</div>";
+      // Capturas do Bosun com dados fictícios. Só os controles da demonstração estão ativos.
+      const demo = document.querySelector("#produto");
+      const frame = demo.querySelector(".window");
+      const panels = [...demo.querySelectorAll(".demo-nav button")];
+      const sessions = [...demo.querySelectorAll("[data-session]")];
+      const tabs = [...demo.querySelectorAll("[data-tab]")];
+      const tasks = demo.querySelector(".demo-todos");
+      const feedback = demo.querySelector(".demo-feedback");
+      const status = demo.querySelector(".demo-status");
+      const mobile = matchMedia("(max-width: 840px)");
+      let session = "login";
+      let currentTab = "checks";
+
+      const shot = (part) => "assets/demo/" + lang + "/" + session + "-" + part + ".png";
+      function setImage(id, part, alt) {
+        const img = demo.querySelector("#demo-" + id + " img");
+        img.alt = alt;
+        img.src = shot(part);
       }
+
+      function showPanel(id, moveFocus = false) {
+        frame.dataset.panel = id;
+        panels.forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("aria-controls") === id));
+        if (mobile.matches && moveFocus)
+          panels.find((b) => b.getAttribute("aria-controls") === id).focus({ preventScroll: true });
+      }
+
+      function showChat(expanded) {
+        tasks.setAttribute("aria-expanded", expanded);
+        demo.querySelector("source").srcset = shot(expanded ? "mobile" : "folded");
+        const descriptions = {
+          login: translate(
+            "Claude Code corrigiu o redirecionamento após o login. Os 24 testes passaram e o PR #2001 está pronto para revisão.",
+            "Claude Code fixed the sign-in redirect. All 24 tests passed and PR #2001 is ready for review.",
+          ),
+          email: translate(
+            "Claude Code tratou e-mails duplicados na API e adicionou um teste de regressão.",
+            "Claude Code handled duplicate emails in the API and added a regression test.",
+          ),
+          api: translate(
+            "Codex documentou a paginação de pull requests com uma chamada de exemplo.",
+            "Codex documented pull request pagination with an example request.",
+          ),
+        };
+        setImage("chat", expanded ? "chat" : "compact", descriptions[session]);
+      }
+
+      // A aba selecionada mostra texto e desloca as outras três no painel de 417 px.
+      function showTab(tab) {
+        currentTab = tab;
+        const widths = translate([89, 69, 99, 100], [78, 69, 70, 89]);
+        let x = 8;
+        tabs.forEach((b, i) => {
+          const active = b.dataset.tab === tab;
+          const width = active ? widths[i] : 22;
+          b.hidden = session !== "login" && i > 1;
+          b.title = b.getAttribute("aria-label");
+          b.setAttribute("aria-pressed", active);
+          b.style.left = ((x - 2) / 417) * 100 + "%";
+          b.style.width = ((width + 4) / 417) * 100 + "%";
+          x += width + 4;
+        });
+        const details = {
+          changes: translate(
+            "Arquivos modificados e controles de commit e push.",
+            "Modified files and commit and push controls.",
+          ),
+          files: translate("Árvore de arquivos do repositório.", "Repository file tree."),
+          checks: translate("Lint, testes e build aprovados no PR #2001.", "Lint, tests and build passed on PR #2001."),
+          comments: translate(
+            "Revisão aprovada com comentários sobre o teste de login.",
+            "Approved review with comments on the sign-in test.",
+          ),
+        };
+        setImage("review", tab, details[tab]);
+        feedback.hidden = tab !== "checks" && tab !== "comments";
+        feedback.style.top = ((tab === "checks" ? 199 : translate(214.5, 195)) / 820) * 100 + "%";
+        feedback.style.width = (translate(218, 200) / 417) * 100 + "%";
+        status.textContent = details[tab];
+      }
+      function showSession(button, focus = false) {
+        session = button.dataset.session;
+        sessions.forEach((b) => {
+          b.setAttribute("aria-pressed", b === button);
+          b.title = b.getAttribute("aria-label");
+        });
+        setImage(
+          "sessions",
+          "sessions",
+          translate("Barra lateral do Bosun com três sessões de exemplo.", "Bosun sidebar with three sample sessions."),
+        );
+        showChat(true);
+        showTab(session === "login" ? "checks" : "changes");
+        showPanel("demo-chat", focus);
+        status.textContent = demo.querySelector("#demo-chat img").alt;
+      }
+      panels.forEach((b) => (b.onclick = () => showPanel(b.getAttribute("aria-controls"))));
+      sessions.forEach((b) => (b.onclick = () => showSession(b, true)));
+      tabs.forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+      tasks.onclick = () => showChat(tasks.getAttribute("aria-expanded") !== "true");
+      demo.querySelector(".demo-back").onclick = () => showPanel("demo-sessions", true);
+      demo.querySelector(".demo-forward").onclick = () => showPanel("demo-review", true);
+      feedback.onclick = () => document.querySelectorAll("#review button")[currentTab === "checks" ? 0 : 1].click();
+      showSession(sessions[0]);
       function group(q, fn) {
         const bs = document.querySelectorAll(q + " button");
         bs.forEach(
@@ -2472,15 +2316,6 @@
             }),
         );
       }
-      group(".side", (i) => {
-        selected = i;
-        render();
-      });
-      group(".switch", (i) => {
-        view = i;
-        render();
-      });
-      render();
       $("#help").onclick = () => ($("#limites").open = true);
       $("#more").onclick = () => {
         const list = $("#moreList");

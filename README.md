@@ -17,6 +17,12 @@ Abra http://localhost:8080.
 - `index.html`: a página inteira (estilos, textos dos dois idiomas e demonstrações interativas e links dos instaladores).
 - `assets/`: ilustração do farol, ícones, imagens, fontes e suas licenças.
 
+## Prévia do app
+
+A seção `#produto` usa capturas do Bosun no modo mock, com dados de exemplo em português e inglês. As interações alternam imagens em `assets/demo/{pt,en}/`. A prévia funciona sem conexão com o backend do app.
+
+Para atualizar as capturas, use o tema escuro e escala de dispositivo 2×. Em uma janela de 1344 × 820 px, capture a barra lateral (336 px), a conversa (591 px) e o painel da direita (417 px) separadamente. A conversa compacta usa uma janela de 390 × 720 px. Se a interface mudar, confira as áreas clicáveis das sessões, tarefas e abas em ambos os idiomas. Use apenas contas e repositórios fictícios.
+
 ## Publicação
 
 A cada push na `main`, a Action `.github/workflows/deploy.yml` publica o site no Cloudflare Pages (projeto `bosun-site`, em https://usebosun.dev e https://bosun-site-93p.pages.dev; o subdomínio sem sufixo já era de outra conta). Ela usa dois secrets do repositório:
