@@ -19,6 +19,7 @@ p{color:var(--text);font-size:18px;margin:0;text-wrap:pretty}
 .intro{font-size:21px;margin-bottom:46px}
 section{display:flex;gap:25px;padding:30px 0;border-top:1px solid var(--edge)}
 section span,aside strong{color:var(--ink);font:550 14px Mono;text-transform:uppercase;letter-spacing:.06em}
+section p+p{margin-top:12px}
 article .button{margin-top:20px}
 aside{display:flex;flex-direction:column;gap:17px;border-left:1px solid var(--edge);padding-left:28px;align-self:start}
 aside a{color:var(--text)}
