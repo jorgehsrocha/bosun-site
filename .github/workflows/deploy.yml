@@ -32,7 +32,7 @@ jobs:
         if: env.HAS_CF == 'true'
         run: |
           mkdir dist
-          cp -r index.html assets dist/
+          cp -r index.html assets favicon.ico favicon.png apple-touch-icon.png dist/
 
       - uses: actions/setup-node@v4
         if: env.HAS_CF == 'true'
