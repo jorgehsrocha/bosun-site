@@ -6,7 +6,7 @@
     <title>Bosun — Do backlog à produção</title>
     <meta
       name="description"
-      content="Coordene dezenas de agentes em paralelo com o Bosun. Distribua tarefas, acompanhe a CI e revise mudanças antes de levá-las à produção. Para macOS, Windows e Linux."
+      content="Coordene Claude Code, Codex e outros agentes em paralelo com o Bosun. Acompanhe testes, revise código e gerencie custos no macOS, Windows ou Linux."
     />
     <link rel="canonical" href="https://usebosun.dev/" />
     <!-- Card de compartilhamento (WhatsApp, Slack, LinkedIn, X): imagem 1200x630 com URL absoluta; a miniatura quadrada recorta o centro, onde fica o Giro -->
@@ -237,175 +237,44 @@
         margin: clamp(44px, 4vw, 85px) auto 0;
       }
       .window {
-        display: grid;
-        grid-template-columns: 336fr 591fr 417fr;
-        overflow: hidden;
-        border-radius: 16px;
-        background: #111617;
-        box-shadow:
-          0 0 0 6px #fff9,
-          0 0 0 7px #373a3420,
-          0 25px 54px -14px #27262452;
+        background:#111617;
+        width:100%;
+        aspect-ratio:1344/820;
+        overflow:hidden;
+        border-radius:16px;
+        box-shadow:0 0 0 6px #fff9,0 0 0 7px #373a3420,0 25px 54px -14px #27262452;
       }
-      .demo-panel {
-        position: relative;
-        min-width: 0;
+      .window iframe { display:block; border:0; transform-origin:top left; pointer-events:none }
+      .demo figcaption {
+        display:flex; align-items:center; justify-content:center; gap:24px;
+        margin:0 auto 21px; width:fit-content; padding:0 12px;
+        font-size:14px; font-weight:550; color:var(--subtle,#636d69); background:var(--surface,#f7f9f6);
       }
-      .demo-panel picture,
-      .demo-panel img {
-        display: block;
-        width: 100%;
-        height: auto;
+      .demo figcaption button {
+        padding:4px 1px 9px; transition:color .18s;
+        background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;
       }
-      .demo-panel img {
-        user-select: none;
+      .demo figcaption button:is(:hover,:focus-visible,.current) { color:var(--accent) }
+      .demo figcaption .current { background-size:100% 2px }
+      @media(min-width:896px) and (max-width:1130px) {
+        #produto figcaption { gap:1.4vw; font-size:13px }
       }
-      .demo-panel button,
-      .demo-feedback {
-        border-radius: 5px;
-      }
-      .demo-panel button:hover,
-      .demo-feedback:hover,
-      .demo-panel :focus-visible {
-        background: #2dd4bf16;
-        box-shadow: inset 0 0 0 1px #5eead4a8;
-      }
-      .demo-panel :focus-visible {
-        outline: 2px solid #5eead4;
-        outline-offset: -2px;
-      }
-      .demo-choices,
-      .demo-tabs,
-      .demo-todos,
-      .demo-feedback,
-      .demo-back,
-      .demo-forward {
-        position: absolute;
-      }
-      .demo-choices {
-        display: grid;
-        grid-template-rows: repeat(3, 1fr);
-        top: calc(474 / 820 * 100%);
-        left: calc(38 / 336 * 100%);
-        height: calc(108 / 820 * 100%);
-        width: calc(285 / 336 * 100%);
-      }
-      .demo-todos {
-        top: calc(56 / 820 * 100%);
-        left: 0;
-        width: 100%;
-        height: calc(42 / 820 * 100%);
-      }
-      .demo-tabs {
-        inset: 0 0 auto 0;
-        height: calc(40 / 820 * 100%);
-      }
-      .demo-tabs button {
-        position: absolute;
-        top: 0;
-        height: 100%;
-      }
-      .demo-feedback {
-        left: calc(16 / 417 * 100%);
-        height: calc(32 / 820 * 100%);
-      }
-      .demo-status {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
-      .demo-nav,
-      .demo-forward,
-      .demo-back {
-        display: none;
-      }
-      @media (max-width: 1130px) {
-        .demo {
-          width: 91%;
+      @media(max-width:895px) {
+        #produto figcaption {
+          display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px;
+          width:100%; padding:4px; font-size:clamp(11px,3.35vw,13px); line-height:1.25;
+        }
+        #produto figcaption button {
+          min-height:44px; padding:4px 2px; text-wrap:balance;
+        }
+        #produto figcaption .current {
+          background-color:color-mix(in srgb,var(--accent) 9%,transparent);
         }
       }
-      @media (max-width: 840px) {
-        .demo {
-          width: min(91%, 417px);
-          margin-top: 105px;
-        }
-        .demo-nav {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          padding: 4px;
-          border: 1px solid var(--edge);
-          border-radius: 12px;
-          background: #f7f9f6;
-          margin-bottom: 14px;
-          font-size: 14px;
-          font-weight: 600;
-        }
-        .demo-nav button {
-          min-height: 39px;
-          border-radius: 8px;
-        }
-        .demo-nav [aria-pressed="true"] {
-          background: #dbeee9;
-          color: #005b53;
-        }
-        .window {
-          display: flex;
-          aspect-ratio: 390/720;
-          border-radius: 12px;
-          justify-content: center;
-        }
-        .window[data-panel="demo-sessions"] {
-          background: #0c1112;
-        }
-        .window[data-panel="demo-review"] {
-          background: #191f20;
-        }
-        .demo-panel {
-          display: none;
-          height: 100%;
-        }
-        .window[data-panel="demo-chat"] #demo-chat,
-        .window[data-panel="demo-sessions"] #demo-sessions,
-        .window[data-panel="demo-review"] #demo-review {
-          display: block;
-        }
-        #demo-chat {
-          width: 100%;
-        }
-        #demo-sessions {
-          aspect-ratio: 336/820;
-        }
-        #demo-review {
-          aspect-ratio: 417/820;
-        }
-        .demo-back,
-        .demo-forward {
-          display: flex;
-          top: 0;
-          width: 11%;
-          height: 7.8%;
-        }
-        .demo-back {
-          left: 0;
-        }
-        .demo-forward {
-          right: 0;
-        }
-        .demo-todos {
-          top: calc(56 / 720 * 100%);
-          height: calc(42 / 720 * 100%);
-        }
-        .demo-panel :focus-visible {
-          outline-width: 2px;
-        }
-      }
-      @media (max-width: 600px) {
-        .demo {
-          margin-top: 120px;
-        }
-      }
+      @media(prefers-reduced-motion:reduce) { .demo figcaption button { transition:none } }
+      @media(max-width:1130px) { .demo { width:94% } }
+      @media(max-width:895px) { .demo { width:min(93%,420px); margin-top:105px } .window { aspect-ratio:390/844 } }
+      @media(max-width:600px) { .demo { margin-top:120px } }
       .dots {
         width: 64px;
         display: flex;
@@ -495,69 +364,174 @@
         width: 20px;
         border-top: 2px solid #008c82;
       }
-      .visual {
-        border-radius: 20px;
-        background: #dfebe6;
-        background-image: radial-gradient(#37462425 0.8px, transparent 0.8px);
-        background-size: 9px 9px;
-        padding: 8%;
-        overflow: hidden;
+      /* Navegador e painel de edição do Bosun, adaptados para a demonstração. */
+      @media(min-width:1001px) {
+        #interface { grid-template-columns:34% minmax(0,1fr); gap:5% }
       }
-      .browser {
-        background: white;
-        border: 1px solid #0001;
-        border-radius: 13px;
-        box-shadow: 0 13px 28px #16221118;
-        overflow: hidden;
+      @media(max-width:1000px) {
+        #interface { grid-template-columns:minmax(0,1fr); gap:30px }
       }
-      .url {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 13px;
-        background: #202324;
-        color: #cbcfd2;
-        font: 12px var(--mono);
+      #preview {
+        padding:clamp(12px,1.65vw,24px); min-width:0; container-type:inline-size;
+        border-radius:20px; background:radial-gradient(#37462425 1px,transparent 1px) 0 0/10px 10px,#dfebe6;
       }
-      .url .dots i {
-        width: 9px;
-        height: 9px;
+      #vp-playback { margin-top:10px; padding:6px 0; gap:6px; color:var(--accent); font-size:14px; font-weight:550 }
+      #vp-playback svg { width:16px; height:16px; stroke-width:2.5 }
+      #vp-playback:hover { text-decoration:underline }
+      .vp-switch,.vp-switch-group,.vp-palette,.vp-inks,.vp-pens,.vp-commands,.vp-note-actions {
+        display:flex; align-items:center; justify-content:center; gap:6px;
       }
-      .store {
-        padding: 7% 9%;
-        color: #25372a;
+      .vp-switch { justify-content:space-between; margin-bottom:17px }
+      .vp-switch>button { width:36px; height:36px; border-radius:50%; color:#18514b; background:#f7f9f6; border:1px solid #b5cec8 }
+      .vp-switch>button:first-child svg { transform:rotate(180deg) }
+      .vp-switch button:hover { background:white; color:var(--accent) }
+      .vp-switch-group { background:#cddfd9; border-radius:10px; padding:4px; gap:2px }
+      .vp-switch-group button { font-size:14px; font-weight:560; color:#35534e; padding:7px 14px; border-radius:7px; gap:8px }
+      .vp-switch-group button[aria-pressed=true] { background:white; color:#00655c; box-shadow:0 1px 5px #27433818 }
+      .vp-switch-group svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.75; fill:none; stroke-linecap:round; stroke-linejoin:round }
+      #vp-drawing .vp-toolbar .vp-primary { padding-inline:12px }
+      .vp-paper { position:relative; background:white; padding:0 0 14px; color:#213b2c }
+      .vp-paper .vp-shop { max-width:440px; margin:auto; padding-top:12px; padding-bottom:10px }
+      .vp-paper .vp-logo { margin-bottom:12px; padding-bottom:9px }
+      .vp-paper .vp-product { margin-block:12px }
+      .vp-paper .vp-total { padding-block:10px }
+      .vp-paper h3 { font-size:22px; line-height:1.25; letter-spacing:-.03em }
+      .vp-paper .vp-pay { display:block; padding:10px; text-align:center; border-radius:7px; background:#204731; color:white; font-size:15px; font-weight:560 }
+      .vp-palette-wrap { position:relative; z-index:1; background:white; padding:12px 5px 0 }
+      .vp-palette {
+        position:relative; margin:auto; width:fit-content; max-width:100%; flex-wrap:wrap; gap:8px;
+        color:#e7efec; background:#191f20; border:1px solid #30393a; padding:6px; border-radius:12px;
+        box-shadow:0 3px 6px #0003,0 9px 20px #0002;
       }
-      .store strong {
-        font-size: 21px;
-        letter-spacing: -1px;
+      .vp-pens,.vp-commands { gap:3px }
+      .vp-palette button:not(.vp-primary) { width:31px; height:31px; border-radius:6px }
+      .vp-palette button:not(.vp-primary):enabled:hover { background:#374345 }
+      .vp-pens button[aria-pressed=true] { color:var(--active); background:#1c4642 }
+      .vp-inks { gap:3px; padding-inline:5px; border-inline:1px solid #445050 }
+      .vp-inks button::after { content:""; width:16px; height:16px; border-radius:50%; background:var(--ink-color) }
+      .vp-inks button[aria-pressed=true]::after { outline:2px solid white; outline-offset:2px }
+      .vp-palette .vp-primary { gap:5px }
+      #vp-canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; touch-action:none; user-select:none }
+      #vp-drawing .vp-note-box { padding:13px; border-top:1px solid var(--line) }
+      .vp-note-box textarea { background:#101516; border:1px solid #3b4849; border-radius:6px; margin:6px 0; display:block; color:white; width:100%; font:14px "IBM Plex Sans",sans-serif; padding:8px; resize:vertical }
+      .vp-note-actions { gap:16px; justify-content:flex-end }
+      .vp-note-actions [role=status] { color:#76e3ad; margin-right:auto }
+      @container (max-width:560px) {
+        .vp-switch-group button { font-size:13px; padding:7px 10px }
+        .vp-switch-group svg { display:none }
+        .vp-switch>button { width:32px; height:32px }
+        .vp-palette { gap:5px; padding:5px }
+        .vp-pens { width:100% }
+        .vp-inks { border:0; padding:0 }
+        .vp-palette button:not(.vp-primary) { width:29px; height:30px }
+        .vp-palette .vp-primary svg { display:none }
+        .vp-palette .vp-primary { padding-inline:8px!important }
+        .vp-note-actions { flex-wrap:wrap }
       }
-      .store h3 {
-        font-size: clamp(26px, 2.4vw, 44px);
-        letter-spacing: -0.03em;
-        line-height: 1.07;
-        margin: 28px 0 8px;
+      @container (max-width:325px) {
+        .vp-switch { gap:3px }
+        .vp-switch-group button { font-size:12px; padding:7px 6px }
+        .vp-palette button:not(.vp-primary) { width:25px }
+        .vp-inks { gap:1px }
       }
-      .store small {
-        font-size: 14px;
-        color: #546254;
+      #preview [hidden] { display:none!important }
+      .vp-browser {
+        --line:#30393a; --active:#2dd4bf; --muted:#afbbbb;
+        background:#191f20; color:#f1f5f4; border:1px solid #273032;
+        font-size:13px; border-radius:12px; overflow:hidden; box-shadow:0 10px 24px #16221122;
       }
-      .store div {
-        margin-top: 25px;
-        font-size: 14px;
-        width: fit-content;
-        border: 1px solid #bac1b5;
-        padding: 6px 12px;
-        border-radius: 4px;
-        transition: 0.3s;
+      .vp-browser svg:not(.vp-product svg) {
+        width:16px; height:16px; flex:none; fill:none; stroke:currentColor;
+        stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
       }
-      .changed .store div {
-        background: #204731;
-        color: #fff;
-        border-color: #204731;
-        border-radius: 9px;
-        padding: 12px 26px;
-        outline: 1px dashed #008c82;
-        outline-offset: 4px;
+      .vp-browser :is(button,input,textarea):focus-visible { outline:2px solid #56acef; outline-offset:1px }
+      .vp-browser button:disabled { cursor:default; opacity:.52 }
+      .vp-tabs,.vp-tabs span,.vp-toolbar,.vp-history,.vp-head,.vp-actions,.vp-logo,.vp-total,.vp-product {
+        display:flex; align-items:center; gap:7px;
+      }
+      .vp-tabs { background:#101617; padding:8px 10px; gap:0; font-size:12px; color:var(--muted) }
+      .vp-tabs span { background:#191f20; padding:0 11px; height:30px; border-radius:7px; white-space:nowrap }
+      .vp-tabs b { font-size:18px; color:#e38a61 }
+      .vp-tabs span:nth-child(2) { background:#293233; color:white }
+      .vp-toolbar { padding:9px; border-block:1px solid var(--line); color:var(--muted); gap:6px }
+      .vp-toolbar button,.vp-toolbar code,.vp-history svg { border:1px solid var(--line); border-radius:6px; padding:6px 8px; height:32px }
+      .vp-history { opacity:.65; gap:6px }
+      #preview .vp-history svg { width:32px; height:32px }
+      .vp-toolbar code { min-width:0; flex:1; color:#e3eae8; background:#101516; font:12px/18px var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+      #vp-toggle { color:var(--active); font-weight:560; gap:6px; border-color:#276961 }
+      #vp-toggle[aria-pressed=true],#preview .vp-primary { background:var(--active); color:#0b1718; font-weight:600 }
+      #preview .vp-primary { padding:7px 11px; border-radius:6px; min-height:32px }
+      #preview .vp-primary:not(:disabled):hover,#vp-toggle:hover { background:#5eead4; color:#091619 }
+      .vp-content { display:flex; min-height:354px }
+      .vp-shop {
+        flex:1; min-width:0; padding:22px clamp(16px,4cqw,32px); color:#213b2c;
+        background:#fff; overflow-wrap:anywhere;
+      }
+      .vp-logo,.vp-total { justify-content:space-between }
+      .vp-logo { padding-bottom:15px; margin-bottom:24px; border-bottom:1px solid #e4e9e4; font-size:22px; font-weight:700; letter-spacing:-1px }
+      #preview .vp-logo svg { width:19px; height:19px }
+      #vp-title { font-size:clamp(20px,4cqw,26px); font-weight:650; letter-spacing:-.03em; line-height:1.2; text-align:left; max-width:100%; justify-content:start }
+      .vp-product { margin:18px 0; gap:12px; font-size:15px }
+      .vp-product svg { width:54px; height:54px }
+      .vp-product small { display:block; color:#637067; font-size:13px }
+      .vp-total { padding:16px 0; margin:0 0 6px; border-top:1px solid #e4e9e4; font-size:15px }
+      #example { width:100%; border-radius:7px; font-size:15px; font-weight:560 }
+      .vp-shop button { overflow-wrap:anywhere; transition:none }
+      .vp-shop button:hover { box-shadow:0 0 0 2px #7dd3fc }
+      #preview .vp-shop [aria-pressed=true] { outline:2px dashed #38bdf8; outline-offset:2px }
+      #editControls { width:48%; border-left:1px solid var(--line); min-width:0; display:flex; flex-direction:column; color-scheme:dark }
+      .vp-head { padding:7px 12px; min-height:41px; border-bottom:1px solid var(--line) }
+      .vp-head code { color:var(--active); font:12px var(--mono) }
+      .vp-head span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+      #vp-close,#reset { color:var(--muted); width:26px; height:26px; flex:none }
+      #vp-close { margin-left:auto; font-size:19px }
+      #vp-close:hover,#reset:enabled:hover,#vp-reload:hover { background:#354143; color:white }
+      #vp-fields { flex:1; display:flex; flex-direction:column }
+      .vp-section { padding:10px 12px 12px; border-bottom:1px solid var(--line) }
+      .vp-section strong { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px }
+      .vp-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+      #editControls label { display:block; position:relative; color:var(--muted); font:11px/1.5 var(--mono) }
+      #editControls input,#editControls textarea {
+        display:block; margin-top:3px; width:100%; height:32px; border-radius:6px; padding:5px 7px;
+        color:#edf2f0; background:#101516; border:1px solid var(--line); font:13px var(--mono);
+      }
+      #editControls textarea { resize:vertical; height:54px }
+      #editControls #caption,#editControls textarea { font:14px "IBM Plex Sans",sans-serif }
+      #editControls input[type=color] { cursor:pointer; padding:2px 4px }
+      #editControls input[type=number] { appearance:textfield; padding-right:25px }
+      #editControls input::-webkit-inner-spin-button { appearance:none }
+      #editControls label:has(input[type=number])::after { content:"px"; position:absolute; top:27px; right:8px; pointer-events:none }
+      #editControls s[hidden] { display:none }
+      #editControls input.changed { border-color:#ff2e93; color:#ff81bc }
+      #editControls s { display:block; word-break:break-word; color:var(--muted); margin-top:3px }
+      .vp-actions { padding:9px 11px; margin-top:auto; color:var(--muted); font-size:12px }
+      @container (min-width:493px) and (max-width:560px) {
+        .vp-history { display:none }
+        #editControls label { font-size:10px }
+        .vp-actions { padding:8px; gap:3px }
+      }
+      #vp-count { flex:1; line-height:1.25 }
+      #vp-review,#editResult { padding:14px; display:grid; gap:14px; overflow-wrap:anywhere }
+      #vp-summary { display:grid; gap:6px; font:12px/1.5 var(--mono) }
+      #vp-summary div { display:flex; gap:8px; flex-wrap:wrap; align-items:baseline; color:var(--active) }
+      #vp-summary b { color:#e7ecea; font-weight:500 }
+      #editResult strong { color:#76e3ad }
+      #editResult small { color:var(--muted); font-size:13px }
+      #editResult #snippet { margin:0; font:12px/1.65 var(--mono); color:#a4e1c5; white-space:pre-wrap; overflow-wrap:anywhere }
+      @container (max-width:492px) {
+        .vp-content { flex-direction:column; min-height:0 }
+        #editControls { width:100%; border-left:0 }
+        .vp-shop { padding:15px 20px 20px }
+        .vp-logo { margin-bottom:14px; padding-bottom:10px }
+        .vp-product { margin:12px 0 }
+        .vp-product svg { width:42px; height:42px }
+        .vp-total { padding:11px 0 }
+        .vp-history,.vp-tabs span:last-child { display:none }
+        .vp-tabs span { padding:0 7px; font-size:11px }
+        .vp-toolbar { flex-wrap:wrap }
+        .vp-toolbar code { flex-basis:185px; font-size:11px }
+        #vp-toggle { padding:5px 10px }
+        .vp-section { padding:8px 12px }
       }
       .control {
         display: inline-flex;
@@ -804,27 +778,17 @@
           font-size: 13px;
           padding: 9px 12px;
         }
-        .visual,
         .chart {
           padding: 5%;
         }
-        .store {
-          padding: 7%;
-        }
         .end img {
           width: 136px;
-        }
-        .url {
-          font-size: 10px;
         }
         .end {
           padding: 48px 15px;
         }
         .end h2 {
           font-size: 45px;
-        }
-        .store small {
-          display: block;
         }
         .hint {
           font-size: 12px;
@@ -937,7 +901,6 @@
       .crew {
         padding: 80px 0 90px;
         text-align: center;
-        border-top: 1px solid var(--edge);
       }
       .crew .tag {
         justify-content: center;
@@ -994,9 +957,12 @@
       #routines button[aria-pressed="true"]:after {
         content: "";
         position: absolute;
-        left: 100%;
-        width: 24%;
-        border-top: 2px dashed #008c82;
+        pointer-events: none;
+        top: calc(50% - 1px);
+        left: calc(100% + 1px);
+        width: calc(8% / .35 + 1px);
+        height: 2px;
+        background: repeating-linear-gradient(to right, #008c82 0 4px, transparent 4px 8px);
       }
       #routines b {
         color: #007268;
@@ -1013,7 +979,12 @@
         margin-top: 3px;
         letter-spacing: 0;
       }
+      /* Keep the conversation at the height of the longest example. */
+      #thread > div { grid-area: 1 / 1; min-width: 0; }
+      #thread > [aria-hidden="true"] { visibility: hidden; }
       #thread {
+        display: grid;
+        align-items: start;
         background: #ffffff;
         border: 1px solid #d9d7cf;
         border-radius: 15px;
@@ -1090,76 +1061,15 @@
         font-weight: 610;
         font-size: 15px;
       }
-      #guide {
+      #guide, #vp-draw-guide {
         font-size: 15px;
         color: #5c5b52;
         margin-top: 5px;
       }
-      .visual {
-        padding: 6%;
-      }
-      .store {
-        padding: 6% 8%;
-      }
-      .store h3 {
-        margin: 17px 0 8px;
-      }
-      .store .target {
-        padding: 0;
-        border: 0;
-        position: relative;
-      }
-      #example {
-        border-radius: 7px;
-        padding: 9px 21px;
-        border: 1px solid #b9c6bb;
-        min-height: 39px;
-        outline: 1.5px dashed #008c82;
-        outline-offset: 4px;
-        overflow-wrap: anywhere;
-        max-width: 100%;
-      }
-      #example:hover {
-        background: #edf6f1;
-      }
-      .pointer {
-        pointer-events: none;
-        position: absolute;
-        width: 27px;
-        right: -17px;
-        bottom: -15px;
-        filter: drop-shadow(0px 2px 2px #0002);
-      }
-      .editing .pointer {
-        display: none;
-      }
-      .editbar {
-        padding: 18px;
-        background: #202324;
-        color: white;
-        font-size: 13px;
-      }
-      .editbar .row button {
-        font-size: 12px;
-        color: #d7d9d8;
-      }
-      .editbar .row button:hover {
-        text-decoration: underline;
-      }
-      .editbar code,
       .ciLog code {
         font: 12px var(--mono);
         color: #94ebe0;
       }
-      .fields {
-        display: grid;
-        grid-template-columns: minmax(100px, 1fr) auto auto;
-        gap: 16px;
-        margin: 15px 0;
-        color: #cbcfcf;
-      }
-      .fields input,
-      .fields select,
       .ci textarea {
         display: block;
         color: white;
@@ -1172,26 +1082,6 @@
         min-width: 0;
         margin-top: 5px;
         height: 38px;
-      }
-      .fields label {
-        min-width: 0;
-      }
-      .swatches {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        height: 38px;
-        margin-top: 5px;
-      }
-      .swatches button {
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
-        border: 1px solid #fff6;
-      }
-      .swatches [aria-pressed="true"] {
-        outline: 2px solid white;
-        outline-offset: 2px;
       }
       .demoBtn {
         display: flex;
@@ -1210,12 +1100,6 @@
         color: #92ded4;
         background: #20413c;
         cursor: progress;
-      }
-      #snippet {
-        font: 13px/1.65 var(--mono);
-        color: #a4e1c5;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
       }
       .ci {
         padding: clamp(18px, 2.5vw, 38px);
@@ -1374,27 +1258,24 @@
             transform: scaleY(0.05);
           }
         }
-        @keyframes aim {
-          50% {
-            transform: translate(-5px, -4px);
-          }
+        @keyframes routine-flow {
+          to { background-position: 8px 8px; }
         }
-        .pointer {
-          animation: aim 1.7s ease 3;
+        #routines button[aria-pressed="true"]:after {
+          animation: routine-flow .9s linear infinite;
         }
-        .botMsg,
-        .outcomes,
-        .ciLog,
-        .editbar {
+        #thread > [aria-hidden="false"] .botMsg,
+        #thread > [aria-hidden="false"] .outcomes,
+        .ciLog {
           animation: arrive 0.3s ease both;
         }
-        .botMsg:nth-child(4) {
+        #thread > [aria-hidden="false"] .botMsg:nth-child(4) {
           animation-delay: 0.13s;
         }
-        .botMsg:nth-child(5) {
+        #thread > [aria-hidden="false"] .botMsg:nth-child(5) {
           animation-delay: 0.26s;
         }
-        .outcomes {
+        #thread > [aria-hidden="false"] .outcomes {
           animation-delay: 0.4s;
         }
         .bars i {
@@ -1416,7 +1297,7 @@
           grid-template-columns: 36% 59%;
         }
         #routines button[aria-pressed="true"]:after {
-          width: 14%;
+          width: calc(5% / .36 + 1px);
         }
         nav {
           gap: 17px;
@@ -1449,12 +1330,6 @@
         #routines small {
           font-size: 12px;
         }
-        .fields {
-          grid-template-columns: 1fr 1fr;
-        }
-        .fields label:first-child {
-          grid-column: 1/-1;
-        }
       }
       @media (max-width: 840px) {
         .hero > p:not(.hint) {
@@ -1476,7 +1351,7 @@
         #routines {
           display: flex;
           gap: 6px;
-          margin-bottom: 14px;
+          margin-bottom: 22px;
         }
         #routines button {
           flex: 1;
@@ -1485,9 +1360,15 @@
           line-height: 1.35;
         }
         #routines b,
-        #routines small,
-        #routines button:after {
+        #routines small {
           display: none;
+        }
+        #routines button[aria-pressed="true"]:after {
+          top: calc(100% + 1px);
+          left: calc(50% - 1px);
+          width: 2px;
+          height: 22px;
+          background: repeating-linear-gradient(to bottom, #008c82 0 4px, transparent 4px 8px);
         }
         .night .ci {
           order: 2;
@@ -1558,12 +1439,6 @@
         .ci small {
           font-size: 10px;
         }
-        .fields {
-          gap: 10px;
-        }
-        .editbar {
-          padding: 13px;
-        }
         #metrics button {
           font-size: 12px;
           padding: 9px 5px;
@@ -1605,8 +1480,7 @@
         }
       }
       .headActions,
-      .langs,
-      .installer-links {
+      .langs {
         display: flex;
         align-items: center;
         gap: 16px;
@@ -1624,42 +1498,6 @@
       .langs button[aria-pressed="true"] {
         color: #005b53;
         background: #deede8;
-      }
-      .installers {
-        display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
-        max-width: 850px;
-        margin: auto;
-        justify-content: center;
-      }
-      .installers > div {
-        padding: 20px;
-        background: #f7f9f6;
-        border: 1px solid #bed6d0;
-        border-radius: 14px;
-        flex: 1 1 220px;
-        max-width: 310px;
-      }
-      .installers h3 {
-        font-size: 20px;
-        letter-spacing: -0.02em;
-        margin: 0 0 14px;
-      }
-      .installer-links {
-        justify-content: center;
-        gap: 8px;
-      }
-      .installer-links a {
-        font-size: 14px;
-        padding: 10px 13px;
-        border-radius: 8px;
-      }
-      .installers small {
-        display: block;
-        font: 12px var(--mono);
-        margin-top: 13px;
-        color: #48615d;
       }
       @media (max-width: 1050px) {
         header nav {
@@ -1686,103 +1524,242 @@
           display: none;
         }
       }
+          /* Extensões da prévia */
+      .extra { border-top:1px solid var(--edge); padding:88px 0 }
+      .extra .intro { font-size:18px; color:#535854; margin:20px 0 34px; max-width:65ch; text-wrap:pretty }
+      html { scroll-padding-top:100px }
+      #top {
+        position:sticky;
+        top:0;
+        z-index:30;
+        background:#f7f9f6;
+        box-shadow:0 0 0 100vmax #f7f9f6;
+        clip-path:inset(0 -100vmax);
+      }
+      #fluxo { padding-block:clamp(50px,5vw,78px) }
+      #fluxo .tag { justify-content:center; margin-bottom:14px }
+      #fluxo .tag:after { content:""; width:20px; border-top:2px solid var(--accent) }
+      #flow-title { text-align:center }
+      .stages {
+        display:grid;
+        grid-template-columns:repeat(5,1fr);
+        max-width:860px;
+        margin:36px auto 30px;
+      }
+      .stages button {
+        position:relative;
+        flex-direction:column;
+        gap:8px;
+        font-weight:550;
+        color:#525d59;
+      }
+      .stages button:not(:first-child)::before {
+        content:"";
+        position:absolute;
+        top:22px;
+        right:calc(50% + 33px);
+        width:calc(100% - 66px);
+        border-top:2px dotted #b4c5bf;
+      }
+      .stages button.reached::before { border-top:2px solid var(--accent) }
+      .stages span {
+        display:grid;
+        place-items:center;
+        width:46px;
+        height:46px;
+        border-radius:50%;
+        border:1px solid #cdd8d4;
+        background:#fff;
+      }
+      #fluxo svg {
+        width:21px; height:21px; fill:none; stroke:currentColor;
+        stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+      }
+      .stages .reached,.stages button:hover { color:#00655c }
+      .stages .reached span,.stages button:hover span { background:#dfefea; border-color:#a3cfc6 }
+      .stages button[aria-pressed=true] span {
+        background:var(--accent); color:white; border-color:transparent;
+        box-shadow:0 0 0 5px #d4ebe5;
+      }
+      .flow-scene {
+        display:grid;
+        grid-template-columns:43% 52%;
+        align-items:center;
+        gap:5%;
+        padding:44px 6%;
+        border-radius:22px;
+        background:
+          linear-gradient(90deg,#e2eee9 28%,transparent 80%),
+          radial-gradient(#32655830 1px,transparent 1px) 0 0/11px 11px,#dfebe6;
+      }
+      #flow-index { font:550 13px var(--mono); color:#00655c; letter-spacing:.06em }
+      #step-title { margin:14px 0; font-size:clamp(26px,2.35vw,36px); font-weight:580; line-height:1.14; letter-spacing:-.03em; text-wrap:balance }
+      #description { color:#40534c; font-size:18px; line-height:1.55; max-width:38ch; text-wrap:pretty }
+      .flow-nav { display:flex; gap:10px; margin-top:26px }
+      .flow-nav button { height:44px; border-radius:9px }
+      #previous { width:44px; border:1px solid #92b1a8; color:#005d54 }
+      #previous:disabled { opacity:.42; cursor:default }
+      #previous:not(:disabled):hover { background:#ffffff88 }
+      #previous svg { transform:rotate(180deg) }
+      #next { background:var(--accent); color:white; padding:0 17px; font-weight:550 }
+      #next:hover { background:#00655c }
+      .flow-art { min-height:308px; display:grid; align-items:center; justify-items:center }
+      #step-image {
+        display:block;
+        width:100%;
+        max-width:480px;
+        cursor:zoom-in;
+        color:#f1f5f4;
+        background:#191f20;
+        text-align:left;
+        border-radius:15px;
+        border:1px solid #273637;
+        box-shadow:0 14px 30px #092f2824,0 3px 6px #12232118;
+        overflow:hidden;
+        font-size:16px;
+      }
+      #step-image:focus-visible { outline-offset:5px }
+      #step-image .app-row { display:flex; align-items:center; gap:12px; min-width:0 }
+      #step-image .app-head { padding:15px 22px; color:#aab9b7; background:#101617; border-bottom:1px solid #303c3c }
+      #step-image .app-head strong { color:#ccefe8; font-weight:500 }
+      #step-image .app-head svg:first-child { color:#2dd4bf }
+      #step-image .push { margin-left:auto }
+      #step-image .app-body { display:grid; gap:17px; padding:24px }
+      #step-image .app-foot { padding:14px 22px; border-top:1px solid #364141; color:#a9bab7; font:500 13px var(--mono) }
+      #step-image .muted { color:#afbebd; font-size:14px }
+      #step-image .passed { color:#71e6a0 }
+      #step-image .teal { color:#5eead4 }
+      #step-image .violet { color:#c3a8ff }
+      #step-image .task { font-size:21px; letter-spacing:-.02em; font-weight:550; line-height:1.24 }
+      #step-image .branch { display:block; width:100%; height:48px }
+      #step-image .branch circle { fill:#191f20; stroke-width:2.5 }
+      #step-image .app-row svg { flex-shrink:0; width:18px; height:18px }
+      #step-image .code { font:13px/1.7 var(--mono); overflow-wrap:anywhere }
+      #step-image .diff { margin:-2px -8px; padding:5px 8px; display:block }
+      #step-image .removed { color:#ffb0b7; background:#46282c }
+      #step-image .added { color:#8ce7a6; background:#193a2c }
+      #step-image .message { padding:12px 16px; background:#283334; border-radius:10px; line-height:1.4 }
+      #step-image .progress { height:6px; border-radius:3px; background:linear-gradient(90deg,#2dd4bf 32%,transparent 32% 34%,#2dd4bf 34% 66%,transparent 66% 68%,#2dd4bf 68%) }
+      #step-image .ready { margin-left:auto; color:#71e6a0 }
+      #enlarge { padding:0; border:0; border-radius:12px; background:#151919; max-width:94vw; max-height:92vh }
+      #enlarge img { display:block; max-width:94vw; max-height:92vh }
+      #enlarge button { position:absolute; right:12px; bottom:12px; width:36px; height:36px; border-radius:8px; background:white; font-size:24px }
+      #enlarge::backdrop { background:#0a1514cc }
+      @media(prefers-reduced-motion:no-preference) {
+        #step-image:hover { transform:translateY(-3px) }
+        .app-body { animation:flow-in .24s ease-out }
+        @keyframes flow-in { from { opacity:.35; transform:translateY(5px) } }
+      }
+      @media(max-width:980px) {
+        .flow-scene { padding:34px 4%; gap:4%; grid-template-columns:42% 54% }
+        #description { font-size:16px }
+      }
+      @media(max-width:800px) {
+        .flow-scene { grid-template-columns:1fr; gap:26px; padding:30px 6%; background:#dfebe6 }
+        .flow-art { min-height:0 }
+        #description { max-width:none }
+        .flow-nav { margin-top:18px }
+      }
+      @media(max-width:600px) {
+        html { scroll-padding-top:78px }
+        .stages { margin:26px 0 20px }
+        .stages button { font-size:clamp(12px,3.5vw,15px) }
+        .stages span { width:36px; height:36px }
+        .stages button:not(:first-child)::before { top:17px; right:calc(50% + 24px); width:calc(100% - 48px) }
+        #fluxo svg { width:18px; height:18px }
+        #flow-title { font-size:clamp(30px,8.8vw,42px) }
+        .flow-scene { padding:24px 4% 14px; gap:20px }
+        .flow-copy { padding-inline:5px }
+        #step-title { font-size:25px; margin:9px 0 }
+        #step-image { font-size:14px }
+        #step-image .app-row { gap:7px }
+        #step-image .app-head,#step-image .app-foot { padding:12px }
+        #step-image .app-body { padding:16px 12px; gap:12px }
+        #step-image .app-foot,#step-image .code { font-size:11px }
+        #step-image .muted { font-size:12px }
+        #step-image .task { font-size:18px }
+      }
+      #tripulacao { padding-top:0; border:0 }
+      #tripulacao .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
+      #tripulacao article { display:flex; flex-direction:column; padding:clamp(18px,2vw,30px); background:#fff; border:1px solid var(--edge); border-radius:18px }
+      .robot svg { display:block; width:76px; stroke:#142224; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; fill:none }
+      #tripulacao h3 { font-size:clamp(20px,2vw,26px); letter-spacing:-.03em; font-weight:560; margin:18px 0 10px }
+      #tripulacao article p { margin:0 0 24px; color:#535854 }
+      #tripulacao code { margin-top:auto; border-top:1px solid var(--edge); padding-top:16px; color:#00655c; font:500 13px/1.5 var(--mono) }
+      #comparar table { width:100%; border-collapse:collapse; text-align:left; margin-top:38px }
+      #comparar :is(td,th) { padding:19px; border-bottom:1px solid var(--edge) }
+      #comparar tr>:first-child { padding-left:0 }
+      #comparar td { color:#535854 }
+      #comparar tr>:last-child { width:42%; background:#dfebe6; color:#154f48 }
+      #comparar th { font-weight:590 }
+      #comparar thead th { font-size:18px }
+      #comparar thead th:last-child { border-radius:12px 12px 0 0 }
+      @media(max-width:960px) {
+        #tripulacao .cards { gap:12px }
+      }
+      @media(max-width:840px) {
+        .extra { padding:60px 0 }
+        #tripulacao .cards { grid-template-columns:1fr }
+        #tripulacao article { display:block }
+        .robot svg { width:58px; float:right; margin:0 0 8px 8px }
+        #tripulacao h3 { margin-top:0 }
+        #tripulacao code { clear:both; display:block }
+      }
+      @media(max-width:640px) {
+        #comparar table { table-layout:fixed; font-size:15px }
+        #comparar thead th { font-size:16px }
+        #comparar :is(th,td) { padding:12px 8px; vertical-align:top; overflow-wrap:anywhere }
+        #comparar tr>:first-child { width:0; padding:0; overflow:hidden; white-space:nowrap }
+        #comparar tr>:last-child { width:50% }
+        .extra .intro { margin:16px 0 22px }
+      }
     </style>
+    <link rel="stylesheet" href="assets/site.css" />
   </head>
   <body id="inicio">
+    <div id="read-progress" aria-hidden="true"></div>
     <svg style="display: none" aria-hidden="true">
       <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
     </svg>
     <header id="top" class="wrap">
       <a href="#inicio" class="brand"><img src="assets/icon.png?v=giro-teal" alt="" />bosun<b>_</b></a>
-      <nav>
-        <a href="#produto" data-en="Product">Produto</a><a href="#bots">Bots</a
-        ><a href="#interface" data-en="Visual editor">Editor visual</a><a href="#revisao" data-en="Review">Revisão</a
-        ><a href="#custos" data-en="Metrics">Métricas</a><a href="#faq">FAQ</a>
-      </nav>
+<nav aria-label="Principal" data-label-en="Main"><a href="#produto" class="" data-en="Product">Produto</a><a href="#fluxo" class="" data-en="How it works">Como funciona</a><a href="#bots" class="" data-en="Bots">Bots</a><a href="#interface" class="" data-en="Visual editor">Editor visual</a><a href="#custos" class="" data-en="Metrics">Métricas</a><a href="#faq" class="" data-en="FAQ">FAQ</a></nav>
       <div class="headActions">
         <div class="langs" role="group" aria-label="Idioma" data-label-en="Language">
           <button id="lang-pt" lang="pt-BR" aria-label="Português" data-lang="pt">PT</button
           ><button id="lang-en" lang="en" aria-label="English" data-lang="en">EN</button>
         </div>
-        <a class="btn dark" href="#baixar"
-          >Download <svg class="ic"><use href="#download-icon" /></svg
-        ></a>
+
+        <a href="#baixar" class="btn dark" data-en="Download Bosun">Baixar o Bosun</a>
+        <button id="menu-trigger" popovertarget="mobile-menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </header>
+    <div id="mobile-menu" popover><a href="#produto" class="" data-en="Product">Produto</a><a href="#fluxo" class="" data-en="How it works">Como funciona</a><a href="#comparar" class="" data-en="Use cases">Casos de uso</a><a href="#bots" class="" data-en="Bots">Bots</a><a href="#interface" class="" data-en="Visual editor">Editor visual</a><a href="#revisao" class="" data-en="Review">Revisão</a><a href="#custos" class="" data-en="Metrics">Métricas</a><a href="#privacidade" class="" data-en="Privacy">Privacidade</a><a href="#baixar" class="" data-en="Download">Download</a><a href="#faq" class="" data-en="FAQ">FAQ</a></div>
     <main>
       <section class="hero">
         <h1 id="hero-title" data-en="From backlog">Do backlog <span data-en="to production.">à produção.</span></h1>
-        <p
-          data-en="Run dozens of agents in parallel. Assign tasks, track tests, and approve the changes that ship to production."
-        >
-          Coordene dezenas de agentes em paralelo. Distribua tarefas, acompanhe os testes e aprove as mudanças que vão para
-          produção.
-        </p>
+
+        <p  data-en="Run Claude Code, Codex and other agents in one app. Assign tasks in parallel, track tests and decide what to merge.">Coordene Claude Code, Codex e outros agentes em um só app. Distribua tarefas em paralelo, acompanhe os testes e decida o que entra no próximo merge.</p>
         <div class="actions">
-          <a class="btn" href="#baixar" data-en="Download Bosun"
-            ><svg class="ic"><use href="#download-icon" /></svg>Baixar o Bosun</a
-          ><a class="btn light" href="#produto" data-en="Explore the app"
-            >Explorar o app <svg class="ic"><use href="#arrow" /></svg
-          ></a>
+          <a class="btn" id="get-bosun" href="#baixar"><svg class="ic"><use href="#download-icon"/></svg><span  data-en="Download Bosun">Baixar o Bosun</span></a>
+          <a class="btn light" href="#produto"><span  data-en="Watch demo">Ver demonstração</span><svg class="ic"><use href="#arrow"/></svg></a>
         </div>
-        <small class="systems">macOS &nbsp; · &nbsp; Windows &nbsp; · &nbsp; Linux</small>
         <div id="product" class="anchor"><img class="sea" alt="" src="assets/sea.svg" /></div>
-        <figure id="produto" class="demo" aria-label="Prévia interativa do Bosun" data-label-en="Interactive Bosun preview">
-          <div class="demo-nav" role="group" aria-label="Painel da prévia" data-label-en="Preview panel">
-            <button aria-controls="demo-sessions" data-en="Sessions">Sessões</button>
-            <button aria-controls="demo-chat" data-en="Chat" aria-pressed="true">Conversa</button>
-            <button aria-controls="demo-review" data-en="Review">Revisão</button>
-          </div>
-          <div class="window" data-panel="demo-chat">
-            <div id="demo-sessions" class="demo-panel">
-              <img width="672" height="1640" alt="" />
-              <div class="demo-choices" role="group" aria-label="Sessões" data-label-en="Sessions">
-                <button data-session="login" aria-pressed="true" aria-label="Corrigir login" data-label-en="Fix login"></button>
-                <button
-                  data-session="email"
-                  aria-pressed="false"
-                  aria-label="Validar e-mail"
-                  data-label-en="Validate email"
-                ></button>
-                <button
-                  data-session="api"
-                  aria-pressed="false"
-                  aria-label="Documentar a API"
-                  data-label-en="Document the API"
-                ></button>
-              </div>
-            </div>
-            <div id="demo-chat" class="demo-panel">
-              <picture>
-                <source media="(max-width: 840px)" width="780" height="1440" />
-                <img width="1182" height="1640" alt="" fetchpriority="high" />
-              </picture>
-              <button class="demo-back" aria-label="Ver sessões" data-label-en="View sessions"></button>
-              <button class="demo-forward" aria-label="Ver revisão" data-label-en="View review"></button>
-              <button class="demo-todos" aria-expanded="true" aria-label="Tarefas do agente" data-label-en="Agent tasks"></button>
-            </div>
-            <div id="demo-review" class="demo-panel">
-              <img width="834" height="1640" alt="" />
-              <div class="demo-tabs" role="group" aria-label="Painéis da sessão" data-label-en="Session panels">
-                <button data-tab="changes" aria-label="Alterações" data-label-en="Changes"></button>
-                <button data-tab="files" aria-label="Todos os arquivos" data-label-en="All files"></button>
-                <button data-tab="checks" aria-label="Verificações" data-label-en="Checks"></button>
-                <button data-tab="comments" aria-label="Comentários" data-label-en="Comments"></button>
-              </div>
-              <a
-                href="#revisao"
-                class="demo-feedback"
-                aria-label="Explorar o envio de feedback ao agente"
-                data-label-en="Explore agent feedback"
-              ></a>
-            </div>
-          </div>
-          <figcaption class="hint" data-en="Bosun with sample data. Select a session or explore the review tabs.">
-            Bosun com dados de exemplo. Selecione uma sessão ou explore as abas de revisão.
+        <figure id="produto" class="demo" aria-label="Demonstração automática do Bosun. Veja como consultar tarefas, delegar o trabalho, conferir alterações, acompanhar testes, criar e revisar um PR, fazer o merge e analisar métricas." data-label-en="Automatic Bosun demo. See how to browse tasks, delegate work, inspect changes, monitor tests, create and review a PR, merge it and analyze metrics.">
+          <figcaption>
+            <button type="button" aria-controls="demo-screen" class="current" aria-current="step" data-stage="tasks" data-en="View tasks">Ver tarefas</button>
+            <button type="button" aria-controls="demo-screen" data-stage="login" data-en="Delegate a task">Delegar tarefa</button>
+            <button type="button" aria-controls="demo-screen" data-stage="changes" data-en="Inspect changes">Conferir alterações</button>
+            <button type="button" aria-controls="demo-screen" data-stage="tests" data-en="Monitor tests">Acompanhar testes</button>
+            <button type="button" aria-controls="demo-screen" data-stage="ready" data-en="Create a PR">Criar PR</button>
+            <button type="button" aria-controls="demo-screen" data-stage="review" data-en="Review code">Revisar código</button>
+            <button type="button" aria-controls="demo-screen" data-stage="merged" data-en="Merge the PR">Fazer merge</button>
+            <button type="button" aria-controls="demo-screen" data-stage="metrics" data-en="Analyze metrics">Analisar métricas</button>
           </figcaption>
-          <span class="demo-status" role="status"></span>
+          <div id="demo-screen" class="window" inert aria-hidden="true"></div>
         </figure>
+        <div class="m-demo-tools"><a href="#baixar" data-en="Try it on my project →">Usar no meu projeto →</a></div>
       </section>
       <section id="integrations" class="catalog wrap" aria-label="Integrações e agentes" data-label-en="Integrations and agents">
         <div class="logos" id="agents">
@@ -1914,6 +1891,60 @@
         </div>
       </section>
 
+      <section id="fluxo" class="extra wrap" aria-labelledby="flow-title">
+        <div class="tag" data-en="HOW IT WORKS">COMO FUNCIONA</div>
+        <h2 id="flow-title" data-en="From ticket to merge.">Do ticket ao merge.</h2>
+        <div class="stages" role="group" aria-label="Etapas da tarefa" data-label-en="Task steps"></div>
+        <div class="flow-scene">
+          <div class="flow-copy">
+            <div aria-live="polite" aria-atomic="true">
+              <span id="flow-index"></span>
+              <h3 id="step-title"></h3>
+              <p id="description"></p>
+            </div>
+            <div class="flow-nav">
+              <button id="previous" aria-label="Etapa anterior" data-label-en="Previous step"><svg class="ic"><use href="#arrow"/></svg></button>
+              <a href="#baixar" class="m-link flow-cta" data-en="Download Bosun">Baixar o Bosun</a>
+              <button id="next"><span></span><svg class="ic"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="flow-art">
+            <button id="step-image" aria-haspopup="dialog" aria-label="Ampliar captura do aplicativo" data-label-en="Enlarge app screenshot"></button>
+          </div>
+        </div>
+        <dialog id="enlarge" aria-label="Captura do aplicativo" data-label-en="App screenshot"><img alt="" /><button aria-label="Fechar" data-label-en="Close">×</button></dialog>
+      </section>
+
+
+
+      <section id="comparar" class="wrap extra">
+        <div class="tag" data-en="USE CASES">CASOS DE USO</div>
+        <h2 data-en="Fewer terminals. More shipped.">Menos terminais. Mais entregas.</h2>
+        <div class="m-case">
+          <div>
+            <div class="m-choices" id="profiles"><button aria-pressed="true" data-en="Developer">Desenvolvedor</button><button aria-pressed="false" data-en="Tech lead">Tech lead</button><button aria-pressed="false" data-en="Freelancer">Freelancer</button></div>
+            <div aria-live="polite"><h3 id="case-title"></h3><p id="case-copy"></p><a id="case-link" class="m-link"></a></div>
+          </div>
+          <div class="m-switcher">
+            <div id="case-mode" class="m-choices">
+              <button aria-pressed="false" data-en="Separate terminals">Terminais separados</button>
+              <button aria-pressed="true" data-en="With Bosun">Com o Bosun</button>
+            </div>
+            <div class="m-sessions"><div class="m-appbar"><img src="assets/icon.png" width="23" height="23" alt=""/>bosun_ <span id="case-repo"></span></div><div id="case-list"></div></div>
+            <div id="case-shells" hidden></div>
+          </div>
+        </div>
+        <details><summary  data-en="Compare with separate CLIs">Comparar com CLIs separadas</summary><table aria-label="Comparação de fluxos de trabalho" data-label-en="Workflow comparison">
+<thead><tr><th data-en="Step">Etapa</th><th data-en="Separate CLIs">Com CLIs separadas</th><th data-en="With Bosun">Com o Bosun</th></tr></thead>
+<tbody>
+<tr><th data-en="Context">Contexto</th><td data-en="Copy the ticket into each conversation.">Copiar o ticket para cada conversa.</td><td data-en="Start a session directly from the ticket.">Iniciar uma sessão a partir do ticket.</td></tr>
+<tr><th data-en="Execution">Execução</th><td data-en="Prepare a folder or branch for each agent.">Preparar uma pasta ou branch por agente.</td><td data-en="Work in a dedicated worktree created for each session.">Trabalhar em um worktree criado para cada sessão.</td></tr>
+<tr><th data-en="Supervision">Supervisão</th><td data-en="Switch terminals to find out who needs help.">Alternar entre terminais para ver quem precisa de ajuda.</td><td data-en="See which agents need your input in one place.">Ver quais agentes aguardam sua decisão no mesmo painel.</td></tr>
+<tr><th data-en="Review">Revisão</th><td data-en="Copy CI errors back into the terminal.">Copiar os erros do CI de volta para o terminal.</td><td data-en="Send failures and comments to the agent from the PR.">Enviar falhas e comentários ao agente pelo próprio PR.</td></tr>
+<tr><th data-en="Usage">Consumo</th><td data-en="Check usage across different accounts.">Consultar o uso em diferentes contas.</td><td data-en="Track estimated costs by session, task and PR.">Acompanhar o custo estimado por sessão, tarefa e PR.</td></tr>
+</tbody>
+</table></details>
+      </section>
       <section class="crew wrap" id="bots">
         <div class="tag" data-en="BOTS AND AUTOMATIONS">BOTS E AUTOMAÇÕES</div>
         <h2 data-en="Schedule the routine. Split the work.">Agende a rotina. Divida o&nbsp;trabalho.</h2>
@@ -1940,76 +1971,145 @@
               ><span data-en="PR review">Revisão de PRs<small data-en="Every day at 4 PM">Todos os dias, às 16h</small></span>
             </button>
           </div>
-          <div id="thread" aria-live="polite"></div>
+          <div id="thread" aria-live="off"></div>
         </div>
-      </section>
+        <div id="tripulacao">
+          <h3 data-en="Three roles for your bots">Três papéis para seus bots</h3>
+<div class="cards">
+<article><div class="robot" data-bot="0"></div><h3 data-en="Development">Desenvolvimento</h3><p data-en="Investigate the reported bug, fix the cause and open a PR summarizing the changes.">Investigue o erro do ticket, corrija a causa e abra um PR com um resumo das mudanças.</p><code data-en="Claude Code · implementation">Claude Code · implementação</code></article>
+<article><div class="robot" data-bot="1"></div><h3 data-en="Testing">Testes</h3><p data-en="Reproduce the bug with a test that fails before the fix and passes afterward.">Reproduza o erro com um teste que falhe antes da correção e passe depois dela.</p><code data-en="Codex · regression">Codex · regressão</code></article>
+<article><div class="robot" data-bot="2"></div><h3 data-en="Review">Revisão</h3><p data-en="Read the diff and list the file and line for each issue that blocks the merge.">Leia o diff e indique o arquivo e a linha de cada problema que impeça o merge.</p><code data-en="Gemini CLI · review">Gemini CLI · revisão</code></article>
+</div>
+</div>
+</section>
 
       <section id="interface" class="feature wrap">
         <div>
           <div class="tag" data-en="VISUAL EDITOR">EDITOR VISUAL</div>
           <h2 data-en="Your agent makes it."><span data-en="Point to a change.">Aponte na tela.</span> O agente ajusta.</h2>
           <p
-            data-en="Select an element in the Bosun browser. Adjust the copy, color, or spacing and send the preview to your agent to update the code."
+            data-en="Edit text, colors and spacing in the Bosun browser, or draw on the page to show your agent what needs to change."
           >
-            Selecione um elemento no navegador do Bosun e ajuste o texto, a cor ou o espaçamento. Envie a prévia ao agente para
-            ele aplicar a mudança no código.
+            Ajuste o texto, as cores e o espaçamento no navegador do Bosun ou desenhe na página para mostrar ao agente o que mudar.
           </p>
           <div class="try" data-en="Try it in the demo">Experimente no exemplo</div>
-          <div id="guide" aria-live="polite" data-en="Click “Pay” to open the editor.">
-            Clique em “Pagar” para abrir o editor.
-          </div>
+          <div id="guide" aria-live="polite" hidden></div>
+          <button id="vp-playback" aria-controls="preview">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <span data-en="Pause carousel">Pausar carrossel</span>
+          </button>
         </div>
-        <div class="visual" id="preview">
-          <div class="browser">
-            <div class="url">
-              <span class="dots"><i></i><i></i><i></i></span>localhost:5173/checkout
+        <div class="visual" id="preview" role="region" aria-roledescription="carrossel" aria-label="Editor visual" data-label-en="Visual editor">
+          <button id="vp-expand" aria-pressed="false" data-en="Full screen">Tela cheia</button>
+          <div class="vp-switch" role="group" aria-label="Modos do navegador" data-label-en="Browser modes">
+            <button aria-label="Tela anterior" data-label-en="Previous slide"><svg class="ic"><use href="#arrow"/></svg></button>
+            <div class="vp-switch-group">
+              <button aria-controls="vp-drawing" aria-pressed="true" data-en="Draw"><svg viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5M4 15l5 5"/></svg>Desenhar</button>
+              <button aria-controls="vp-editing" aria-pressed="false" data-en="Edit elements"><svg viewBox="0 0 24 24"><path d="M3 5h6m4 0h8M3 12h11m4 0h3M3 19h3m4 0h11M9 3v4m7 3v4m-8 3v4"/></svg>Editar elementos</button>
             </div>
-            <div class="store">
-              <strong>flora.</strong>
-              <h3 data-en="Your order">Seu pedido</h3>
-              <small data-en="Garden kit · 3 pieces   /   $89.00">Kit jardim · 3 peças &nbsp; / &nbsp; R$ 89,00</small>
-              <div class="target">
-                <button id="example" aria-controls="editControls" aria-expanded="false" data-en="Pay">Pagar</button>
-                <svg class="pointer" aria-hidden="true" viewBox="0 0 29 33">
-                  <path d="M2 2l5 26 6-7 6 10 5-3-6-10 9-2Z" fill="#1a1c1c" stroke="white" stroke-width="2" />
-                </svg>
-              </div>
+            <button aria-label="Próxima tela" data-label-en="Next slide"><svg class="ic"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="vp-browser" id="vp-editing" role="group" aria-label="2 de 2 · Editar elementos" data-label-en="2 of 2 · Edit elements" hidden>
+            <div class="vp-tabs" aria-hidden="true">
+              <span><b>✳</b> Claude Code</span>
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>localhost:5173</span>
+              <span>❯_ &nbsp;Setup</span>
             </div>
-            <div class="editbar" id="editControls" hidden>
-              <div class="row"><code>button.checkout</code><button id="reset" data-en="Start over ↺">Recomeçar ↺</button></div>
-              <div class="fields">
-                <label data-en="Text">Texto<input id="caption" maxlength="26" value="Finalizar compra" /></label>
-                <div data-en="Color">
-                  Cor
-                  <div class="swatches">
-                    <button aria-label="Verde" data-label-en="Green" aria-pressed="true" style="background: #204731"></button
-                    ><button aria-label="Azul" data-label-en="Blue" aria-pressed="false" style="background: #3644ae"></button
-                    ><button
-                      aria-label="Terracota"
-                      data-label-en="Terracotta"
-                      aria-pressed="false"
-                      style="background: #a13816"
-                    ></button>
-                  </div>
-                </div>
-                <label data-en="Padding"
-                  >Espaço<select id="pad">
-                    <option>8px</option>
-                    <option selected>12px</option>
-                    <option>16px</option>
-                  </select></label
-                >
-              </div>
-              <button class="demoBtn" id="apply" data-en="Send to agent">
-                Enviar ao agente <svg class="ic"><use href="#arrow" /></svg>
+            <div class="vp-toolbar">
+              <span class="vp-history" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+              <button id="vp-reload" aria-label="Recarregar exemplo" data-label-en="Reload example">
+                <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
+              </button>
+              <code>http://localhost:5173/checkout</code>
+              <button id="vp-toggle" aria-pressed="true" aria-controls="editControls" data-en="Edit elements">
+                <svg viewBox="0 0 24 24"><path d="M3 5h6m4 0h8M3 12h11m4 0h3M3 19h3m4 0h11M9 3v4m7 3v4m-8 3v4"/></svg>Editar elementos
               </button>
             </div>
-            <div id="editResult" class="editbar" hidden>
-              <div class="row">
-                <span class="ok" data-en="✓ Updated Checkout.tsx">✓ Checkout.tsx atualizado</span
-                ><button id="again" data-en="Try again ↺">Repetir ↺</button>
+            <div class="vp-content">
+              <div class="vp-shop">
+                <div class="vp-logo">flora.<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
+                <button id="vp-title" data-en="Your order">Seu pedido</button>
+                <div class="vp-product">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="10" fill="#e5ecdd"/>
+                    <path d="M32 39Q34 22 24 17M32 35Q34 24 45 17" fill="none" stroke="#2b5a3e" stroke-width="2"/>
+                    <path d="M33 26Q28 9 50 10Q51 27 33 26M32 32Q13 34 12 17Q29 15 32 32" fill="#387150"/>
+                    <path d="M32 23Q20 14 32 5Q43 11 32 23" fill="#75a367"/>
+                    <path d="M20 36H44L40 55H24Z" fill="#bd704e"/><rect x="18" y="34" width="28" height="6" rx="1.5" fill="#da906c"/>
+                  </svg>
+                  <div><strong data-en="Garden kit">Kit jardim</strong><small data-en="3 pieces">3 peças</small></div>
+                </div>
+                <div class="vp-total">Total <b data-en="$89.00">R$ 89,00</b></div>
+                <button id="example" data-en="Pay">Pagar</button>
               </div>
-              <pre id="snippet"></pre>
+              <aside id="editControls" aria-label="Edição de elementos" data-label-en="Element editor">
+                <div class="vp-head"><svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--active)"><path d="M3 5h6m4 0h8M3 12h11m4 0h3M3 19h3m4 0h11M9 3v4m7 3v4m-8 3v4"/></svg><code id="vp-tag"></code><span id="vp-label"></span>
+                  <button id="vp-close" aria-label="Sair da edição" data-label-en="Exit editor">×</button>
+                </div>
+                <div id="vp-fields">
+                  <div class="vp-section">
+                    <strong data-en="Text">Texto</strong>
+                    <label data-en="Content">Conteúdo<input id="caption" maxlength="36" autocomplete="off" /></label>
+                  </div>
+                  <div class="vp-section">
+                    <strong data-en="Spacing">Espaçamento</strong>
+                    <div class="vp-pair">
+                      <label>padding-top<input id="pad" type="number" min="0" max="24"/></label>
+                      <label>padding-bottom<input id="vp-bottom" type="number" min="0" max="24"/></label>
+                    </div>
+                  </div>
+                  <div class="vp-section">
+                    <strong data-en="Appearance">Aparência</strong>
+                    <div class="vp-pair">
+                      <label>background<input type="color" id="vp-bg"/></label>
+                      <label>color<input type="color" id="vp-fg"/></label>
+                    </div>
+                  </div>
+                  <div class="vp-actions">
+                    <span id="vp-count" aria-live="polite"></span>
+                    <button id="reset" aria-label="Desfazer tudo" data-label-en="Undo all">
+                      <svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg>
+                    </button>
+                    <button class="vp-primary" id="apply" data-en="Apply">Aplicar</button>
+                  </div>
+                </div>
+                <div id="vp-review" hidden>
+                  <div id="vp-summary"></div>
+                  <label data-en="Comment for the agent (optional)">Comentário para o agente (opcional)<textarea id="vp-note" rows="2" maxlength="500"></textarea></label>
+                  <button id="vp-send" class="vp-primary" data-en="Send to Claude Code">Enviar ao Claude Code</button>
+                  <button id="vp-back" data-en="Back to editing">Voltar à edição</button>
+                </div>
+                <div id="editResult" hidden>
+                  <strong data-en="✓ Changes sent to the agent">✓ Mudanças enviadas ao agente</strong>
+                  <small data-en="Local simulation">Simulação local</small>
+                  <pre id="snippet"></pre>
+                  <button class="vp-primary" id="again" data-en="Try again">Repetir</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <div class="vp-browser" id="vp-drawing" role="group" aria-label="1 de 2 · Desenhar" data-label-en="1 of 2 · Draw">
+            <div class="vp-palette-wrap">
+              <div class="vp-palette" role="group" aria-label="Ferramentas de desenho" data-label-en="Drawing tools">
+                <div class="vp-pens"></div>
+                <div class="vp-inks"></div>
+                <div class="vp-commands">
+                  <button id="vp-undo" aria-label="Desfazer" data-label-en="Undo"><svg viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h12a5 5 0 0 1 0 10H9"/></svg></button>
+                  <button id="vp-clear" aria-label="Limpar" data-label-en="Clear"><svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg></button>
+                  <button class="vp-primary" id="vp-annotate" data-en="Annotate"><svg viewBox="0 0 24 24"><path d="M3 4h18v14H10l-6 4v-4H3zM8 9h8M8 13h5"/></svg>Anotar</button>
+                </div>
+              </div>
+            </div>
+            <div class="vp-paper">
+              <canvas id="vp-canvas" aria-label="Desenhe sobre a página do pedido" data-label-en="Draw on the checkout page" tabindex="0"></canvas>
+            </div>
+            <div class="vp-note-box" hidden>
+              <label data-en="What should change in the marked area?">O que deve mudar na área desenhada?<textarea rows="2" maxlength="500"></textarea></label>
+              <div class="vp-note-actions">
+                <span role="status"></span>
+                <button id="vp-cancel-note" data-en="Close">Fechar</button>
+                <button class="vp-primary" id="vp-submit-note" data-en="Simulate sending">Simular envio</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2044,6 +2144,7 @@
               Com um clique, envie as falhas da CI e os comentários de revisão ao agente que fez a alteração. Ele já tem o
               contexto do PR. Acompanhe a correção e confira os testes antes do merge.
             </p>
+            <div id="review-cta" hidden><a href="#baixar" class="m-link" data-en="Try it on my project →">Usar no meu projeto →</a></div>
             <div class="control" id="review">
               <button aria-pressed="true" data-en="CI failure">Falha na CI</button
               ><button aria-pressed="false" data-en="AI review">Revisão com IA</button>
@@ -2052,10 +2153,11 @@
         </div>
       </section>
 
+
       <section id="custos" class="feature wrap">
         <div>
           <div class="tag" data-en="DELIVERY METRICS">MÉTRICAS DE ENTREGA</div>
-          <h2 data-en="How does your team ship?">Como o&nbsp;time entrega?</h2>
+          <h2 data-en="Track time and token usage.">Monitore o tempo e o consumo de tokens.</h2>
           <p
             data-en="See individual contributions, PR review times, and activity by repository. Track token usage and estimated costs per agent, and set spending limits for bots."
           >
@@ -2076,9 +2178,78 @@
           <figcaption data-en="Sample data · Last 7 days">Dados ilustrativos · Últimos 7 dias</figcaption>
         </figure>
       </section>
+
+      <section class="m-private" id="privacidade">
+        <div class="wrap feature">
+          <div>
+            <div class="tag" data-en="PRIVACY">PRIVACIDADE</div>
+            <h2  data-en="Your session history stays on your device.">Seu histórico de sessões fica na sua máquina.</h2>
+            <p  data-en="Bosun runs on your computer. The local database stores sessions, and system secure storage protects installation secrets.">O Bosun roda no seu computador. O banco local guarda as sessões e o armazenamento seguro do sistema protege os segredos da instalação.</p>
+            <p  data-en="Your CLIs may send code and context to AI providers. Check each agent’s settings before using a private project.">Suas CLIs podem enviar código e contexto aos provedores de IA. Confira as configurações de cada agente antes de usar um projeto privado.</p>
+          </div>
+          <div class="m-map">
+            <div class="m-machine"><strong><img src="assets/icon.png" width="32" height="32" alt=""/> <span  data-en="Your computer">Seu computador</span></strong>
+              <div><span  data-en="Repositories">Repositórios</span><span  data-en="Sessions">Sessões</span><span>Worktrees</span></div>
+            </div>
+            <div class="m-lines" aria-hidden="true"><i></i><i></i></div>
+            <div class="m-remote"><div><strong  data-en="Integrations">Integrações</strong><small  data-en="Tasks, commits and PRs">Tarefas, commits e PRs</small></div>
+              <div><strong  data-en="AI providers">Provedores de IA</strong><small  data-en="Prompts and context">Prompts e contexto</small></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="end" id="baixar">
+        <img src="assets/thumbs.webp" alt="" />
+        <h2 id="dl-title" data-en="Download Bosun">Baixe o Bosun</h2>
+        <p data-en="Connect a repository and start your first session.">Conecte um repositório e abra sua primeira sessão.</p>
+        <div id="download" class="installers">
+          <div class="m-choices" role="group" aria-label="Sistema operacional" data-label-en="Operating system" hidden>
+            <button type="button" aria-controls="dl-mac">
+              <svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 6c0-2.7 2-4.8 4.7-5-.1 2.6-2 4.9-4.7 5ZM20 8.4a5.3 5.3 0 0 0 1 9c-.9 2.4-2.8 5.6-4.7 5.6-1.6 0-2.1-1-4.1-1s-2.7 1-4.1 1C5.6 23 2 17.1 2 12.6 2 8.5 4.5 6 7.7 6c1.9 0 3.1 1.2 4.3 1.2 1 0 2.9-1.3 4.6-1.2A5 5 0 0 1 20 8.4Z"/>
+              </svg>macOS
+            </button>
+            <button type="button" aria-controls="dl-windows">
+              <svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>
+              </svg>Windows
+            </button>
+            <button type="button" aria-controls="dl-linux">
+              <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Linux
+            </button>
+          </div>
+          <div id="dl-mac" class="installer-links">
+            <h3>macOS</h3>
+            <a class="btn" href="https://releases.usebosun.dev/Bosun-mac-arm64.dmg">
+              <svg class="ic" aria-hidden="true"><use href="#download-icon"/></svg>
+              <span data-en="Download for Apple Silicon">Baixar para Apple Silicon</span><small>.dmg</small>
+            </a>
+            <a class="m-link" href="https://releases.usebosun.dev/Bosun-mac-x64.dmg" data-en="Download for Intel Mac (.dmg)">Baixar para Mac com Intel (.dmg)</a>
+          </div>
+          <div id="dl-windows" class="installer-links">
+            <h3>Windows</h3>
+            <a class="btn" href="https://releases.usebosun.dev/Bosun-windows-x64.exe">
+              <svg class="ic" aria-hidden="true"><use href="#download-icon"/></svg>
+              <span data-en="Download for Windows x64">Baixar para Windows x64</span><small>.exe</small>
+            </a>
+          </div>
+          <div id="dl-linux" class="installer-links">
+            <h3>Linux</h3>
+            <a class="btn" href="https://releases.usebosun.dev/Bosun-linux-x86_64.AppImage">
+              <svg class="ic" aria-hidden="true"><use href="#download-icon"/></svg>
+              <span data-en="Download AppImage">Baixar AppImage</span><small>x86_64</small>
+            </a>
+            <a class="m-link" href="https://releases.usebosun.dev/Bosun-linux-amd64.deb" data-en="Download .deb package (amd64)">Baixar pacote .deb (amd64)</a>
+          </div>
+        </div>
+        <div class="m-release"><span>v0.5.5</span><span data-en="Dec 20, 2026">20 dez 2026</span><a href="changelog/" data-en="Release notes">Histórico de versões</a></div>
+        <a href="docs/" class="m-link guide-link" data-en="Requirements and installation guide →">Requisitos e guia de instalação →</a>
+      </section>
       <section class="faq wrap" id="faq">
         <h2 id="facts" data-en="Frequently asked questions.">Perguntas frequentes.</h2>
         <div>
+<details><summary  data-en="Can I try it without installing?">Posso testar sem instalar?</summary><p  data-en="Yes. Try the visual editor or send feedback on a failed test. These examples use sample data and leave your repositories untouched.">Sim. Experimente o editor visual ou envie feedback sobre um teste que falhou. As simulações usam dados de exemplo e não alteram seus repositórios.</p></details>
+<details><summary  data-en="What do I need to get started?">O que preciso para começar?</summary><p  data-en="To work on code, set up Git, a repository and a supported CLI. Jira and Linear are optional.">Para trabalhar em código, tenha Git, um repositório e uma CLI compatível configurada. Jira e Linear são opcionais.</p></details>
+<details><summary  data-en="How is agent usage billed?">Como funciona a cobrança dos agentes?</summary><p  data-en="Each provider bills the account used by its CLI. Check your plan and limits with your provider. Dashboard estimates are not invoices.">Cada provedor cobra de acordo com a conta que você usa na CLI. Confira a assinatura e os limites no provedor. As estimativas do painel não são uma fatura.</p></details>
           <details>
             <summary data-en="Do I need to switch agents?">Preciso trocar de agente?</summary>
             <p
@@ -2091,9 +2262,9 @@
           <details>
             <summary data-en="How do I keep tasks separate?">Como evito que uma tarefa interfira na outra?</summary>
             <p
-              data-en="Each session runs in its own Git worktree. Test changes in parallel and review diffs before merging branches. Merge conflicts can still occur."
+              data-en="Use a dedicated Git worktree for each parallel session. Test changes in parallel and review diffs before merging branches. Merge conflicts can still occur."
             >
-              Cada sessão usa um worktree Git próprio. Assim você pode testar mudanças em paralelo e revisar os diffs antes de
+              Para tarefas em paralelo, escolha um worktree Git próprio para cada sessão. Assim você pode testar mudanças em paralelo e revisar os diffs antes de
               integrar as branches. Ainda podem ocorrer conflitos no merge.
             </p>
           </details>
@@ -2126,41 +2297,8 @@
           </details>
         </div>
       </section>
-      <section class="end" id="baixar">
-        <img src="assets/thumbs.webp" alt="" />
-        <h2 id="dl-title" data-en="What’s your next task?">Qual é a próxima tarefa?</h2>
-        <p data-en="Connect a repository and start your first session.">Conecte um repositório e abra sua primeira sessão.</p>
-        <div id="download" class="installers">
-          <div>
-            <h3>macOS</h3>
-            <div class="installer-links">
-              <a class="btn" href="https://releases.usebosun.dev/Bosun-mac-arm64.dmg">Apple Silicon</a>
-              <a class="btn light" href="https://releases.usebosun.dev/Bosun-mac-x64.dmg">Intel</a>
-            </div>
-            <small>.dmg</small>
-          </div>
-          <div>
-            <h3>Windows</h3>
-            <div class="installer-links">
-              <a class="btn" href="https://releases.usebosun.dev/Bosun-windows-x64.exe">Windows x64</a>
-            </div>
-            <small>.exe</small>
-          </div>
-          <div>
-            <h3>Linux</h3>
-            <div class="installer-links">
-              <a class="btn" href="https://releases.usebosun.dev/Bosun-linux-x86_64.AppImage">AppImage</a>
-              <a class="btn light" href="https://releases.usebosun.dev/Bosun-linux-amd64.deb">.deb</a>
-            </div>
-            <small>x86_64</small>
-          </div>
-        </div>
-      </section>
     </main>
-    <footer class="wrap">
-      <a class="brand" href="#inicio"><img src="assets/icon.png?v=giro-teal" alt="" />bosun<b>_</b></a
-      ><a href="#inicio" data-en="Back to top ↑">Voltar ao topo ↑</a>
-    </footer>
+<footer class="wrap"><div><a class="brand" href="#inicio"><img src="assets/icon.png" width="30" height="30" alt=""/>bosun<b>_</b></a></div><div><strong  data-en="Product">Produto</strong><a href="#produto" class="" data-en="Demo">Demonstração</a><a href="#privacidade" class="" data-en="Privacy">Privacidade</a><a href="#baixar" class="" data-en="Download">Download</a></div><div><strong  data-en="Agents">Agentes</strong><a href="claude-code/" class="" data-en="Claude Code">Claude Code</a><a href="codex/" class="" data-en="Codex">Codex</a><a href="multi-agent/" class="" data-en="Multiple agents">Múltiplos agentes</a><a href="automations/" class="" data-en="Automations">Automações</a></div><div><strong  data-en="Resources">Recursos</strong><a href="git-worktrees/" class="" data-en="Git worktrees">Git worktrees</a><a href="ai-code-review/" class="" data-en="AI code review">Revisão com IA</a><a href="docs/" class="" data-en="Installation guide">Guia de instalação</a><a href="changelog/" class="" data-en="Release notes">Histórico de versões</a></div><a href="#inicio" class="" data-en="Back to top ↑">Voltar ao topo ↑</a></footer>
     <script>
       function language() {
         const query = new URL(location.href).searchParams.get("lang");
@@ -2197,115 +2335,10 @@
           if (node) node.textContent = node.textContent.replace(node.textContent.trim(), el.dataset.en);
         });
         document.querySelectorAll("[data-label-en]").forEach((el) => el.setAttribute("aria-label", el.dataset.labelEn));
-        document.querySelector("#caption").value = "Place order";
       }
 
       const $ = (q) => document.querySelector(q),
         ic = (name) => '<svg class="ic"><use href="#' + name + '"/></svg>';
-      // Capturas do Bosun com dados fictícios. Só os controles da demonstração estão ativos.
-      const demo = document.querySelector("#produto");
-      const frame = demo.querySelector(".window");
-      const panels = [...demo.querySelectorAll(".demo-nav button")];
-      const sessions = [...demo.querySelectorAll("[data-session]")];
-      const tabs = [...demo.querySelectorAll("[data-tab]")];
-      const tasks = demo.querySelector(".demo-todos");
-      const feedback = demo.querySelector(".demo-feedback");
-      const status = demo.querySelector(".demo-status");
-      const mobile = matchMedia("(max-width: 840px)");
-      let session = "login";
-      let currentTab = "checks";
-
-      const shot = (part) => "assets/demo/" + lang + "/" + session + "-" + part + ".png";
-      function setImage(id, part, alt) {
-        const img = demo.querySelector("#demo-" + id + " img");
-        img.alt = alt;
-        img.src = shot(part);
-      }
-
-      function showPanel(id, moveFocus = false) {
-        frame.dataset.panel = id;
-        panels.forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("aria-controls") === id));
-        if (mobile.matches && moveFocus)
-          panels.find((b) => b.getAttribute("aria-controls") === id).focus({ preventScroll: true });
-      }
-
-      function showChat(expanded) {
-        tasks.setAttribute("aria-expanded", expanded);
-        demo.querySelector("source").srcset = shot(expanded ? "mobile" : "folded");
-        const descriptions = {
-          login: translate(
-            "Claude Code corrigiu o redirecionamento após o login. Os 24 testes passaram e o PR #2001 está pronto para revisão.",
-            "Claude Code fixed the sign-in redirect. All 24 tests passed and PR #2001 is ready for review.",
-          ),
-          email: translate(
-            "Claude Code tratou e-mails duplicados na API e adicionou um teste de regressão.",
-            "Claude Code handled duplicate emails in the API and added a regression test.",
-          ),
-          api: translate(
-            "Codex documentou a paginação de pull requests com uma chamada de exemplo.",
-            "Codex documented pull request pagination with an example request.",
-          ),
-        };
-        setImage("chat", expanded ? "chat" : "compact", descriptions[session]);
-      }
-
-      // A aba selecionada mostra texto e desloca as outras três no painel de 417 px.
-      function showTab(tab) {
-        currentTab = tab;
-        const widths = translate([89, 69, 99, 100], [78, 69, 70, 89]);
-        let x = 8;
-        tabs.forEach((b, i) => {
-          const active = b.dataset.tab === tab;
-          const width = active ? widths[i] : 22;
-          b.hidden = session !== "login" && i > 1;
-          b.title = b.getAttribute("aria-label");
-          b.setAttribute("aria-pressed", active);
-          b.style.left = ((x - 2) / 417) * 100 + "%";
-          b.style.width = ((width + 4) / 417) * 100 + "%";
-          x += width + 4;
-        });
-        const details = {
-          changes: translate(
-            "Arquivos modificados e controles de commit e push.",
-            "Modified files and commit and push controls.",
-          ),
-          files: translate("Árvore de arquivos do repositório.", "Repository file tree."),
-          checks: translate("Lint, testes e build aprovados no PR #2001.", "Lint, tests and build passed on PR #2001."),
-          comments: translate(
-            "Revisão aprovada com comentários sobre o teste de login.",
-            "Approved review with comments on the sign-in test.",
-          ),
-        };
-        setImage("review", tab, details[tab]);
-        feedback.hidden = tab !== "checks" && tab !== "comments";
-        feedback.style.top = ((tab === "checks" ? 199 : translate(214.5, 195)) / 820) * 100 + "%";
-        feedback.style.width = (translate(218, 200) / 417) * 100 + "%";
-        status.textContent = details[tab];
-      }
-      function showSession(button, focus = false) {
-        session = button.dataset.session;
-        sessions.forEach((b) => {
-          b.setAttribute("aria-pressed", b === button);
-          b.title = b.getAttribute("aria-label");
-        });
-        setImage(
-          "sessions",
-          "sessions",
-          translate("Barra lateral do Bosun com três sessões de exemplo.", "Bosun sidebar with three sample sessions."),
-        );
-        showChat(true);
-        showTab(session === "login" ? "checks" : "changes");
-        showPanel("demo-chat", focus);
-        status.textContent = demo.querySelector("#demo-chat img").alt;
-      }
-      panels.forEach((b) => (b.onclick = () => showPanel(b.getAttribute("aria-controls"))));
-      sessions.forEach((b) => (b.onclick = () => showSession(b, true)));
-      tabs.forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
-      tasks.onclick = () => showChat(tasks.getAttribute("aria-expanded") !== "true");
-      demo.querySelector(".demo-back").onclick = () => showPanel("demo-sessions", true);
-      demo.querySelector(".demo-forward").onclick = () => showPanel("demo-review", true);
-      feedback.onclick = () => document.querySelectorAll("#review button")[currentTab === "checks" ? 0 : 1].click();
-      showSession(sessions[0]);
       function group(q, fn) {
         const bs = document.querySelectorAll(q + " button");
         bs.forEach(
@@ -2406,9 +2439,10 @@
           translate("1 comentário pendente", "1 pending comment"),
         ],
       ];
-      function showFlow(i) {
-        const [time, who, question, ...rows] = flows[i];
-        $("#thread").innerHTML =
+      const thread = $("#thread");
+      const examples = flows.map(([time, who, question, ...rows]) => {
+        const panel = document.createElement("div");
+        panel.innerHTML =
           '<div class="row"><strong>' +
           who +
           "</strong><small>" +
@@ -2436,70 +2470,388 @@
           "</span><span>" +
           rows[4] +
           "</span></div>";
-      }
-      group("#routines", showFlow);
-      showFlow(0);
-      const example = $("#example"),
-        label = $("#caption"),
-        pad = $("#pad"),
-        editor = $("#editControls"),
-        result = $("#editResult");
-      let tone = 0;
-      const colors = ["#204731", "#3644ae", "#a13816"];
-      function update() {
-        example.textContent = label.value.trim() || translate("Pagar", "Pay");
-        example.style.background = colors[tone];
-        example.style.padding = pad.value + " 20px";
-        example.style.color = "#fff";
-      }
-      function edit() {
-        if (!editor.hidden) return;
-        result.hidden = true;
-        editor.hidden = false;
-        example.setAttribute("aria-expanded", "true");
-        $("#preview").classList.add("editing");
-        $("#guide").textContent = translate(
-          "Ajuste a sugestão e clique em “Enviar ao agente” para ver a alteração simulada.",
-          "Adjust the suggestion and click “Send to agent” to preview the change.",
-        );
-        update();
-      }
-      example.onclick = edit;
-      group(".swatches", (i) => {
-        tone = i;
-        update();
+        thread.append(panel);
+        return panel;
       });
-      label.oninput = update;
-      pad.onchange = update;
-      $("#apply").onclick = () => {
-        editor.hidden = true;
-        result.hidden = false;
-        example.setAttribute("aria-expanded", "false");
-        $("#snippet").textContent =
-          translate("− Pagar\n+ ", "− Pay\n+ ") +
-          example.textContent +
-          "\n+ background: " +
-          colors[tone] +
-          ";\n+ padding: " +
-          pad.value +
-          " 20px;";
-        $("#guide").textContent = translate(
-          "O agente aplicou a mudança no exemplo. Confira o texto e os estilos no trecho de código.",
-          "Your agent updated the example. Check the text and styles in the code snippet.",
-        );
-      };
-      $("#reset").onclick = $("#again").onclick = () => {
-        label.value = translate("Finalizar compra", "Place order");
-        pad.value = "12px";
-        $(".swatches button").click();
-        result.hidden = editor.hidden = true;
-        example.removeAttribute("style");
-        example.textContent = translate("Pagar", "Pay");
-        example.setAttribute("aria-expanded", "false");
-        $("#preview").classList.remove("editing");
-        $("#guide").textContent = translate("Clique em “Pagar” para abrir o editor.", "Click “Pay” to open the editor.");
-        example.focus({ preventScroll: true });
-      };
+      {
+        const buttons = [...document.querySelectorAll("#routines button")];
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        let active = 0, visible = false, timer;
+        function scheduleRoutine() {
+          clearTimeout(timer);
+          if (!visible || document.hidden || reduced.matches) return;
+          timer = setTimeout(() => selectRoutine((active + 1) % buttons.length), 7000);
+        }
+        function selectRoutine(index, manual = false) {
+          active = index;
+          thread.setAttribute("aria-live", manual ? "polite" : "off");
+          buttons.forEach((button, i) => {
+            button.setAttribute("aria-pressed", i === index);
+            examples[i].setAttribute("aria-hidden", i !== index);
+          });
+          scheduleRoutine();
+        }
+        buttons.forEach((button, i) => {
+          button.setAttribute("aria-controls", "thread");
+          button.onclick = () => selectRoutine(i, true);
+        });
+        selectRoutine(0);
+        new IntersectionObserver(([entry]) => {
+          visible = entry.intersectionRatio >= 0.25;
+          scheduleRoutine();
+        }, {threshold: 0.25}).observe($("#pains"));
+        document.addEventListener("visibilitychange", scheduleRoutine);
+        reduced.addEventListener("change", scheduleRoutine);
+      }
+      // Edição local. A demonstração não envia o conteúdo ao provedor.
+      {
+        const t = translate;
+        const fields = [
+          ["text", $("#caption"), t("texto","text")],
+          ["paddingTop", $("#pad"), "padding-top"],
+          ["paddingBottom", $("#vp-bottom"), "padding-bottom"],
+          ["backgroundColor", $("#vp-bg"), "background-color"],
+          ["color", $("#vp-fg"), "color"]
+        ];
+        function target(selector, tag, spacing, bg, fg) {
+          const node = $(selector);
+          const initial = {text:node.textContent, paddingTop:spacing, paddingBottom:spacing, backgroundColor:bg, color:fg};
+          return {node,tag,initial,values:{...initial}};
+        }
+        const items = [target("#example","button",10,"#204731","#ffffff"), target("#vp-title","h3",0,"#ffffff","#213b2c")];
+        let selected = items[0], mode = "edit";
+        const unit = (key,value) => key.startsWith("padding") ? value+"px" : value;
+        const panel = $("#editControls");
+        const changes = () => items.flatMap(item => fields
+          .filter(([key]) => item.initial[key] !== item.values[key])
+          .map(([key,,name]) => ({item,name,before:unit(key,item.initial[key]),after:unit(key,item.values[key])})));
+
+        function refresh() {
+          for (const item of items) {
+            const {node,values} = item;
+            node.textContent = values.text || item.initial.text;
+            for (const [key] of fields.slice(1)) node.style[key] = unit(key,values[key]);
+            node.setAttribute("aria-pressed", mode === "edit" && item === selected);
+          }
+          for (const [key,input] of fields) {
+            const changed = selected.initial[key] !== selected.values[key];
+            input.classList.toggle("changed",changed);
+            const previous = input.parentNode.querySelector("s");
+            previous.hidden = !changed;
+            previous.textContent = unit(key,selected.initial[key]);
+          }
+          const list = changes();
+          const count = list.length;
+          const total = new Set(list.map(c => c.item)).size;
+          $("#vp-count").textContent = count
+            ? t(count+" mudança"+(count>1?"s":"")+" em "+total+" elemento"+(total>1?"s":""),
+                count+" change"+(count>1?"s":"")+" in "+total+" element"+(total>1?"s":""))
+            : t("Nenhuma mudança ainda","No changes yet");
+          $("#reset").disabled = !count;
+          $("#apply").disabled = !count || items.some(item=>!item.values.text.trim());
+        }
+        function show(next) {
+          mode = next;
+          panel.hidden = mode === "off";
+          $("#vp-toggle").setAttribute("aria-pressed",!panel.hidden);
+          $("#vp-fields").hidden = mode !== "edit";
+          $("#vp-review").hidden = mode !== "review";
+          $("#editResult").hidden = mode !== "done";
+          $("#vp-tag").textContent = mode === "edit" ? selected.tag : "";
+          $("#vp-label").textContent = mode === "review" ? t("Aplicar mudanças","Apply changes")
+            : mode === "done" ? "Claude Code" : selected.initial.text;
+          $("#guide").textContent = {
+            edit:t("Edite o conteúdo de “Pagar” ou selecione o título. Clique em Aplicar para revisar as mudanças.",
+                   "Edit the Pay button or select the heading. Click Apply to review changes."),
+            off:t("Selecione o título ou o botão do checkout para abrir o editor.","Select the checkout heading or button to open the editor."),
+            review:t("Confira os valores antes de simular o envio ao agente.","Check each change before simulating the handoff."),
+            done:t("Simulação concluída. Nenhuma mensagem foi enviada a um agente real.","Simulation complete. No message was sent to a real agent.")
+          }[mode];
+          for (const [key,input] of fields) input.value = selected.values[key];
+          refresh();
+        }
+        for (const [key,input] of fields) {
+          input.after(document.createElement("s"));
+          input.oninput = () => {
+            if (input.type === "number") {
+              if (input.value === "") return;
+              selected.values[key] = Math.round(Math.max(0,Math.min(24,input.valueAsNumber)));
+            } else selected.values[key] = input.value;
+            refresh();
+          };
+          input.onblur = () => {
+            if (key === "text" && !input.value.trim()) selected.values.text = selected.initial.text;
+            input.value = selected.values[key];
+            refresh();
+          };
+        }
+        for (const item of items) item.node.onclick = () => {
+          selected = item;
+          show("edit");
+          $("#caption").focus({preventScroll:true});
+          $("#caption").select();
+        };
+        function resetEditor() {
+          for (const item of items) item.values = {...item.initial};
+          $("#vp-note").value = "";
+          selected = items[0];
+          show("edit");
+        }
+        $("#reset").onclick = $("#again").onclick = $("#vp-reload").onclick = resetEditor;
+        $("#vp-close").onclick = () => { show("off"); $("#vp-toggle").focus({preventScroll:true}); };
+        $("#vp-toggle").onclick = () => show(panel.hidden?"edit":"off");
+        $("#vp-back").onclick = () => show("edit");
+        $("#apply").onclick = () => {
+          const list = $("#vp-summary");
+          list.replaceChildren();
+          for (const {item,name,before,after} of changes()) {
+            const line = document.createElement("div");
+            const title = document.createElement("b");
+            title.textContent = item.tag+" · "+name;
+            const old = document.createElement("s");
+            old.textContent = before;
+            line.append(title,old,"→ "+after);
+            list.append(line);
+          }
+          show("review");
+          $("#vp-send").focus({preventScroll:true});
+        };
+        $("#vp-send").onclick = () => {
+          const summary = changes().map(({item,name,after}) => item.tag+" · "+name+" → "+after);
+          const comment = $("#vp-note").value.trim();
+          if (comment) summary.push(comment);
+          $("#snippet").textContent = summary.join("\n");
+          show("done");
+          $("#again").focus({preventScroll:true});
+        };
+        panel.onkeydown = e => {
+          if (e.key === "Escape") mode === "review" ? show("edit") : $("#vp-close").click();
+          if (mode === "edit" && e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#apply").click();
+        };
+        for (const button of document.querySelectorAll("#preview button[aria-label]")) {
+          button.title = button.getAttribute("aria-label");
+        }
+        show("edit");
+      }
+      // As duas demonstrações mantêm seu estado ao trocar de tela.
+      {
+        const t = translate;
+        const edit = $("#vp-editing"), draw = $("#vp-drawing");
+        $("#preview").setAttribute("aria-roledescription",t("carrossel","carousel"));
+        const nav = $(".vp-switch"), choices = [...nav.querySelectorAll("[aria-controls]")];
+        const canvas = $("#vp-canvas"), ctx = canvas.getContext("2d");
+        const note = $(".vp-note-box");
+        const tools = [
+          ["pen",t("Caneta","Pen"),"m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5M4 15l5 5"],
+          ["marker",t("Marca-texto","Highlighter"),"m5 14 11-11 5 5-11 11-5-5Zm3-3 5 5m-7 0-3 3h5l1-1M3 22h17"],
+          ["arrow",t("Seta","Arrow"),"M4 20 20 4M8 4h12v12"],
+          ["rect",t("Retângulo","Rectangle"),"M3 4h18v16H3z"],
+          ["ellipse",t("Círculo","Circle"),"M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0"],
+          ["eraser",t("Borracha","Eraser"),"m3 14 11-11 8 8-10 10H9l-6-6zm5-5 8 8m-5 4h10"]
+        ];
+        const inks = [["#ef4444",t("Vermelho","Red")],["#facc15",t("Amarelo","Yellow")],["#22c55e",t("Verde","Green")],["#3b82f6",t("Azul","Blue")]];
+        let tool = "pen", color = inks[0][0], pointer = null, draft = null;
+        const strokes = [];
+        const icon = d => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+        const title = (button,text) => {
+          button.setAttribute("aria-label",text);
+          button.title = text;
+        };
+        // Mantém a mesma loja e a barra de navegação, sem duplicar IDs ou campos editáveis.
+        const bar = $(".vp-toolbar").cloneNode(true);
+        const reload = bar.querySelector("#vp-reload");
+        reload.removeAttribute("id");
+        title(reload,t("Restaurar desenho de exemplo","Restore sample drawing"));
+        const exit = bar.querySelector("#vp-toggle");
+        exit.removeAttribute("id");
+        exit.className="vp-primary";
+        exit.setAttribute("aria-controls","vp-canvas");
+        exit.innerHTML = icon(tools[0][2])+t("Desenhar","Draw");
+        title(exit,t("Sair do desenho","Exit drawing mode"));
+        draw.prepend($(".vp-tabs").cloneNode(true),bar);
+        const shop = $(".vp-shop").cloneNode(true);
+        for (const button of shop.querySelectorAll("button")) {
+          const replacement = document.createElement(button.id === "example" ? "span" : "h3");
+          if (button.id === "example") replacement.className = "vp-pay";
+          replacement.textContent = button.textContent;
+          button.replaceWith(replacement);
+        }
+        canvas.before(shop);
+        function options(root, entries, select) {
+          entries.forEach(([key,label,path],index)=>{
+            const button = document.createElement("button");
+            title(button,label);
+            button.setAttribute("aria-pressed",index===0);
+            if (path) button.innerHTML = icon(path);
+            else button.style.setProperty("--ink-color",key);
+            button.onclick = () => {
+              for (const b of root.children) b.setAttribute("aria-pressed",b===button);
+              select(key);
+            };
+            root.append(button);
+          });
+        }
+        options($(".vp-pens"),tools,key=>tool=key);
+        options($(".vp-inks"),inks,key=>color=key);
+        function sample() {
+          strokes.splice(0,strokes.length,{kind:"ellipse",sample:true,ink:inks[0][0]},{kind:"arrow",sample:true,ink:inks[0][0]});
+          $(".vp-pens button").click();
+          $(".vp-inks button").click();
+          note.hidden=true;
+          note.querySelector("textarea").value="";
+          renderInk();
+        }
+        function renderInk() {
+          const w=canvas.clientWidth, h=canvas.clientHeight;
+          if (!w || !h) return;
+          const scale=Math.min(2,window.devicePixelRatio||1);
+          if (canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)) {
+            canvas.width=Math.round(w*scale);
+            canvas.height=Math.round(h*scale);
+          }
+          ctx.setTransform(scale,0,0,scale,0,0);
+          ctx.clearRect(0,0,w,h);
+          ctx.lineCap=ctx.lineJoin="round";
+          const pay=shop.querySelector(".vp-pay");
+          const cy=pay.offsetTop+pay.offsetHeight/2;
+          for (const stroke of draft ? [...strokes,draft] : strokes) {
+            const {kind,ink}=stroke;
+            const points=stroke.sample
+              ? (kind==="ellipse" ? [[w/2-63,cy-30],[w/2+63,cy+30]] : [[w*.81,cy-139],[w/2+30,cy-34]])
+              : stroke.points.map(([x,y])=>[x*w,y*h]);
+            const [x,y]=points[0], [u,v]=points.at(-1);
+            ctx.save();
+            ctx.strokeStyle=ink;
+            ctx.lineWidth=kind==="marker"?16:3;
+            if (kind==="marker") ctx.globalAlpha=.35;
+            if (kind==="eraser") {ctx.globalCompositeOperation="destination-out";ctx.lineWidth=25}
+            ctx.beginPath();
+            if (kind==="ellipse") ctx.ellipse((x+u)/2,(y+v)/2,Math.abs(u-x)/2,Math.abs(v-y)/2,stroke.sample?-.07:0,0,2*Math.PI);
+            else if (kind==="rect") ctx.rect(x,y,u-x,v-y);
+            else if (kind==="arrow") {
+              const angle=Math.atan2(v-y,u-x);
+              ctx.moveTo(x,y); ctx.lineTo(u,v);
+              for(const a of [angle-.48,angle+.48]) {ctx.moveTo(u,v);ctx.lineTo(u-15*Math.cos(a),v-15*Math.sin(a))}
+            } else {
+              ctx.moveTo(x,y);ctx.lineTo(x+.01,y+.01);
+              for(const [a,b] of points) ctx.lineTo(a,b);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+          $("#vp-undo").disabled=$("#vp-clear").disabled=$("#vp-annotate").disabled=!strokes.length;
+        }
+        const point = e => {
+          const r=canvas.getBoundingClientRect();
+          return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
+        };
+        canvas.onpointerdown = e => {
+          if (pointer!==null || e.button!==0 || (tool==="eraser" && !strokes.length)) return;
+          pointer=e.pointerId;
+          canvas.setPointerCapture(pointer);
+          draft={kind:tool,ink:color,points:[point(e)]};
+          renderInk();
+        };
+        canvas.onpointermove = e => {
+          if (pointer!==e.pointerId) return;
+          draft.points.push(point(e)); renderInk();
+        };
+        canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => {
+          if (pointer!==e.pointerId) return;
+          if (e.type==="pointerup") {
+            draft.points.push(point(e));
+            strokes.push(draft);
+          }
+          pointer=draft=null;
+          renderInk();
+        };
+        $("#vp-undo").onclick=()=>{strokes.pop();renderInk()};
+        $("#vp-clear").onclick=()=>{strokes.length=0;note.hidden=true;renderInk()};
+        reload.onclick=sample;
+        draw.onkeydown=e=>{
+          if (e.target.tagName==="TEXTAREA") return;
+          if ((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z") { e.preventDefault(); $("#vp-undo").click() }
+          if (e.key==="Escape") exit.click();
+        };
+        $("#vp-annotate").onclick=()=>{
+          note.hidden=false;
+          note.querySelector("[role=status]").textContent="";
+          note.querySelector("textarea").focus();
+        };
+        $("#vp-cancel-note").onclick=()=>{note.hidden=true; $("#vp-annotate").focus()};
+        $("#vp-submit-note").onclick=()=>{
+          note.querySelector("[role=status]").textContent=t("Envio simulado. O desenho ficou nesta página.","Simulated. Your drawing stayed on this page.");
+        };
+        const hint = document.createElement("div");
+        hint.id="vp-draw-guide";
+        hint.textContent=t("Escolha uma ferramenta e desenhe sobre o pedido. Use Anotar para explicar a mudança ao agente.","Pick a tool and draw over the order. Use Annotate to describe your change to the agent.");
+        hint.hidden=false;
+        $("#guide").after(hint);
+        function slide(drawing) {
+          schedule();
+          if (edit.hidden===drawing) return;
+          edit.hidden=$("#guide").hidden=drawing;
+          draw.hidden=hint.hidden=!drawing;
+          choices.forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("aria-controls")===(drawing?draw:edit).id));
+          if (drawing) renderInk();
+          else if (pointer!==null) pointer=draft=null;
+          const active=drawing?draw:edit;
+          if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+            active.animate([{opacity:.5,transform:"translateX("+(drawing?-12:12)+"px)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"});
+        }
+        choices.forEach(b=>b.onclick=()=>slide(b.getAttribute("aria-controls")===draw.id));
+        for(const b of nav.querySelectorAll(":scope > button")) b.onclick=()=>slide(draw.hidden);
+        exit.onclick=()=>{slide(false);choices[1].focus()};
+        nav.onkeydown=e=>{
+          if (!["ArrowRight","ArrowLeft","Home","End"].includes(e.key)) return;
+          e.preventDefault();
+          slide(e.key==="Home"|| (e.key!=="End" && draw.hidden));
+          choices[Number(draw.hidden)].focus();
+        };
+        // O gesto horizontal nunca troca de tela durante um desenho ou uma edição.
+        let startTouch;
+        const region = $("#preview");
+        region.addEventListener("touchstart", e=>{
+          startTouch = e.touches.length===1 && !e.target.closest("canvas,input,textarea,button") ? e.touches[0] : null;
+        }, {passive:true});
+        region.addEventListener("touchend", e=>{
+          if (!startTouch) return;
+          const x=e.changedTouches[0].clientX-startTouch.clientX, y=e.changedTouches[0].clientY-startTouch.clientY;
+          startTouch=null;
+          if (Math.abs(x)>55 && Math.abs(x)>2*Math.abs(y)) slide(draw.hidden);
+        }, {passive:true});
+        const playback = $("#vp-playback");
+        let autoplay = true, visible = false, slideTimer;
+        function schedule() {
+          clearTimeout(slideTimer);
+          region.classList.remove("rotating");
+          if (!autoplay || !visible || document.hidden || pointer!==null ||
+              region.querySelector(".vp-browser:focus-within")) return;
+          void region.offsetWidth;
+          region.classList.add("rotating");
+          slideTimer = setTimeout(()=>slide(draw.hidden),6000);
+        }
+        playback.onclick = () => {
+          autoplay = !autoplay;
+          playback.querySelector("span").textContent = autoplay
+            ? t("Pausar carrossel","Pause carousel") : t("Retomar carrossel","Resume carousel");
+          playback.querySelector("path").setAttribute("d",autoplay ? "M8 5v14M16 5v14" : "M7 4l12 8-12 8Z");
+          schedule();
+        };
+        // A contagem só começa com a prévia à vista. Não interromper um gesto ou campo em uso.
+        new IntersectionObserver(([entry])=>{
+          visible = entry.isIntersecting;
+          schedule();
+        },{threshold:0.25}).observe(region);
+        document.addEventListener("visibilitychange",schedule);
+        region.addEventListener("focusin",schedule);
+        region.addEventListener("focusout",()=>queueMicrotask(schedule));
+        region.addEventListener("pointerdown",()=>{ clearTimeout(slideTimer);region.classList.remove("rotating") });
+        region.addEventListener("pointerup",schedule);
+        region.addEventListener("pointercancel",schedule);
+        new ResizeObserver(renderInk).observe(canvas);
+        sample();
+      }
       let mode = 0,
         phase = 0,
         timer;
@@ -2585,6 +2937,7 @@
             "beforeend",
             '<div class="note">✓ ' + translate("Correção pronta para revisão", "Fix ready for review") + "</div>",
           );
+        $("#review-cta").hidden = phase !== 2;
         btn.disabled = !mode && phase === 1;
         btn.textContent = (
           mode
@@ -2693,6 +3046,135 @@
       }
       group("#metrics", draw);
       draw(0);
+const faces = [
+  '<path d="M35 49v8m26-8v8M44 60q4 5 8 0"/>',
+  '<path d="m31 49 6 5-6 5m15 0h12"/>',
+  '<circle cx="35" cy="54" r="7"/><circle cx="61" cy="54" r="7"/><path d="M42 54h12"/>'
+];
+for (const el of document.querySelectorAll('[data-bot]')) {
+  const i = Number(el.dataset.bot);
+  const paint = ['#50d9bd','#ffc34c','#b3a0f0'][i];
+  el.setAttribute('aria-hidden','true');
+  el.innerHTML = `<svg viewBox="0 0 96 96">
+    <path d="M48 27V14"/><circle cx="48" cy="10" r="6" fill="${paint}"/>
+    <rect x="3" y="41" width="90" height="23" rx="8" fill="${paint}"/>
+    <rect x="12" y="24" width="72" height="56" rx="18" fill="${paint}"/>
+    <path d="M21 40q2-9 13-9h13" stroke="#fff" stroke-width="4"/>
+    <rect x="21" y="38" width="54" height="30" rx="12" fill="#142224"/>
+    <g stroke="#fff9e8" stroke-width="3.5">${faces[i]}</g>
+    <g fill="#fff9e8"><rect x="16" y="73" width="22" height="14" rx="7"/><rect x="58" y="73" width="22" height="14" rx="7"/></g>
+  </svg>`;
+}
+
+
+      // Exemplo interativo baseado na sessão de login da demonstração.
+      {
+        const t = translate;
+        const paths = {
+          ticket: 'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM14 5v2m0 4v2m0 4v2',
+          agent: 'M12 3v4M6 7h12q2 0 2 2v9q0 2-2 2H6q-2 0-2-2V9q0-2 2-2ZM9 12v2m6-2v2M2 12v3m20-3v3',
+          code: 'm7 7-5 5 5 5m10-10 5 5-5 5m-4-13-4 16',
+          review: 'M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1 0-1-2V6q0-2 2-2ZM8 11l3 3 5-6',
+          merge: 'M6 8v8M6 8c1 5 5 5 10 5M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+          check: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m5 0 3 3 5-6',
+          expand: 'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+          branch: 'M6 8v8m0 0c0-6 12 0 12-8M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0'
+        };
+        const icon = (key, css="") => `<svg class="${css}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[key]}"/></svg>`;
+        const row = (body, css="") => `<span class="app-row ${css}">${body}</span>`;
+        const checks = items => items.map(text=>row(icon("check","passed")+text)).join("");
+        const branch = `<svg class="branch" viewBox="0 0 360 48" aria-hidden="true">
+          <path stroke="#7f9691" d="M0 10H360"/>
+          <path stroke="#2dd4bf" d="M34 10C67 10 56 38 96 38H266C297 38 292 10 326 10"/>
+          <g stroke="#2dd4bf"><circle cx="34" cy="10" r="5"/><circle cx="113" cy="38" r="5"/><circle cx="180" cy="38" r="5"/><circle cx="247" cy="38" r="5"/></g>
+          <circle cx="326" cy="10" r="7" stroke="#c3a8ff"/></svg>`;
+        const stages = [
+          {
+            label:"Ticket", key:"ticket", part:"sessions",
+            title:t("Corrigir o retorno após o login","Fix the sign-in redirect"),
+            text:t("A sessão expira e a pessoa perde a página em que estava. Abra o ticket e escolha um agente para investigar.","The session expires and the user loses their place. Open the ticket and choose an agent to investigate."),
+            head:t("Tarefas","Tasks"), ref:"AUTH-01",
+            body:`<span class="task">${t("Restaurar a página após o login","Return to the previous page after sign-in")}</span>`+
+              row(icon("branch","teal")+"bosun / web")+
+              row(icon("agent","teal")+"Claude Code"+`<span class="push muted">${t("Agente","Agent")}</span>`),
+            foot:icon("ticket")+t("Bug · Autenticação","Bug · Authentication")+`<span class="push teal">${t("Em andamento","In progress")}</span>`
+          },
+          {
+            label:t("Agente","Agent"), key:"agent", part:"chat",
+            title:t("Delegar a correção","Delegate the fix"),
+            text:t("O agente trabalha em uma cópia isolada do repositório. Acompanhe o plano e confira o resultado dos testes.","The agent works in an isolated worktree. Follow the plan and check the test results."),
+            head:"Claude Code", ref:"AUTH-01",
+            body:checks([t("Reproduzir a expiração da sessão","Reproduce the expired session"),t("Preservar o caminho de volta","Preserve the return path"),t("Executar os testes","Run the tests")])+'<span class="progress"></span>',
+            foot:icon("check","passed")+t("24 testes passaram","24 tests passed")+'<span class="push">3/3</span>'
+          },
+          {
+            label:t("Código","Code"), key:"code", part:"changes",
+            title:t("Conferir as mudanças","Inspect the changes"),
+            text:t("O agente ajustou o redirecionamento e adicionou um teste de regressão. Confira os dois arquivos no PR #2001.","The agent updated the redirect and added a regression test. Inspect both files in PR #2001."),
+            head:t("Alterações","Changes"), ref:"#2001",
+            body:row(icon("code","teal")+'src/app.js<span class="push passed">+1</span><span style="color:#ffb0b7">−1</span>')+
+              '<span class="code"><span class="diff removed">− redirect("/");</span><span class="diff added">+ redirect(returnTo || "/");</span></span>'+
+              row(icon("code","teal")+'src/app.test.js<span class="push passed">+2</span>'),
+            foot:icon("branch")+t("2 arquivos alterados","2 files changed")
+          },
+          {
+            label:t("Revisão","Review"), key:"review", part:"comments",
+            title:t("Resolver o comentário","Address the review"),
+            text:t("O revisor quer garantir que o teste cubra a sessão expirada. Confira a resposta ou envie o comentário ao agente.","The reviewer wants to make sure the test covers expired sessions. Read the response or send the comment to the agent."),
+            head:t("Comentários","Comments"), ref:"#2001",
+            body:row(icon("review","violet")+"src/app.js:2","muted")+
+              `<span>${t("O teste cobre o retorno após o login?","Does the test cover the return after sign-in?")}</span>
+              <span class="message">${t("Sim. O novo teste simula a sessão expirada e verifica a página de destino.","Yes. The new test simulates session expiry and checks the destination page.")}</span>`,
+            foot:icon("check","passed")+t("Revisão aprovada","Review approved")
+          },
+          {
+            label:"Merge", key:"merge", part:"checks",
+            title:t("Tudo pronto para o merge","Ready to merge"),
+            text:t("A revisão foi aprovada e todas as verificações passaram. Você decide quando integrar a correção à branch principal.","The review is approved and all checks passed. You decide when to merge the fix into the main branch."),
+            head:t("Verificações","Checks"), ref:"#2001",
+            body:checks(["Lint",t("Testes","Tests"),"Build"].map(x=>x+'<span class="push muted">2m 14s</span>'))+branch,
+            foot:icon("merge","violet")+'Merge PR #2001<span class="ready">3/3</span>'
+          }
+        ];
+        const art = $("#step-image"), modal = $("#enlarge");
+        let current = 0;
+        function selectStage(index) {
+          current = index;
+          const step = stages[index];
+          buttons.forEach((button,n) => {
+            button.setAttribute("aria-pressed", n === index);
+            button.classList.toggle("reached", n <= index);
+          });
+          $(".flow-cta").hidden = index !== stages.length-1;
+          $("#flow-index").textContent = t("ETAPA ","STEP ")+"0"+(index+1)+" / 05";
+          $("#step-title").textContent = step.title;
+          $("#description").textContent = step.text;
+          $("#previous").disabled = index === 0;
+          $("#next span").textContent = index === stages.length-1 ? t("Recomeçar","Restart") : t("Próxima etapa","Next step");
+          art.innerHTML = row(icon(step.key,"teal")+`<strong>${step.head}</strong><span class="push muted">${step.ref}</span>`+icon("expand"),"app-head")+
+            `<span class="app-body">${step.body}</span>`+row(step.foot,"app-foot");
+        }
+        const buttons = stages.map(({label,key},i) => {
+          const button = document.createElement("button");
+          button.innerHTML = `<span>${icon(key)}</span>${label}`;
+          button.onclick = () => selectStage(i);
+          $(".stages").append(button);
+          return button;
+        });
+        $("#previous").onclick = () => selectStage(current-1);
+        $("#next").onclick = () => selectStage((current+1)%stages.length);
+        selectStage(0);
+        art.onclick = () => {
+          const zoom = modal.querySelector("img");
+          const part = stages[current].part;
+          zoom.src = "assets/demo/" + lang + "/login-" + part + ".png";
+          zoom.alt = stages[current].title;
+          modal.showModal();
+        };
+        modal.onclick = () => modal.close();
+      }
     </script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/preview.js" defer></script>
   </body>
 </html>

@@ -2,7 +2,7 @@
 
 Landing page do [Bosun](https://usebosun.dev), o app desktop para coordenar agentes de código em paralelo, do backlog à produção.
 
-Página estática: HTML, CSS e JS num único `index.html`, sem build. Textos em inglês e português, com seletor de idioma.
+Site estático em HTML, CSS e JS, sem etapa de compilação. Textos em inglês e português, com seletor de idioma.
 
 ## Rodar localmente
 
@@ -14,14 +14,13 @@ Abra http://localhost:8080.
 
 ## Estrutura
 
-- `index.html`: a página inteira (estilos, textos dos dois idiomas e demonstrações interativas e links dos instaladores).
-- `assets/`: ilustração do farol, ícones, imagens, fontes e suas licenças.
+- `index.html` contém a página inicial, as demonstrações e os links dos instaladores.
+- `assets/` reúne scripts, estilos, ilustrações, imagens e fontes com suas licenças.
+- Os guias em português ficam em pastas na raiz. As versões em inglês ficam em `en/`. Ao incluir uma página, atualize também `sitemap.xml`.
 
 ## Prévia do app
 
-A seção `#produto` usa capturas do Bosun no modo mock, com dados de exemplo em português e inglês. As interações alternam imagens em `assets/demo/{pt,en}/`. A prévia funciona sem conexão com o backend do app.
-
-Para atualizar as capturas, use o tema escuro e escala de dispositivo 2×. Em uma janela de 1344 × 820 px, capture a barra lateral (336 px), a conversa (591 px) e o painel da direita (417 px) separadamente. A conversa compacta usa uma janela de 390 × 720 px. Se a interface mudar, confira as áreas clicáveis das sessões, tarefas e abas em ambos os idiomas. Use apenas contas e repositórios fictícios.
+A seção `#produto` usa telas do Bosun com dados fictícios, em português e inglês, para desktop e celular. O arquivo `assets/preview.js` inclui as telas e controla o avanço automático e a seleção de etapas. A demonstração funciona sem conexão com o backend do app.
 
 ## Publicação
 
