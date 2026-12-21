@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Adiciona uma versão do app ao histórico do site (JOR-348): changelog/ (pt), en/changelog/ (en) e o selo de versão
-// da página inicial. Roda junto com o release local do app (bosun-app: npm run release -- <versão>).
+// Adiciona uma versão do app ao histórico do site (JOR-348): changelog/ (pt) e en/changelog/ (en).
+// Roda junto com o release local do app (bosun-app: npm run release -- <versão>).
 //
 //   node scripts/changelog.mjs <versão> --pt <texto | @arquivo> --en <texto | @arquivo> [--date AAAA-MM-DD]
 //
@@ -74,10 +74,4 @@ function addEntry(file, date, body) {
 addEntry("changelog/index.html", datePt, pt);
 addEntry("en/changelog/index.html", dateEn, en);
 
-const indexPath = path.join(root, "index.html");
-const index = fs.readFileSync(indexPath, "utf8");
-const BADGE = /<div class="m-release"><span>v[^<]*<\/span><span data-en="[^"]*">[^<]*<\/span>/;
-if (!BADGE.test(index)) die("index.html: selo de versão (.m-release) não encontrado");
-fs.writeFileSync(indexPath, index.replace(BADGE, `<div class="m-release"><span>v${version}</span><span data-en="${dateEn}">${datePt}</span>`));
-console.log(`✓ index.html: v${version} · ${datePt}`);
 console.log("\nConfira com `python3 -m http.server 8080` e faça commit e push na main: o deploy publica o site.");

@@ -101,7 +101,6 @@ body{--surface:#f7f9f6;--sheet:white;--body-ink:#181b1b;--subtle:#4e605b;--soft:
 .installer-links small{font:13px var(--mono);color:#e1fffa}
 .installer-links .m-link{font-size:15px;min-height:44px}
 .m-release{display:flex;justify-content:center;align-items:center;gap:14px;font-size:14px;color:var(--subtle);margin:24px auto 12px;flex-wrap:wrap}
-.m-release span:first-child{font:550 14px var(--mono)}
 .m-release a{color:var(--letter);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:480px){
  .installers{padding:12px 12px 4px}

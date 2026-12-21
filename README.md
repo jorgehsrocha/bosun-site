@@ -51,4 +51,4 @@ A cada release do app, registre a versão no site:
 node scripts/changelog.mjs 0.5.9 --pt "Texto em português." --en "English text." [--date 2026-12-22]
 ```
 
-O script inclui a versão no topo de `changelog/` e `en/changelog/`, renumera as seções e atualiza o selo de versão da página inicial. Os textos aceitam HTML (links) e também `@arquivo`. Sem `--date`, vale a data de hoje. Confira localmente e faça commit e push na `main`.
+O script inclui a versão no topo de `changelog/` e `en/changelog/` e renumera as seções. Os textos aceitam HTML (links) e também `@arquivo`. Sem `--date`, vale a data de hoje. Confira localmente e faça commit e push na `main`.
