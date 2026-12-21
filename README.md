@@ -33,7 +33,7 @@ Sem eles, a Action pula o deploy. O mesmo conteúdo também está no GitHub Page
 
 ## Instaladores
 
-Os botões de download baixam o arquivo direto de `https://releases.usebosun.dev/<arquivo>` (links na seção `#download` do `index.html`): o bucket R2 `buson-releases`, o mesmo do feed de atualização do app. O CI do app (`desktop-release`, a cada tag `v*`) grava ali cópias com nome fixo, sem a versão, para o link não mudar:
+Os botões de download baixam o arquivo direto de `https://releases.usebosun.dev/<arquivo>` (links na seção `#download` do `index.html`): o bucket R2 `buson-releases`, o mesmo do feed de atualização do app. O release local do app (`npm run release -- <versão>` no `bosun-app`, JOR-348) grava ali cópias com nome fixo, sem a versão, para o link não mudar:
 
 | Arquivo | Sistema |
 |---|---|
@@ -42,3 +42,13 @@ Os botões de download baixam o arquivo direto de `https://releases.usebosun.dev
 | `Bosun-windows-x64.exe` | Windows x64 |
 | `Bosun-linux-x86_64.AppImage` | Linux x64 |
 | `Bosun-linux-amd64.deb` | Debian, Ubuntu |
+
+## Histórico de versões
+
+A cada release do app, registre a versão no site:
+
+```bash
+node scripts/changelog.mjs 0.5.9 --pt "Texto em português." --en "English text." [--date 2026-12-22]
+```
+
+O script inclui a versão no topo de `changelog/` e `en/changelog/`, renumera as seções e atualiza o selo de versão da página inicial. Os textos aceitam HTML (links) e também `@arquivo`. Sem `--date`, vale a data de hoje. Confira localmente e faça commit e push na `main`.
