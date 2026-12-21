@@ -1,0 +1,96 @@
+/* Miniaturas da sessão AUTH-01 */
+#step-image {
+  container-type:inline-size;
+  color:#f3f6ff;
+  box-shadow:0 16px 34px #03113229,0 3px 7px #03113218;
+  --ink:#afc1e1;
+}
+#step-image .app-row {display:flex;align-items:center;gap:.65em}
+#step-image .app-row svg {width:1.25em;height:1.25em;flex:none}
+#step-image .app-head,#step-image .app-foot {
+  height:clamp(44px,12cqw,54px);
+  padding:0 5%;
+  background:var(--navy);
+  font-size:clamp(12px,3.3cqw,15px);
+  font-weight:550;
+}
+#step-image .app-head {border-bottom:1px solid var(--panel-edge)}
+#step-image .app-head img {width:1.55em;height:1.55em}
+#step-image .divider {color:#657ca6}
+#step-image .ref {margin-left:auto;color:var(--ink);font: .88em var(--mono)}
+#step-image .app-head svg {color:var(--ink);margin-left:.45em}
+#step-image .app-body {
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:4.6% 5%;min-height:clamp(215px,53cqw,246px);
+  font-size:clamp(12px,3.45cqw,16px);line-height:1.4;
+  gap:.55em;
+  background:linear-gradient(145deg,#142443,var(--panel) 74%);
+}
+#step-image .app-foot {border-top:1px solid var(--panel-edge);font-size:clamp(11px,3.1cqw,14px)}
+#step-image .success {color:#7ceab1}
+#step-image .active {color:var(--accent-light)}
+#step-image .active i {width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #81a8ff25}
+#step-image .claude {color:#ff986b;font:1.5em/1 sans-serif}
+#step-image .meta,#step-image .field {font-size:.94em;color:var(--ink)}
+#step-image .bug {background:#ff819522;color:#ffabb9;padding:.2em .65em;border-radius:6px;font-weight:600}
+#step-image .issue {font-size:1.36em;letter-spacing:-.025em;line-height:1.22;font-weight:570;max-width:25ch}
+#step-image .field {border-top:1px solid var(--panel-edge);padding-top:.7em}
+#step-image .field b,#step-image .assignee {margin-left:auto;color:#f3f6ff;font-weight:500}
+#step-image .session {padding-bottom:.9em;border-bottom:1px solid var(--panel-edge)}
+#step-image .job .success,#step-image .checks .success {display:flex}
+#step-image .meter {height:6px;background:var(--panel-raised);border-radius:5px;overflow:hidden}
+#step-image .meter::after {content:"";display:block;height:100%;background:linear-gradient(90deg,#3467ff,#70c8ff);transform-origin:left}
+#step-image .file,#step-image .source,#step-image .route {font: .94em/1.65 var(--mono)}
+#step-image .file b:first-of-type {margin-left:auto}
+#step-image .source {border:1px solid var(--panel-edge);border-radius:8px;overflow:hidden;background:var(--navy);color:var(--ink);font-size:clamp(10px,3cqw,14px)}
+#step-image .source span {display:block;white-space:pre;padding:.18em .75em}
+#step-image .source em {font-style:normal;color:#cfadff}
+#step-image .minus {color:#ffabb9}
+#step-image .source .minus {background:#491f32}
+#step-image .plus {background:#113f38;color:#90f6be}
+#step-image .avatar {display:grid;place-items:center;width:2.25em;height:2.25em;border-radius:50%;font-size:.8em;background:#393364;color:#dfceff}
+#step-image .reply {display:grid;gap:.5em;border:1px solid var(--panel-edge);padding:.85em 1em;border-radius:12px;background:var(--panel-raised);font-size:.94em}
+#step-image .reply .app-row {font-weight:600}
+#step-image .reply .reveal,#step-image .typing {grid-area:2/1}
+#step-image .typing {visibility:hidden;color:var(--accent-light);letter-spacing:.25em}
+#step-image .route {color:var(--accent-light)}
+#step-image .to {color:var(--ink)}
+#step-image .history {width:100%;height:auto;stroke-width:2.6;overflow:visible}
+#step-image .history circle {fill:var(--panel);transform-box:fill-box;transform-origin:center}
+#step-image .checks {display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
+#step-image .checks>span {display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:.3em .5em;background:#162947;border:1px solid var(--panel-edge);padding:.65em 0;border-radius:9px;font-weight:550}
+#step-image .checks small {grid-column:1/-1;text-align:center;color:var(--ink);font: .8em var(--mono)}
+#step-image .merge-action {margin-left:auto;background:#234fdb;color:white;padding:.48em .8em;border-radius:7px}
+@keyframes flow-arrive {from{opacity:0;transform:translateY(5px)}}
+@keyframes flow-type {0%,100%{visibility:visible;opacity:.35}50%{opacity:1;visibility:visible}}
+@keyframes flow-trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes flow-build {0%{transform:scaleX(0)}24%,48%{transform:scaleX(.33)}57%,80%{transform:scaleX(.67)}100%{transform:scaleX(1)}}
+#step-image .history .merge-halo {fill:none}
+#step-image .confetti {opacity:0}
+@keyframes merge-pulse {
+  0%,100% {transform:scale(1)}
+  35% {transform:scale(1.18)}
+}
+@keyframes merge-halo {
+  from {transform:scale(.85);opacity:.85}
+  to {transform:scale(1.9);opacity:0}
+}
+@keyframes merge-confetti {
+  0% {transform:scale(.25);opacity:0}
+  10%,65% {opacity:1}
+  42% {transform:translate(calc(var(--x)*.8),var(--y)) rotate(calc(var(--spin)*.55))}
+  100% {transform:translate(var(--x),calc(var(--y) + 95px)) rotate(var(--spin)) scale(.6);opacity:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .stages:not(.playing) ~ .flow-scene #step-image.animate-step *,
+  .stages:not(.playing) ~ .flow-scene #step-image.animate-step .meter::after {animation-play-state:paused}
+  #step-image.animate-step .app-body {animation:flow-arrive .28s ease-out}
+  #step-image.animate-step .reveal,
+  #step-image.animate-step .history > g > circle {animation:flow-arrive .35s ease-out var(--delay,0s) backwards}
+  #step-image.animate-step .typing {animation:flow-type .7s 2}
+  #step-image.animate-step .meter::after {animation:flow-build 2.85s ease-out}
+  #step-image.animate-step .merge-node {animation:merge-pulse 1s ease-in-out 2.55s infinite}
+  #step-image.animate-step .merge-halo {animation:merge-halo 1s ease-out 2.55s infinite}
+  #step-image.animate-step .confetti {animation:merge-confetti 1.4s ease-out var(--delay) both}
+  #step-image.animate-step .trace {stroke-dasharray:1;animation:flow-trace 2.55s linear}
+}

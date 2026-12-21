@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="152" viewBox="0 0 304 152">
+  <defs>
+    <rect id="tile" width="15" height="15" rx="3"/>
+    <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+      <use href="#tile" opacity=".2"/>
+    </pattern>
+  </defs>
+  <rect width="304" height="152" fill="url(#grid)"/>
+  <g opacity=".36">
+    <use href="#tile" x="38"/><use href="#tile" x="171"/><use href="#tile" x="247"/>
+    <use href="#tile" x="76" y="19"/><use href="#tile" x="133" y="19"/><use href="#tile" x="190" y="19"/>
+    <use href="#tile" x="19" y="38"/><use href="#tile" x="95" y="38"/><use href="#tile" x="266" y="38"/>
+    <use href="#tile" x="57" y="57"/><use href="#tile" x="152" y="57"/><use href="#tile" x="228" y="57"/>
+    <use href="#tile" y="76"/><use href="#tile" x="114" y="76"/><use href="#tile" x="209" y="76"/>
+    <use href="#tile" x="38" y="95"/><use href="#tile" x="95" y="95"/><use href="#tile" x="171" y="95"/>
+    <use href="#tile" x="76" y="114"/><use href="#tile" x="247" y="114"/><use href="#tile" x="285" y="114"/>
+    <use href="#tile" x="19" y="133"/><use href="#tile" x="152" y="133"/><use href="#tile" x="190" y="133"/>
+  </g>
+  <g opacity=".72">
+    <use href="#tile" x="95"/><use href="#tile" x="285" y="19"/>
+    <use href="#tile" x="38" y="38"/><use href="#tile" x="171" y="38"/>
+    <use href="#tile" x="247" y="57"/><use href="#tile" x="76" y="76"/>
+    <use href="#tile" x="190" y="76"/><use href="#tile" x="228" y="95"/>
+    <use href="#tile" x="57" y="114"/><use href="#tile" x="133" y="133"/>
+  </g>
+  <use href="#tile" x="228" y="19"/><use href="#tile" x="114" y="57"/>
+  <use href="#tile" x="285" y="76"/><use href="#tile" x="152" y="114"/>
+</svg>

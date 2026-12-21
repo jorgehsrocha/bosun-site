@@ -1,0 +1,8 @@
+@font-face {
+  font-family:"DM Sans";
+  src:url(fonts/dm-sans.woff2) format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+body {font-family:"DM Sans",Arial,sans-serif}
+h2 {letter-spacing:-.045em;font-weight:650}

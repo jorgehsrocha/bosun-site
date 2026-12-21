@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="assets/theme.js"></script>
     <title>Bosun — Do backlog à produção</title>
     <meta
       name="description"
       content="Coordene Claude Code, Codex e outros agentes em paralelo com o Bosun. Acompanhe testes, revise código e gerencie custos no macOS, Windows ou Linux."
     />
     <link rel="canonical" href="https://usebosun.dev/" />
-    <!-- Card de compartilhamento (WhatsApp, Slack, LinkedIn, X): imagem 1200x630 com URL absoluta; a miniatura quadrada recorta o centro, onde fica o Giro -->
+    <!-- Card de compartilhamento (WhatsApp, Slack, LinkedIn, X): imagem 1200x630 com URL absoluta; a miniatura quadrada recorta o centro, onde fica o veleiro -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Bosun" />
     <meta property="og:url" content="https://usebosun.dev/" />
@@ -18,19 +19,19 @@
       property="og:description"
       content="Coordene agentes de código em paralelo, agende tarefas e acompanhe testes, revisões e custos em um único app."
     />
-    <meta property="og:image" content="https://usebosun.dev/assets/og.jpg?v=giro-plex" />
+    <meta property="og:image" content="https://usebosun.dev/assets/og.jpg?v=cobalt" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="The Bosun Giro icon and wordmark. A crew of coding agents, from ticket to merged PR."
+      content="Bosun — From backlog to production. A sailing ship engraved in cobalt blue."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="favicon.ico?v=giro" />
-    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=giro" />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=giro" />
-    <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="favicon.ico?v=cobalt" />
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=cobalt" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=cobalt" />
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
         font-family: "IBM Plex Sans";
@@ -53,13 +54,11 @@
       }
       body {
         margin: 0;
-        background: #f7f9f6;
-        color: #181b1b;
+        background: var(--surface);
+        color: var(--body-ink);
         font:
           16px/1.5 "IBM Plex Sans",
           sans-serif;
-        --accent: #00796f;
-        --edge: #d6dedb;
         font-kerning: normal;
         -webkit-font-smoothing: antialiased;
         --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -89,12 +88,12 @@
       button:focus-visible,
       a:focus-visible,
       summary:focus-visible {
-        outline: 3px solid #3e92dd;
+        outline: 3px solid var(--accent);
         outline-offset: 3px;
       }
       a:hover,
       summary:hover {
-        color: #00655c;
+        color: var(--letter);
       }
       .wrap {
         width: min(1152px, 89%);
@@ -105,7 +104,6 @@
       .row,
       .brand,
       nav,
-      .actions,
       .logos,
       .tools,
       .keys {
@@ -131,7 +129,7 @@
         margin-right: 9px;
       }
       .brand b {
-        color: var(--accent);
+        color: var(--accent-text);
       }
       nav {
         gap: 30px;
@@ -159,49 +157,18 @@
         background: var(--accent);
         color: #ffffff;
         box-shadow:
-          0 1px 3px #26130914,
-          inset 0 0 0 1px #58230621;
+          0 1px 3px #122d7518,
+          inset 0 0 0 1px #122d7518;
       }
       .btn:hover {
-        background: #00655c;
+        background: var(--hover);
         color: #ffffff;
         transform: translateY(-2px);
       }
-      .dark {
-        background: #202322;
-        color: white;
+      .nav-download {
         font-size: 14px;
         padding: 9px 16px;
         border-radius: 8px;
-      }
-      .dark:hover {
-        background: #383b39;
-        color: white;
-      }
-      .light {
-        color: #111617;
-        background: #ffffff;
-        border: 1px solid #cfdad7;
-        box-shadow: 0 1px 3px #2613090b;
-        padding: 12px 20px;
-      }
-      .light:hover {
-        background: white;
-      }
-      .hero {
-        text-align: center;
-        position: relative;
-        isolation: isolate;
-        padding-top: clamp(55px, 5.5vw, 100px);
-      }
-      .sea {
-        position: absolute;
-        z-index: -1;
-        width: 100%;
-        height: clamp(465px, 36vw, 620px);
-        left: 0;
-        top: 36px;
-        mask-image: linear-gradient(black 60%, transparent 99%);
       }
       h1,
       h2 {
@@ -210,71 +177,35 @@
         letter-spacing: -0.033em;
         text-wrap: balance;
       }
-      .hero h1 {
-        font-size: clamp(3rem, 6.5vw, 6.5rem);
-        letter-spacing: -0.04em;
-      }
-      .hero > p:not(.hint) {
-        font-size: clamp(18px, 1.45vw, 21px);
-        line-height: 1.52;
-        margin: 22px auto 28px;
-        color: #4b504e;
-        max-width: 33em;
-        text-wrap: balance;
-      }
-      .actions {
-        gap: 12px;
-        justify-content: center;
-      }
-      .systems {
-        display: block;
-        color: #686a63;
-        font-size: 13px;
-        margin: 13px 0 0;
-      }
       .demo {
         width: min(1344px, 88%);
         margin: clamp(44px, 4vw, 85px) auto 0;
       }
       .window {
-        background:#111617;
+        background:var(--navy);
         width:100%;
         aspect-ratio:1344/820;
         overflow:hidden;
         border-radius:16px;
-        box-shadow:0 0 0 6px #fff9,0 0 0 7px #373a3420,0 25px 54px -14px #27262452;
+        box-shadow:0 0 0 6px #fff9,0 0 0 7px #101a3833,0 25px 54px -14px #27262452;
       }
       .window iframe { display:block; border:0; transform-origin:top left; pointer-events:none }
       .demo figcaption {
         display:flex; align-items:center; justify-content:center; gap:24px;
         margin:0 auto 21px; width:fit-content; padding:0 12px;
-        font-size:14px; font-weight:550; color:var(--subtle,#636d69); background:var(--surface,#f7f9f6);
+        font-size:14px; font-weight:550; color:var(--subtle); background:var(--surface);
       }
       .demo figcaption button {
         padding:4px 1px 9px; transition:color .18s;
         background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;
       }
-      .demo figcaption button:is(:hover,:focus-visible,.current) { color:var(--accent) }
+      .demo figcaption button:is(:hover,:focus-visible,.current) { color:var(--accent-text) }
       .demo figcaption .current { background-size:100% 2px }
       @media(min-width:896px) and (max-width:1130px) {
         #produto figcaption { gap:1.4vw; font-size:13px }
       }
-      @media(max-width:895px) {
-        #produto figcaption {
-          display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px;
-          width:100%; padding:4px; font-size:clamp(11px,3.35vw,13px); line-height:1.25;
-        }
-        #produto figcaption button {
-          min-height:44px; padding:4px 2px; text-wrap:balance;
-        }
-        #produto figcaption .current {
-          background-color:color-mix(in srgb,var(--accent) 9%,transparent);
-        }
-      }
       @media(prefers-reduced-motion:reduce) { .demo figcaption button { transition:none } }
       @media(max-width:1130px) { .demo { width:94% } }
-      @media(max-width:895px) { .demo { width:min(93%,420px); margin-top:105px } .window { aspect-ratio:390/844 } }
-      @media(max-width:600px) { .demo { margin-top:120px } }
       .dots {
         width: 64px;
         display: flex;
@@ -303,7 +234,7 @@
       }
       .hint {
         font-size: 13px;
-        color: #636760;
+        color: var(--subtle);
         margin: 25px 15px 0;
       }
       .logos {
@@ -311,7 +242,7 @@
         flex-wrap: wrap;
         justify-content: center;
         margin: 73px auto 95px;
-        color: #494d49;
+        color: var(--secondary);
         letter-spacing: -0.018em;
         font-size: 19px;
         font-weight: 610;
@@ -328,7 +259,7 @@
       }
       .logos span:nth-child(4) {
         padding-left: 36px;
-        border-left: 1px solid #c6c5bc;
+        border-left: 1px solid var(--edge);
       }
       .feature,
       .faq {
@@ -348,7 +279,7 @@
       .feature p,
       .end p {
         font-size: 18px;
-        color: #555954;
+        color: var(--subtle);
         margin: 22px 0 28px;
         line-height: 1.6;
         text-wrap: pretty;
@@ -356,13 +287,8 @@
       .tag {
         font: 500 12px/1.5 var(--mono);
         letter-spacing: 0.05em;
-        color: #00655c;
+        color: var(--letter);
         margin-bottom: 21px;
-      }
-      .tag:before {
-        content: "";
-        width: 20px;
-        border-top: 2px solid #008c82;
       }
       /* Navegador e painel de edição do Bosun, adaptados para a demonstração. */
       @media(min-width:1001px) {
@@ -373,47 +299,47 @@
       }
       #preview {
         padding:clamp(12px,1.65vw,24px); min-width:0; container-type:inline-size;
-        border-radius:20px; background:radial-gradient(#37462425 1px,transparent 1px) 0 0/10px 10px,#dfebe6;
+        border-radius:20px; background:radial-gradient(#2455f525 1px,transparent 1px) 0 0/10px 10px,var(--soft);
       }
-      #vp-playback { margin-top:10px; padding:6px 0; gap:6px; color:var(--accent); font-size:14px; font-weight:550 }
+      #vp-playback { margin-top:10px; padding:6px 0; gap:6px; color:var(--accent-text); font-size:14px; font-weight:550 }
       #vp-playback svg { width:16px; height:16px; stroke-width:2.5 }
       #vp-playback:hover { text-decoration:underline }
       .vp-switch,.vp-switch-group,.vp-palette,.vp-inks,.vp-pens,.vp-commands,.vp-note-actions {
         display:flex; align-items:center; justify-content:center; gap:6px;
       }
       .vp-switch { justify-content:space-between; margin-bottom:17px }
-      .vp-switch>button { width:36px; height:36px; border-radius:50%; color:#18514b; background:#f7f9f6; border:1px solid #b5cec8 }
+      .vp-switch>button { width:36px; height:36px; border-radius:50%; color:var(--letter); background:var(--surface); border:1px solid #b8c8ec }
       .vp-switch>button:first-child svg { transform:rotate(180deg) }
-      .vp-switch button:hover { background:white; color:var(--accent) }
-      .vp-switch-group { background:#cddfd9; border-radius:10px; padding:4px; gap:2px }
-      .vp-switch-group button { font-size:14px; font-weight:560; color:#35534e; padding:7px 14px; border-radius:7px; gap:8px }
-      .vp-switch-group button[aria-pressed=true] { background:white; color:#00655c; box-shadow:0 1px 5px #27433818 }
+      .vp-switch button:hover { background:var(--sheet); color:var(--accent-text) }
+      .vp-switch-group { background:var(--soft); border-radius:10px; padding:4px; gap:2px }
+      .vp-switch-group button { font-size:14px; font-weight:560; color:var(--secondary); padding:7px 14px; border-radius:7px; gap:8px }
+      .vp-switch-group button[aria-pressed=true] { background:var(--sheet); color:var(--letter); box-shadow:0 1px 5px #122d7518 }
       .vp-switch-group svg { width:16px; height:16px; stroke:currentColor; stroke-width:1.75; fill:none; stroke-linecap:round; stroke-linejoin:round }
       #vp-drawing .vp-toolbar .vp-primary { padding-inline:12px }
-      .vp-paper { position:relative; background:white; padding:0 0 14px; color:#213b2c }
+      .vp-paper { position:relative; background:white; padding:0 0 14px; color:var(--body-ink) }
       .vp-paper .vp-shop { max-width:440px; margin:auto; padding-top:12px; padding-bottom:10px }
       .vp-paper .vp-logo { margin-bottom:12px; padding-bottom:9px }
       .vp-paper .vp-product { margin-block:12px }
       .vp-paper .vp-total { padding-block:10px }
       .vp-paper h3 { font-size:22px; line-height:1.25; letter-spacing:-.03em }
-      .vp-paper .vp-pay { display:block; padding:10px; text-align:center; border-radius:7px; background:#204731; color:white; font-size:15px; font-weight:560 }
+      .vp-paper .vp-pay { display:block; padding:10px; text-align:center; border-radius:7px; background:var(--accent); color:white; font-size:15px; font-weight:560 }
       .vp-palette-wrap { position:relative; z-index:1; background:white; padding:12px 5px 0 }
       .vp-palette {
         position:relative; margin:auto; width:fit-content; max-width:100%; flex-wrap:wrap; gap:8px;
-        color:#e7efec; background:#191f20; border:1px solid #30393a; padding:6px; border-radius:12px;
+        color:#edf2ff; background:var(--panel); border:1px solid var(--panel-edge); padding:6px; border-radius:12px;
         box-shadow:0 3px 6px #0003,0 9px 20px #0002;
       }
       .vp-pens,.vp-commands { gap:3px }
       .vp-palette button:not(.vp-primary) { width:31px; height:31px; border-radius:6px }
-      .vp-palette button:not(.vp-primary):enabled:hover { background:#374345 }
-      .vp-pens button[aria-pressed=true] { color:var(--active); background:#1c4642 }
-      .vp-inks { gap:3px; padding-inline:5px; border-inline:1px solid #445050 }
+      .vp-palette button:not(.vp-primary):enabled:hover { background:var(--panel-raised) }
+      .vp-pens button[aria-pressed=true] { color:var(--active); background:var(--panel-raised) }
+      .vp-inks { gap:3px; padding-inline:5px; border-inline:1px solid var(--panel-edge) }
       .vp-inks button::after { content:""; width:16px; height:16px; border-radius:50%; background:var(--ink-color) }
       .vp-inks button[aria-pressed=true]::after { outline:2px solid white; outline-offset:2px }
       .vp-palette .vp-primary { gap:5px }
       #vp-canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; touch-action:none; user-select:none }
       #vp-drawing .vp-note-box { padding:13px; border-top:1px solid var(--line) }
-      .vp-note-box textarea { background:#101516; border:1px solid #3b4849; border-radius:6px; margin:6px 0; display:block; color:white; width:100%; font:14px "IBM Plex Sans",sans-serif; padding:8px; resize:vertical }
+      .vp-note-box textarea { background:var(--navy); border:1px solid var(--panel-edge); border-radius:6px; margin:6px 0; display:block; color:white; width:100%; font:14px "IBM Plex Sans",sans-serif; padding:8px; resize:vertical }
       .vp-note-actions { gap:16px; justify-content:flex-end }
       .vp-note-actions [role=status] { color:#76e3ad; margin-right:auto }
       @container (max-width:560px) {
@@ -436,9 +362,9 @@
       }
       #preview [hidden] { display:none!important }
       .vp-browser {
-        --line:#30393a; --active:#2dd4bf; --muted:#afbbbb;
-        background:#191f20; color:#f1f5f4; border:1px solid #273032;
-        font-size:13px; border-radius:12px; overflow:hidden; box-shadow:0 10px 24px #16221122;
+        --line:var(--panel-edge); --active:var(--accent-light); --muted:#aebfe3;
+        background:var(--panel); color:var(--paper); border:1px solid var(--panel-edge);
+        font-size:13px; border-radius:12px; overflow:hidden; box-shadow:0 10px 24px #122d7518;
       }
       .vp-browser svg:not(.vp-product svg) {
         width:16px; height:16px; flex:none; fill:none; stroke:currentColor;
@@ -449,32 +375,32 @@
       .vp-tabs,.vp-tabs span,.vp-toolbar,.vp-history,.vp-head,.vp-actions,.vp-logo,.vp-total,.vp-product {
         display:flex; align-items:center; gap:7px;
       }
-      .vp-tabs { background:#101617; padding:8px 10px; gap:0; font-size:12px; color:var(--muted) }
-      .vp-tabs span { background:#191f20; padding:0 11px; height:30px; border-radius:7px; white-space:nowrap }
+      .vp-tabs { background:var(--navy); padding:8px 10px; gap:0; font-size:12px; color:var(--muted) }
+      .vp-tabs span { background:var(--panel); padding:0 11px; height:30px; border-radius:7px; white-space:nowrap }
       .vp-tabs b { font-size:18px; color:#e38a61 }
-      .vp-tabs span:nth-child(2) { background:#293233; color:white }
+      .vp-tabs span:nth-child(2) { background:var(--panel-raised); color:white }
       .vp-toolbar { padding:9px; border-block:1px solid var(--line); color:var(--muted); gap:6px }
       .vp-toolbar button,.vp-toolbar code,.vp-history svg { border:1px solid var(--line); border-radius:6px; padding:6px 8px; height:32px }
       .vp-history { opacity:.65; gap:6px }
       #preview .vp-history svg { width:32px; height:32px }
-      .vp-toolbar code { min-width:0; flex:1; color:#e3eae8; background:#101516; font:12px/18px var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-      #vp-toggle { color:var(--active); font-weight:560; gap:6px; border-color:#276961 }
-      #vp-toggle[aria-pressed=true],#preview .vp-primary { background:var(--active); color:#0b1718; font-weight:600 }
+      .vp-toolbar code { min-width:0; flex:1; color:#edf2ff; background:var(--navy); font:12px/18px var(--mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+      #vp-toggle { color:var(--active); font-weight:560; gap:6px; border-color:#506da8 }
+      #vp-toggle[aria-pressed=true],#preview .vp-primary { background:var(--accent); color:white; font-weight:600 }
       #preview .vp-primary { padding:7px 11px; border-radius:6px; min-height:32px }
-      #preview .vp-primary:not(:disabled):hover,#vp-toggle:hover { background:#5eead4; color:#091619 }
+      #preview .vp-primary:not(:disabled):hover,#vp-toggle:hover { background:var(--hover); color:white }
       .vp-content { display:flex; min-height:354px }
       .vp-shop {
-        flex:1; min-width:0; padding:22px clamp(16px,4cqw,32px); color:#213b2c;
+        flex:1; min-width:0; padding:22px clamp(16px,4cqw,32px); color:var(--body-ink);
         background:#fff; overflow-wrap:anywhere;
       }
       .vp-logo,.vp-total { justify-content:space-between }
-      .vp-logo { padding-bottom:15px; margin-bottom:24px; border-bottom:1px solid #e4e9e4; font-size:22px; font-weight:700; letter-spacing:-1px }
+      .vp-logo { padding-bottom:15px; margin-bottom:24px; border-bottom:1px solid var(--edge); font-size:22px; font-weight:700; letter-spacing:-1px }
       #preview .vp-logo svg { width:19px; height:19px }
       #vp-title { font-size:clamp(20px,4cqw,26px); font-weight:650; letter-spacing:-.03em; line-height:1.2; text-align:left; max-width:100%; justify-content:start }
       .vp-product { margin:18px 0; gap:12px; font-size:15px }
       .vp-product svg { width:54px; height:54px }
-      .vp-product small { display:block; color:#637067; font-size:13px }
-      .vp-total { padding:16px 0; margin:0 0 6px; border-top:1px solid #e4e9e4; font-size:15px }
+      .vp-product small { display:block; color:var(--subtle); font-size:13px }
+      .vp-total { padding:16px 0; margin:0 0 6px; border-top:1px solid var(--edge); font-size:15px }
       #example { width:100%; border-radius:7px; font-size:15px; font-weight:560 }
       .vp-shop button { overflow-wrap:anywhere; transition:none }
       .vp-shop button:hover { box-shadow:0 0 0 2px #7dd3fc }
@@ -485,7 +411,7 @@
       .vp-head span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
       #vp-close,#reset { color:var(--muted); width:26px; height:26px; flex:none }
       #vp-close { margin-left:auto; font-size:19px }
-      #vp-close:hover,#reset:enabled:hover,#vp-reload:hover { background:#354143; color:white }
+      #vp-close:hover,#reset:enabled:hover,#vp-reload:hover { background:var(--panel-raised); color:white }
       #vp-fields { flex:1; display:flex; flex-direction:column }
       .vp-section { padding:10px 12px 12px; border-bottom:1px solid var(--line) }
       .vp-section strong { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:6px }
@@ -493,7 +419,7 @@
       #editControls label { display:block; position:relative; color:var(--muted); font:11px/1.5 var(--mono) }
       #editControls input,#editControls textarea {
         display:block; margin-top:3px; width:100%; height:32px; border-radius:6px; padding:5px 7px;
-        color:#edf2f0; background:#101516; border:1px solid var(--line); font:13px var(--mono);
+        color:#edf2ff; background:var(--navy); border:1px solid var(--line); font:13px var(--mono);
       }
       #editControls textarea { resize:vertical; height:54px }
       #editControls #caption,#editControls textarea { font:14px "IBM Plex Sans",sans-serif }
@@ -514,7 +440,7 @@
       #vp-review,#editResult { padding:14px; display:grid; gap:14px; overflow-wrap:anywhere }
       #vp-summary { display:grid; gap:6px; font:12px/1.5 var(--mono) }
       #vp-summary div { display:flex; gap:8px; flex-wrap:wrap; align-items:baseline; color:var(--active) }
-      #vp-summary b { color:#e7ecea; font-weight:500 }
+      #vp-summary b { color:#edf2ff; font-weight:500 }
       #editResult strong { color:#76e3ad }
       #editResult small { color:var(--muted); font-size:13px }
       #editResult #snippet { margin:0; font:12px/1.65 var(--mono); color:#a4e1c5; white-space:pre-wrap; overflow-wrap:anywhere }
@@ -537,8 +463,8 @@
         display: inline-flex;
         border-radius: 11px;
         padding: 4px;
-        border: 1px solid #dadad1;
-        background: #e6ecea;
+        border: 1px solid var(--edge);
+        background: var(--soft);
         gap: 3px;
       }
       .control button {
@@ -548,30 +474,31 @@
         border-radius: 7px;
       }
       .control [aria-pressed="true"] {
-        background: white;
+        color: var(--letter);
+        background: var(--sheet);
         box-shadow: 0 1px 5px #0002;
       }
       .night {
-        background: #111617;
-        color: #f1f5f4;
+        background: var(--navy);
+        color: var(--paper);
       }
       .night .feature {
         grid-template-columns: 52% 40%;
         border: 0;
       }
       .night .tag {
-        color: #2dd4bf;
+        color: var(--accent-light);
       }
       .night p {
-        color: #c2c6c5;
+        color: var(--on-navy);
       }
       .night .control {
-        background: #292b2d;
-        border-color: #3c3e40;
+        background: var(--panel);
+        border-color: var(--panel-edge);
       }
       .night .control [aria-pressed="true"] {
-        background: #f9f6ed;
-        color: #151716;
+        background: var(--accent);
+        color: white;
       }
       .shot {
         width: 100%;
@@ -580,12 +507,7 @@
         box-shadow: 0 16px 34px #0002;
       }
       .night .shot {
-        border: 1px solid #454646;
-      }
-      .chart {
-        background: #c4e9e1;
-        border-radius: 18px;
-        padding: 6%;
+        border: 1px solid var(--panel-edge);
       }
       .faq {
         align-items: start;
@@ -611,23 +533,43 @@
       }
       summary:after {
         content: "+";
+        color: var(--accent-text);
       }
+      details[open] summary { color:var(--letter) }
       details[open] summary:after {
         content: "−";
       }
       details p {
         margin: 12px 0;
-        color: #555a56;
+        color: var(--subtle);
       }
       .end {
+        position: relative;
+        isolation: isolate;
         text-align: center;
         padding: 65px 20px 82px;
-        background: #e1eeea;
+        background: var(--soft);
       }
-      .end img {
-        filter: hue-rotate(145deg);
-        width: 170px;
-        margin-bottom: 15px;
+      .end::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: url(assets/porto.jpg) center bottom / 100% auto no-repeat;
+        mix-blend-mode: multiply;
+        opacity: .22;
+        mask-image: linear-gradient(90deg, black 12%, #0003 40% 60%, black 88%),
+          linear-gradient(transparent, black 18%);
+        mask-composite: intersect;
+      }
+      @media (max-width: 1300px) {
+        .end::before {
+          inset: auto 0 0;
+          aspect-ratio: 2.5;
+          mask-image: linear-gradient(transparent, black 25%),
+            linear-gradient(90deg, black 12%, #0003 40% 60%, black 88%);
+        }
       }
       .end h2 {
         font-size: clamp(2.75rem, 4.25vw, 4rem);
@@ -643,9 +585,6 @@
         width: 30px;
       }
       @media (max-width: 1130px) {
-        .sea {
-          height: 480px;
-        }
         .logos {
           gap: 22px;
         }
@@ -663,10 +602,6 @@
       @media (max-width: 840px) {
         nav {
           display: none;
-        }
-        .sea {
-          top: 122px;
-          height: 380px;
         }
         .feature,
         .night .feature,
@@ -688,9 +623,6 @@
           border: none;
           padding: 0;
         }
-        .hero > p:not(.hint) {
-          max-width: 80%;
-        }
         .feature p {
           max-width: 560px;
         }
@@ -704,44 +636,6 @@
         }
         .brand img {
           width: 31px;
-        }
-        .hero {
-          padding-top: 42px;
-        }
-        .hero h1 {
-          font-size: clamp(2.875rem, 13.5vw, 4.25rem);
-          margin: auto;
-        }
-        .hero h1 span {
-          display: block;
-        }
-        .hero > p:not(.hint) {
-          max-width: 92%;
-          font-size: 16px;
-          margin: 19px auto 22px;
-          line-height: 1.48;
-        }
-        .actions {
-          gap: 7px;
-        }
-        .actions .btn {
-          font-size: 14px;
-          padding: 12px 12px;
-        }
-        .actions .light {
-          padding: 11px;
-        }
-        .systems {
-          font-size: 12px;
-        }
-        .hero {
-          overflow: hidden;
-          padding-bottom: 42px;
-        }
-        .sea {
-          height: 215px;
-          top: 345px;
-          width: 100%;
         }
         .dots {
           width: 48px;
@@ -781,11 +675,8 @@
         .chart {
           padding: 5%;
         }
-        .end img {
-          width: 136px;
-        }
         .end {
-          padding: 48px 15px;
+          padding: 48px 15px max(76px, 16vw);
         }
         .end h2 {
           font-size: 45px;
@@ -805,41 +696,10 @@
           transition: none !important;
         }
       }
-      .anchor {
-        position: relative;
-        z-index: -1;
-      }
-      .sea {
-        top: calc(-1 * clamp(465px, 36vw, 620px) * 0.6 + 14px);
-      }
-      @media (min-width: 1131px) {
-        .sea {
-          top: calc(-1 * clamp(465px, 36vw, 620px) * 0.6 + 4px);
-        }
-      }
-      @media (max-width: 840px) {
-        .sea {
-          top: -178px;
-        }
-      }
-      @media (max-width: 600px) {
-        .sea {
-          top: -53px;
-        }
-      }
-      @media (max-width: 360px) {
-        .actions .btn {
-          padding-inline: 9px;
-          font-size: 13px;
-        }
-      }
       [hidden] {
         display: none !important;
       }
 
-      .hero > p:not(.hint) {
-        max-width: min(32em, 56%);
-      }
       nav {
         gap: 25px;
       }
@@ -852,26 +712,26 @@
         font-size: 18px;
       }
       .catalog .logos span:nth-child(5) {
-        border-left: 1px solid #c6c5bc;
+        border-left: 1px solid var(--edge);
         padding-left: 28px;
       }
       #more {
         font-size: 14px;
-        border: 1px solid #c9c9c1;
+        border: 1px solid var(--edge);
         border-radius: 24px;
         padding: 7px 14px;
         font-weight: 600;
-        background: #ffffff;
+        background: var(--sheet);
       }
       #more:hover,
       #more[aria-expanded="true"] {
-        background: #232626;
+        background: var(--navy);
         color: white;
       }
       #moreList {
         margin: 32px auto 0;
         max-width: 930px;
-        background: #e4efeb;
+        background: var(--soft);
         border-radius: 14px;
         padding: 24px;
       }
@@ -889,13 +749,13 @@
       .directory i {
         font: 12px var(--mono);
         text-align: center;
-        border: 1px solid #b7b7ae;
+        border: 1px solid #b8c8ec;
         width: 18px;
         border-radius: 5px;
       }
       #moreList p {
         font-size: 14px;
-        color: #565c56;
+        color: var(--subtle);
         margin-top: 24px;
       }
       .crew {
@@ -905,15 +765,10 @@
       .crew .tag {
         justify-content: center;
       }
-      .crew .tag:after {
-        content: "";
-        width: 20px;
-        border-top: 2px solid var(--accent);
-      }
       .crew p {
         margin: 22px auto 40px;
         max-width: 665px;
-        color: #535854;
+        color: var(--subtle);
         font-size: 18px;
         text-wrap: balance;
       }
@@ -924,8 +779,8 @@
         text-align: left;
         padding: 40px 6%;
         background:
-          radial-gradient(#55504c20 1px, transparent 1px) 0 0/10px 10px,
-          #e0ebe7;
+          radial-gradient(#2455f525 1px, transparent 1px) 0 0/10px 10px,
+          var(--soft);
         border-radius: 22px;
         gap: 8%;
       }
@@ -936,8 +791,8 @@
       #routines button {
         padding: 18px;
         justify-content: start;
-        background: #f7f9f6;
-        border: 1px solid #dad8ce;
+        background: var(--surface);
+        border: 1px solid var(--edge);
         border-radius: 12px;
         text-align: left;
         gap: 15px;
@@ -947,10 +802,10 @@
         letter-spacing: -0.03em;
       }
       #routines button:hover {
-        border-color: #009b8e;
+        border-color: var(--accent-text);
       }
       #routines button[aria-pressed="true"] {
-        background: #1f2223;
+        background: var(--accent);
         color: #fff;
         box-shadow: 0 6px 14px #10111214;
       }
@@ -962,19 +817,19 @@
         left: calc(100% + 1px);
         width: calc(8% / .35 + 1px);
         height: 2px;
-        background: repeating-linear-gradient(to right, #008c82 0 4px, transparent 4px 8px);
+        background: repeating-linear-gradient(to right, var(--accent) 0 4px, transparent 4px 8px);
       }
       #routines b {
-        color: #007268;
+        color: var(--letter);
         font: 14px var(--mono);
       }
       #routines [aria-pressed="true"] b {
-        color: #5eead4;
+        color: white;
       }
       #routines small {
         font-weight: 420;
         font-size: 14px;
-        opacity: 0.8;
+        opacity: 0.95;
         display: block;
         margin-top: 3px;
         letter-spacing: 0;
@@ -985,11 +840,11 @@
       #thread {
         display: grid;
         align-items: start;
-        background: #ffffff;
-        border: 1px solid #d9d7cf;
+        background: var(--sheet);
+        border: 1px solid var(--edge);
         border-radius: 15px;
         padding: 24px 26px;
-        box-shadow: 0 16px 30px #2f251311;
+        box-shadow: 0 16px 30px #122d7518;
         min-height: 365px;
       }
       #thread small,
@@ -1000,7 +855,7 @@
       }
       .question {
         padding: 11px 15px;
-        background: #e7f3f0;
+        background: var(--soft);
         border-radius: 11px 11px 2px 11px;
         margin: 15px 0 17px 8%;
         font-size: 15px;
@@ -1010,12 +865,12 @@
         align-items: start;
         gap: 12px;
         margin: 13px 0;
-        color: #505452;
+        color: var(--subtle);
         font-size: 14px;
         line-height: 1.55;
       }
       .botMsg b {
-        color: #121717;
+        color: var(--body-ink);
         margin-right: 5px;
       }
       .botMsg i {
@@ -1025,17 +880,17 @@
         width: 29px;
         height: 29px;
         font: 19px "IBM Plex Sans";
-        background: #ddede4;
-        color: #1e5546;
+        background: var(--selected);
+        color: var(--letter);
         border-radius: 8px;
       }
       .botMsg:nth-child(4) i {
-        color: #924114;
-        background: #ffe0c3;
+        color: var(--navy);
+        background: #c2d2ff;
       }
       .botMsg:nth-child(5) i {
-        color: #503498;
-        background: #e8e1ff;
+        color: white;
+        background: var(--accent);
       }
       .outcomes,
       .leaders {
@@ -1051,7 +906,7 @@
       .leaders span:before {
         content: "";
         display: inline-block;
-        background: #379168;
+        background: var(--accent);
         width: 7px;
         height: 7px;
         border-radius: 50%;
@@ -1063,20 +918,20 @@
       }
       #guide, #vp-draw-guide {
         font-size: 15px;
-        color: #5c5b52;
+        color: var(--subtle);
         margin-top: 5px;
       }
       .ciLog code {
         font: 12px var(--mono);
-        color: #94ebe0;
+        color: var(--accent-light);
       }
       .ci textarea {
         display: block;
         color: white;
-        border: 1px solid #484b4c;
+        border: 1px solid var(--panel-edge);
         border-radius: 6px;
         font: 14px "IBM Plex Sans";
-        background: #141617;
+        background: var(--navy);
         padding: 8px;
         width: 100%;
         min-width: 0;
@@ -1086,26 +941,26 @@
       .demoBtn {
         display: flex;
         width: 100%;
-        background: #2dd4bf;
+        background: var(--accent);
         border-radius: 8px;
-        color: #151515;
+        color: white;
         font-size: 15px;
         padding: 11px;
         font-weight: 620;
       }
       .demoBtn:hover {
-        background: #5eead4;
+        background: var(--hover);
       }
       .demoBtn:disabled {
-        color: #92ded4;
-        background: #20413c;
+        color: var(--accent-light);
+        background: var(--panel-raised);
         cursor: progress;
       }
       .ci {
         padding: clamp(18px, 2.5vw, 38px);
-        border: 1px solid #434649;
+        border: 1px solid var(--panel-edge);
         border-radius: 18px;
-        background: radial-gradient(ellipse at top right, #243a39 0, transparent 60%), #1f2224;
+        background: radial-gradient(ellipse at top right, var(--panel-raised) 0, transparent 60%), var(--panel);
         box-shadow: 0 14px 34px #0003;
       }
       .ci h3 {
@@ -1130,7 +985,7 @@
       }
       .checklist span {
         border-radius: 7px;
-        background: #121516;
+        background: var(--navy);
         padding: 9px 4px;
         text-align: center;
         flex: 1;
@@ -1139,10 +994,10 @@
       }
       .ciLog {
         padding: 15px 18px;
-        background: #131516;
+        background: var(--navy);
         border-radius: 8px;
         font-size: 14px;
-        color: #d4d8d6;
+        color: var(--on-navy);
         line-height: 1.6;
         overflow-wrap: anywhere;
       }
@@ -1152,7 +1007,7 @@
       .note {
         font-size: 14px;
         margin-top: 14px;
-        color: #e3e4e1;
+        color: #edf2ff;
       }
       .ci .demoBtn {
         margin-top: 22px;
@@ -1163,10 +1018,11 @@
         margin-top: 12px;
       }
       .chart {
+        border-radius: 18px;
         padding: 5%;
-        background: #ffffff;
-        border: 1px solid #cbd9d4;
-        box-shadow: 0 18px 32px #301b080c;
+        background: var(--sheet);
+        border: 1px solid var(--edge);
+        box-shadow: 0 18px 32px #122d7518;
       }
       .chart .control {
         width: 100%;
@@ -1179,13 +1035,13 @@
         grid-template-columns: 1fr 1.25fr 0.8fr;
         margin: 26px 0;
         gap: 10px;
-        color: #66655f;
+        color: var(--subtle);
         font-size: 14px;
       }
       .stats strong {
         display: block;
         font-variant-numeric: tabular-nums;
-        color: #1e2322;
+        color: var(--body-ink);
         font-size: clamp(23px, 2.12vw, 35px);
         letter-spacing: -0.03em;
         line-height: 1.45;
@@ -1193,7 +1049,7 @@
       }
       .axis {
         font-size: 13px;
-        color: #424741;
+        color: var(--secondary);
         font-weight: 550;
       }
       .bars {
@@ -1201,7 +1057,7 @@
         gap: 4%;
         align-items: flex-end;
         justify-content: space-between;
-        background: repeating-linear-gradient(0deg, transparent 0 35px, #dfe7e4 35px 36px);
+        background: repeating-linear-gradient(0deg, transparent 0 35px, #dfe5f2 35px 36px);
         background-position: 0 -24px;
         padding-top: 12px;
       }
@@ -1217,29 +1073,29 @@
       .bars i {
         display: block;
         border-radius: 5px 5px 1px 1px;
-        background: #293c38;
+        background: var(--chart-bar);
         margin: 6px auto 5px;
         width: 90%;
       }
       .bars i.peak {
-        background: repeating-linear-gradient(-45deg, #008c82 0 4px, #41cdb8 4px 6px);
+        background: repeating-linear-gradient(-45deg, var(--accent) 0 4px, var(--accent-light) 4px 6px);
       }
       .bars small {
         font-size: 12px;
-        color: #595c55;
+        color: var(--subtle);
       }
       .leaders {
         justify-content: space-between;
       }
       .leaders span:first-child:before {
-        background: #292d2c;
+        background: var(--chart-bar);
       }
       .leaders span + span:before {
-        background: #008c82;
+        background: var(--accent);
       }
       .chart figcaption {
         margin-top: 16px;
-        color: #6a675e;
+        color: var(--subtle);
         font-size: 12px;
       }
       @media (prefers-reduced-motion: no-preference) {
@@ -1332,9 +1188,6 @@
         }
       }
       @media (max-width: 840px) {
-        .hero > p:not(.hint) {
-          max-width: 80%;
-        }
         .crew {
           padding: 58px 0;
         }
@@ -1368,7 +1221,7 @@
           left: calc(50% - 1px);
           width: 2px;
           height: 22px;
-          background: repeating-linear-gradient(to bottom, #008c82 0 4px, transparent 4px 8px);
+          background: repeating-linear-gradient(to bottom, var(--accent) 0 4px, transparent 4px 8px);
         }
         .night .ci {
           order: 2;
@@ -1381,9 +1234,6 @@
         }
       }
       @media (max-width: 600px) {
-        .hero > p:not(.hint) {
-          max-width: 92%;
-        }
         .catalog {
           margin-top: 5px;
         }
@@ -1474,11 +1324,6 @@
         }
       }
 
-      @media (min-width: 601px) and (max-width: 680px) {
-        .actions .btn {
-          padding-inline: 15px;
-        }
-      }
       .headActions,
       .langs {
         display: flex;
@@ -1491,13 +1336,13 @@
       }
       .langs button {
         border-radius: 6px;
-        color: #526561;
+        color: var(--subtle);
         padding: 8px;
       }
       .langs button:hover,
       .langs button[aria-pressed="true"] {
-        color: #005b53;
-        background: #deede8;
+        color: var(--letter);
+        background: var(--selected);
       }
       @media (max-width: 1050px) {
         header nav {
@@ -1511,7 +1356,7 @@
         .langs button {
           padding: 8px 6px;
         }
-        .headActions .dark {
+        .headActions .nav-download {
           font-size: 13px;
           padding: 8px 10px;
         }
@@ -1520,27 +1365,28 @@
         }
       }
       @media (max-width: 370px) {
-        .headActions .dark {
+        .headActions .nav-download {
           display: none;
         }
       }
           /* Extensões da prévia */
       .extra { border-top:1px solid var(--edge); padding:88px 0 }
-      .extra .intro { font-size:18px; color:#535854; margin:20px 0 34px; max-width:65ch; text-wrap:pretty }
+      .extra .intro { font-size:18px; color:var(--subtle); margin:20px 0 34px; max-width:65ch; text-wrap:pretty }
       html { scroll-padding-top:100px }
       #top {
         position:sticky;
         top:0;
         z-index:30;
-        background:#f7f9f6;
-        box-shadow:0 0 0 100vmax #f7f9f6;
+        background:var(--surface);
+        box-shadow:0 0 0 100vmax var(--surface);
         clip-path:inset(0 -100vmax);
       }
       #fluxo { padding-block:clamp(50px,5vw,78px) }
       #fluxo .tag { justify-content:center; margin-bottom:14px }
-      #fluxo .tag:after { content:""; width:20px; border-top:2px solid var(--accent) }
       #flow-title { text-align:center }
       .stages {
+        --node:56px;
+        --gap:calc(var(--node) / 2 + 10px);
         display:grid;
         grid-template-columns:repeat(5,1fr);
         max-width:860px;
@@ -1551,35 +1397,86 @@
         flex-direction:column;
         gap:8px;
         font-weight:550;
-        color:#525d59;
+        color:var(--subtle);
       }
-      .stages button:not(:first-child)::before {
+      .stages button:not(:first-child)::before,
+      .stages button::after {
+        pointer-events:none;
         content:"";
         position:absolute;
-        top:22px;
-        right:calc(50% + 33px);
-        width:calc(100% - 66px);
-        border-top:2px dotted #b4c5bf;
+        top:calc(var(--node) / 2 - 1px);
+        right:calc(50% + var(--gap));
+        width:calc(100% - 2 * var(--gap));
+        height:3px;
+        border-radius:3px;
+        background:var(--edge);
       }
-      .stages button.reached::before { border-top:2px solid var(--accent) }
+      .stages button.reached::before { background:var(--accent-text) }
+      .stages button::after {
+        right:auto;
+        left:calc(50% + var(--gap));
+        z-index:1;
+        background:linear-gradient(90deg,var(--accent),var(--accent-text) 90%,#62caff);
+        box-shadow:0 0 7px #467dff66;
+        transform:scaleX(0);
+        transform-origin:left;
+      }
+      /* O último passo usa o mesmo relógio, sem desenhar uma linha extra. */
+      .stages button:last-child::after { left:0; visibility:hidden }
+      .stages button[aria-pressed=true]::after {
+        animation:stage-progress 5.5s linear forwards paused;
+      }
+      .stages.playing button[aria-pressed=true]::after { animation-play-state:running }
+      @keyframes stage-progress { to { transform:scaleX(1) } }
+      @media(prefers-reduced-motion:no-preference) {
+        .stages.in-view button[aria-pressed=true] span { animation:stage-pulse .46s ease-out }
+        @keyframes stage-pulse {
+          0% { transform:scale(.92) }
+          45% { transform:scale(1.12) }
+          100% { transform:scale(1) }
+        }
+      }
+      @media(prefers-reduced-motion:reduce) {
+        .stages button::after { visibility:hidden }
+      }
+      .flow-status { display:flex; align-items:center; gap:12px }
+      #flow-playback { width:32px; height:32px; color:var(--letter); border:1px solid var(--edge); border-radius:50% }
+      #flow-playback:hover { background:var(--sheet) }
+      #flow-playback svg { width:16px; height:16px }
       .stages span {
         display:grid;
         place-items:center;
-        width:46px;
-        height:46px;
+        position:relative;
+        width:var(--node);
+        height:var(--node);
+        border-radius:28%;
+        border:1px solid var(--edge);
+        background:linear-gradient(var(--sheet),var(--quiet));
+        box-shadow:0 3px 6px #0824600d,inset 0 1px #ffffff12;
+      }
+      #fluxo .stages svg { width:57%; height:57%; stroke-width:1.65 }
+      .stages .reached[aria-pressed=false] span::after {
+        content:"";
+        position:absolute;
+        right:-5px;
+        bottom:-5px;
+        width:33%;
+        aspect-ratio:1;
+        border:2px solid var(--surface);
         border-radius:50%;
-        border:1px solid #cdd8d4;
-        background:#fff;
+        background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8 3 3 5-6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
       }
       #fluxo svg {
         width:21px; height:21px; fill:none; stroke:currentColor;
         stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
       }
-      .stages .reached,.stages button:hover { color:#00655c }
-      .stages .reached span,.stages button:hover span { background:#dfefea; border-color:#a3cfc6 }
+      .stages .reached,.stages button:hover { color:var(--letter) }
+      .stages .reached span,.stages button:hover span { background:var(--soft); border-color:color-mix(in srgb,var(--accent-text) 40%,var(--edge)) }
       .stages button[aria-pressed=true] span {
-        background:var(--accent); color:white; border-color:transparent;
-        box-shadow:0 0 0 5px #d4ebe5;
+        background:linear-gradient(155deg,#527fff,#2455f5 62%,#1741ce);
+        color:white;
+        border-color:#4676ff;
+        box-shadow:inset 0 1px #ffffff57,0 0 0 5px var(--selected),0 7px 18px #2455f533;
       }
       .flow-scene {
         display:grid;
@@ -1589,108 +1486,82 @@
         padding:44px 6%;
         border-radius:22px;
         background:
-          linear-gradient(90deg,#e2eee9 28%,transparent 80%),
-          radial-gradient(#32655830 1px,transparent 1px) 0 0/11px 11px,#dfebe6;
+          linear-gradient(90deg,var(--soft) 28%,transparent 80%),
+          radial-gradient(#2455f525 1px,transparent 1px) 0 0/11px 11px,var(--soft);
       }
-      #flow-index { font:550 13px var(--mono); color:#00655c; letter-spacing:.06em }
+      #flow-index { font:550 13px var(--mono); color:var(--letter); letter-spacing:.06em }
       #step-title { margin:14px 0; font-size:clamp(26px,2.35vw,36px); font-weight:580; line-height:1.14; letter-spacing:-.03em; text-wrap:balance }
-      #description { color:#40534c; font-size:18px; line-height:1.55; max-width:38ch; text-wrap:pretty }
+      #description { color:var(--secondary); font-size:18px; line-height:1.55; max-width:38ch; text-wrap:pretty }
       .flow-nav { display:flex; gap:10px; margin-top:26px }
       .flow-nav button { height:44px; border-radius:9px }
-      #previous { width:44px; border:1px solid #92b1a8; color:#005d54 }
+      #previous { width:44px; border:1px solid #a4b5e5; color:var(--letter) }
       #previous:disabled { opacity:.42; cursor:default }
-      #previous:not(:disabled):hover { background:#ffffff88 }
+      #previous:not(:disabled):hover { background:var(--sheet) }
       #previous svg { transform:rotate(180deg) }
       #next { background:var(--accent); color:white; padding:0 17px; font-weight:550 }
-      #next:hover { background:#00655c }
+      #next:hover { background:var(--hover) }
       .flow-art { min-height:308px; display:grid; align-items:center; justify-items:center }
       #step-image {
         display:block;
         width:100%;
         max-width:480px;
         cursor:zoom-in;
-        color:#f1f5f4;
-        background:#191f20;
+        color:var(--paper);
+        background:var(--panel);
         text-align:left;
         border-radius:15px;
-        border:1px solid #273637;
-        box-shadow:0 14px 30px #092f2824,0 3px 6px #12232118;
+        border:1px solid var(--panel-edge);
+        box-shadow:0 14px 30px #122d7518,0 3px 6px #122d7518;
         overflow:hidden;
         font-size:16px;
       }
       #step-image:focus-visible { outline-offset:5px }
-      #step-image .app-row { display:flex; align-items:center; gap:12px; min-width:0 }
-      #step-image .app-head { padding:15px 22px; color:#aab9b7; background:#101617; border-bottom:1px solid #303c3c }
-      #step-image .app-head strong { color:#ccefe8; font-weight:500 }
-      #step-image .app-head svg:first-child { color:#2dd4bf }
-      #step-image .push { margin-left:auto }
-      #step-image .app-body { display:grid; gap:17px; padding:24px }
-      #step-image .app-foot { padding:14px 22px; border-top:1px solid #364141; color:#a9bab7; font:500 13px var(--mono) }
-      #step-image .muted { color:#afbebd; font-size:14px }
-      #step-image .passed { color:#71e6a0 }
-      #step-image .teal { color:#5eead4 }
-      #step-image .violet { color:#c3a8ff }
-      #step-image .task { font-size:21px; letter-spacing:-.02em; font-weight:550; line-height:1.24 }
-      #step-image .branch { display:block; width:100%; height:48px }
-      #step-image .branch circle { fill:#191f20; stroke-width:2.5 }
-      #step-image .app-row svg { flex-shrink:0; width:18px; height:18px }
-      #step-image .code { font:13px/1.7 var(--mono); overflow-wrap:anywhere }
-      #step-image .diff { margin:-2px -8px; padding:5px 8px; display:block }
-      #step-image .removed { color:#ffb0b7; background:#46282c }
-      #step-image .added { color:#8ce7a6; background:#193a2c }
-      #step-image .message { padding:12px 16px; background:#283334; border-radius:10px; line-height:1.4 }
-      #step-image .progress { height:6px; border-radius:3px; background:linear-gradient(90deg,#2dd4bf 32%,transparent 32% 34%,#2dd4bf 34% 66%,transparent 66% 68%,#2dd4bf 68%) }
-      #step-image .ready { margin-left:auto; color:#71e6a0 }
-      #enlarge { padding:0; border:0; border-radius:12px; background:#151919; max-width:94vw; max-height:92vh }
+      #enlarge { padding:0; border:0; border-radius:12px; background:var(--navy); max-width:94vw; max-height:92vh }
       #enlarge img { display:block; max-width:94vw; max-height:92vh }
-      #enlarge button { position:absolute; right:12px; bottom:12px; width:36px; height:36px; border-radius:8px; background:white; font-size:24px }
-      #enlarge::backdrop { background:#0a1514cc }
+      #enlarge button { position:absolute; right:12px; bottom:12px; width:36px; height:36px; border-radius:8px; background:var(--sheet); color:var(--body-ink); font-size:24px }
+      #enlarge::backdrop { background:#101a38cc }
       @media(prefers-reduced-motion:no-preference) {
         #step-image:hover { transform:translateY(-3px) }
-        .app-body { animation:flow-in .24s ease-out }
-        @keyframes flow-in { from { opacity:.35; transform:translateY(5px) } }
       }
       @media(max-width:980px) {
         .flow-scene { padding:34px 4%; gap:4%; grid-template-columns:42% 54% }
         #description { font-size:16px }
       }
       @media(max-width:800px) {
-        .flow-scene { grid-template-columns:1fr; gap:26px; padding:30px 6%; background:#dfebe6 }
+        .flow-scene { grid-template-columns:1fr; gap:26px; padding:30px 6%; background:var(--soft) }
         .flow-art { min-height:0 }
+        #flow-details { min-height:170px }
         #description { max-width:none }
         .flow-nav { margin-top:18px }
       }
       @media(max-width:600px) {
         html { scroll-padding-top:78px }
-        .stages { margin:26px 0 20px }
+        .stages { margin:26px 0 20px; --node:clamp(34px,10vw,44px); --gap:calc(var(--node) / 2 + 5px) }
         .stages button { font-size:clamp(12px,3.5vw,15px) }
-        .stages span { width:36px; height:36px }
-        .stages button:not(:first-child)::before { top:17px; right:calc(50% + 24px); width:calc(100% - 48px) }
-        #fluxo svg { width:18px; height:18px }
-        #flow-title { font-size:clamp(30px,8.8vw,42px) }
         .flow-scene { padding:24px 4% 14px; gap:20px }
         .flow-copy { padding-inline:5px }
         #step-title { font-size:25px; margin:9px 0 }
-        #step-image { font-size:14px }
-        #step-image .app-row { gap:7px }
-        #step-image .app-head,#step-image .app-foot { padding:12px }
-        #step-image .app-body { padding:16px 12px; gap:12px }
-        #step-image .app-foot,#step-image .code { font-size:11px }
-        #step-image .muted { font-size:12px }
-        #step-image .task { font-size:18px }
+      }
+      @media(max-width:1050px) {
+        #next.restart span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+        #next.restart { width:40px }
+        .flow-cta { font-size:14px }
+      }
+      @media(max-width:365px) {
+        #flow-details { min-height:196px }
       }
       #tripulacao { padding-top:0; border:0 }
       #tripulacao .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
-      #tripulacao article { display:flex; flex-direction:column; padding:clamp(18px,2vw,30px); background:#fff; border:1px solid var(--edge); border-radius:18px }
-      .robot svg { display:block; width:76px; stroke:#142224; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; fill:none }
+      #tripulacao article { display:flex; flex-direction:column; padding:clamp(18px,2vw,30px); background:var(--sheet); border:1px solid var(--edge); border-radius:18px }
+      .robot svg { display:block; width:76px; stroke:var(--body-ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; fill:none }
       #tripulacao h3 { font-size:clamp(20px,2vw,26px); letter-spacing:-.03em; font-weight:560; margin:18px 0 10px }
-      #tripulacao article p { margin:0 0 24px; color:#535854 }
-      #tripulacao code { margin-top:auto; border-top:1px solid var(--edge); padding-top:16px; color:#00655c; font:500 13px/1.5 var(--mono) }
+      #tripulacao article p { margin:0 0 24px; color:var(--subtle) }
+      #tripulacao code { margin-top:auto; border-top:1px solid var(--edge); padding-top:16px; color:var(--letter); font:500 13px/1.5 var(--mono) }
       #comparar table { width:100%; border-collapse:collapse; text-align:left; margin-top:38px }
       #comparar :is(td,th) { padding:19px; border-bottom:1px solid var(--edge) }
       #comparar tr>:first-child { padding-left:0 }
-      #comparar td { color:#535854 }
-      #comparar tr>:last-child { width:42%; background:#dfebe6; color:#154f48 }
+      #comparar td { color:var(--subtle) }
+      #comparar tr>:last-child { width:42%; background:var(--soft); color:var(--letter) }
       #comparar th { font-weight:590 }
       #comparar thead th { font-size:18px }
       #comparar thead th:last-child { border-radius:12px 12px 0 0 }
@@ -1714,7 +1585,9 @@
         .extra .intro { margin:16px 0 22px }
       }
     </style>
-    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/site.css?v=workbench" />
+    <link rel="stylesheet" href="assets/flow.css?v=celebrate" />
+    <link rel="stylesheet" href="assets/typography.css" />
   </head>
   <body id="inicio">
     <div id="read-progress" aria-hidden="true"></div>
@@ -1723,7 +1596,7 @@
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
     </svg>
     <header id="top" class="wrap">
-      <a href="#inicio" class="brand"><img src="assets/icon.png?v=giro-teal" alt="" />bosun<b>_</b></a>
+      <a href="#inicio" class="brand"><img src="assets/icon.png?v=cobalt" alt="" />bosun<b>_</b></a>
 <nav aria-label="Principal" data-label-en="Main"><a href="#produto" class="" data-en="Product">Produto</a><a href="#fluxo" class="" data-en="How it works">Como funciona</a><a href="#bots" class="" data-en="Bots">Bots</a><a href="#interface" class="" data-en="Visual editor">Editor visual</a><a href="#custos" class="" data-en="Metrics">Métricas</a><a href="#faq" class="" data-en="FAQ">FAQ</a></nav>
       <div class="headActions">
         <div class="langs" role="group" aria-label="Idioma" data-label-en="Language">
@@ -1731,21 +1604,41 @@
           ><button id="lang-en" lang="en" aria-label="English" data-lang="en">EN</button>
         </div>
 
-        <a href="#baixar" class="btn dark" data-en="Download Bosun">Baixar o Bosun</a>
+        <a href="#baixar" class="btn nav-download" data-en="Download Bosun">Baixar o Bosun</a>
         <button id="menu-trigger" popovertarget="mobile-menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </header>
     <div id="mobile-menu" popover><a href="#produto" class="" data-en="Product">Produto</a><a href="#fluxo" class="" data-en="How it works">Como funciona</a><a href="#comparar" class="" data-en="Use cases">Casos de uso</a><a href="#bots" class="" data-en="Bots">Bots</a><a href="#interface" class="" data-en="Visual editor">Editor visual</a><a href="#revisao" class="" data-en="Review">Revisão</a><a href="#custos" class="" data-en="Metrics">Métricas</a><a href="#privacidade" class="" data-en="Privacy">Privacidade</a><a href="#baixar" class="" data-en="Download">Download</a><a href="#faq" class="" data-en="FAQ">FAQ</a></div>
     <main>
       <section class="hero">
-        <h1 id="hero-title" data-en="From backlog">Do backlog <span data-en="to production.">à produção.</span></h1>
+        <div class="masthead">
+          <div class="clipper" aria-hidden="true">
+            <span></span>
+          </div>
+          <div class="wrap">
+            <div class="eyebrow">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13H3L12 2Zm3 5 6 8h-6zM2 18h20l-4 4H6z"/></svg>
+              <span data-en="Coding agent orchestration">Orquestração de agentes de código</span>
+            </div>
+            <h1 id="hero-title" data-en="From backlog">Do backlog <span data-en="to production.">à produção.</span></h1>
 
-        <p  data-en="Run Claude Code, Codex and other agents in one app. Assign tasks in parallel, track tests and decide what to merge.">Coordene Claude Code, Codex e outros agentes em um só app. Distribua tarefas em paralelo, acompanhe os testes e decida o que entra no próximo merge.</p>
-        <div class="actions">
-          <a class="btn" id="get-bosun" href="#baixar"><svg class="ic"><use href="#download-icon"/></svg><span  data-en="Download Bosun">Baixar o Bosun</span></a>
-          <a class="btn light" href="#produto"><span  data-en="Watch demo">Ver demonstração</span><svg class="ic"><use href="#arrow"/></svg></a>
+            <p data-en="Run Claude Code, Codex and other agents in parallel. Assign tasks, track tests and decide what to merge in one app.">Coordene Claude Code, Codex e outros agentes em paralelo. Distribua tarefas, acompanhe os testes e decida o que entra no merge em um só app.</p>
+            <div class="actions">
+              <a class="btn" id="get-bosun" href="#baixar"><span data-en="Download Bosun">Baixar o Bosun</span><svg class="ic" aria-hidden="true"><use href="#download-icon"/></svg></a>
+              <a class="watch" href="#produto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></svg><span data-en="Watch demo">Ver demonstração</span></a>
+            </div>
+            <div class="platforms">
+              <span><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 6c0-2.7 2-4.8 4.7-5-.1 2.6-2 4.9-4.7 5ZM20 8.4a5.3 5.3 0 0 0 1 9c-.9 2.4-2.8 5.6-4.7 5.6-1.6 0-2.1-1-4.1-1s-2.7 1-4.1 1C5.6 23 2 17.1 2 12.6 2 8.5 4.5 6 7.7 6c1.9 0 3.1 1.2 4.3 1.2 1 0 2.9-1.3 4.6-1.2A5 5 0 0 1 20 8.4Z"/>
+              </svg>macOS</span>
+              <span><svg class="logo" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>
+              </svg>Windows</span>
+              <span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Linux</span>
+            </div>
+          </div>
         </div>
-        <div id="product" class="anchor"><img class="sea" alt="" src="assets/sea.svg" /></div>
+        <div id="product"></div>
         <figure id="produto" class="demo" aria-label="Demonstração automática do Bosun. Veja como consultar tarefas, delegar o trabalho, conferir alterações, acompanhar testes, criar e revisar um PR, fazer o merge e analisar métricas." data-label-en="Automatic Bosun demo. See how to browse tasks, delegate work, inspect changes, monitor tests, create and review a PR, merge it and analyze metrics.">
           <figcaption>
             <button type="button" aria-controls="demo-screen" class="current" aria-current="step" data-stage="tasks" data-en="View tasks">Ver tarefas</button>
@@ -1897,8 +1790,11 @@
         <div class="stages" role="group" aria-label="Etapas da tarefa" data-label-en="Task steps"></div>
         <div class="flow-scene">
           <div class="flow-copy">
-            <div aria-live="polite" aria-atomic="true">
+            <div class="flow-status">
               <span id="flow-index"></span>
+              <button id="flow-playback" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+            </div>
+            <div id="flow-details" aria-live="off" aria-atomic="true">
               <h3 id="step-title"></h3>
               <p id="description"></p>
             </div>
@@ -1918,24 +1814,37 @@
 
 
       <section id="comparar" class="wrap extra">
-        <div class="tag" data-en="USE CASES">CASOS DE USO</div>
+        <canvas class="activity" aria-hidden="true"></canvas>
+        <div class="case-heading">
+          <div class="tag" data-en="USE CASES">CASOS DE USO</div>
+          <button id="case-playback" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+        </div>
         <h2 data-en="Fewer terminals. More shipped.">Menos terminais. Mais entregas.</h2>
         <div class="m-case">
           <div>
             <div class="m-choices" id="profiles"><button aria-pressed="true" data-en="Developer">Desenvolvedor</button><button aria-pressed="false" data-en="Tech lead">Tech lead</button><button aria-pressed="false" data-en="Freelancer">Freelancer</button></div>
-            <div aria-live="polite"><h3 id="case-title"></h3><p id="case-copy"></p><a id="case-link" class="m-link"></a></div>
+            <div aria-live="polite"><div id="case-stories"></div><a id="case-link" class="m-link"></a></div>
           </div>
           <div class="m-switcher">
-            <div id="case-mode" class="m-choices">
-              <button aria-pressed="false" data-en="Separate terminals">Terminais separados</button>
-              <button aria-pressed="true" data-en="With Bosun">Com o Bosun</button>
+            <div id="case-mode" class="m-choices" role="group" aria-label="Visualização" data-label-en="View">
+              <button aria-pressed="false" data-en="Separate terminals"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Terminais separados</button>
+              <button aria-pressed="true" data-en="With Bosun"><img src="assets/icon.png" width="19" height="19" alt="">Com o Bosun</button>
             </div>
-            <div class="m-sessions"><div class="m-appbar"><img src="assets/icon.png" width="23" height="23" alt=""/>bosun_ <span id="case-repo"></span></div><div id="case-list"></div></div>
-            <div id="case-shells" hidden></div>
+            <div class="case-stage">
+            <div class="m-sessions">
+              <div class="m-appbar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span id="case-repo"></span>
+                <span class="case-count" data-en="3 sessions">3 sessões</span>
+              </div>
+              <div id="case-list"></div>
+            </div>
+            <div id="case-shells" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
         <details><summary  data-en="Compare with separate CLIs">Comparar com CLIs separadas</summary><table aria-label="Comparação de fluxos de trabalho" data-label-en="Workflow comparison">
-<thead><tr><th data-en="Step">Etapa</th><th data-en="Separate CLIs">Com CLIs separadas</th><th data-en="With Bosun">Com o Bosun</th></tr></thead>
+<thead><tr><th data-en="Step">Etapa</th><th data-en="Separate CLIs">Com CLIs separadas</th><th data-en="With Bosun"><img src="assets/icon.png" width="19" height="19" alt="">Com o Bosun</th></tr></thead>
 <tbody>
 <tr><th data-en="Context">Contexto</th><td data-en="Copy the ticket into each conversation.">Copiar o ticket para cada conversa.</td><td data-en="Start a session directly from the ticket.">Iniciar uma sessão a partir do ticket.</td></tr>
 <tr><th data-en="Execution">Execução</th><td data-en="Prepare a folder or branch for each agent.">Preparar uma pasta ou branch por agente.</td><td data-en="Work in a dedicated worktree created for each session.">Trabalhar em um worktree criado para cada sessão.</td></tr>
@@ -1945,6 +1854,7 @@
 </tbody>
 </table></details>
       </section>
+      <div class="workbench">
       <section class="crew wrap" id="bots">
         <div class="tag" data-en="BOTS AND AUTOMATIONS">BOTS E AUTOMAÇÕES</div>
         <h2 data-en="Schedule the routine. Split the work.">Agende a rotina. Divida o&nbsp;trabalho.</h2>
@@ -2115,6 +2025,7 @@
         </div>
       </section>
 
+      </div>
       <section id="revisao" class="night">
         <div class="feature wrap">
           <div class="ci" id="shot">
@@ -2198,7 +2109,6 @@
         </div>
       </section>
       <section class="end" id="baixar">
-        <img src="assets/thumbs.webp" alt="" />
         <h2 id="dl-title" data-en="Download Bosun">Baixe o Bosun</h2>
         <p data-en="Create a project, add a repository and start your first session.">Crie um projeto, adicione um repositório e abra sua primeira sessão.</p>
         <div id="download" class="installers">
@@ -2518,7 +2428,11 @@
           const initial = {text:node.textContent, paddingTop:spacing, paddingBottom:spacing, backgroundColor:bg, color:fg};
           return {node,tag,initial,values:{...initial}};
         }
-        const items = [target("#example","button",10,"#204731","#ffffff"), target("#vp-title","h3",0,"#ffffff","#213b2c")];
+        const palette = getComputedStyle(document.documentElement);
+        const items = [
+          target("#example", "button", 10, palette.getPropertyValue("--accent").trim(), "#ffffff"),
+          target("#vp-title", "h3", 0, "#ffffff", "#111623")
+        ];
         let selected = items[0], mode = "edit";
         const unit = (key,value) => key.startsWith("padding") ? value+"px" : value;
         const panel = $("#editControls");
@@ -3053,16 +2967,16 @@ const faces = [
 ];
 for (const el of document.querySelectorAll('[data-bot]')) {
   const i = Number(el.dataset.bot);
-  const paint = ['#50d9bd','#ffc34c','#b3a0f0'][i];
+  const paint = ['var(--accent-light)','#5080ff','var(--accent)'][i];
   el.setAttribute('aria-hidden','true');
   el.innerHTML = `<svg viewBox="0 0 96 96">
     <path d="M48 27V14"/><circle cx="48" cy="10" r="6" fill="${paint}"/>
     <rect x="3" y="41" width="90" height="23" rx="8" fill="${paint}"/>
     <rect x="12" y="24" width="72" height="56" rx="18" fill="${paint}"/>
     <path d="M21 40q2-9 13-9h13" stroke="#fff" stroke-width="4"/>
-    <rect x="21" y="38" width="54" height="30" rx="12" fill="#142224"/>
-    <g stroke="#fff9e8" stroke-width="3.5">${faces[i]}</g>
-    <g fill="#fff9e8"><rect x="16" y="73" width="22" height="14" rx="7"/><rect x="58" y="73" width="22" height="14" rx="7"/></g>
+    <rect x="21" y="38" width="54" height="30" rx="12" fill="var(--navy)"/>
+    <g stroke="var(--paper)" stroke-width="3.5">${faces[i]}</g>
+    <g fill="var(--paper)"><rect x="16" y="73" width="22" height="14" rx="7"/><rect x="58" y="73" width="22" height="14" rx="7"/></g>
   </svg>`;
 }
 
@@ -3071,69 +2985,110 @@ for (const el of document.querySelectorAll('[data-bot]')) {
       {
         const t = translate;
         const paths = {
-          ticket: 'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM14 5v2m0 4v2m0 4v2',
-          agent: 'M12 3v4M6 7h12q2 0 2 2v9q0 2-2 2H6q-2 0-2-2V9q0-2 2-2ZM9 12v2m6-2v2M2 12v3m20-3v3',
-          code: 'm7 7-5 5 5 5m10-10 5 5-5 5m-4-13-4 16',
-          review: 'M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1 0-1-2V6q0-2 2-2ZM8 11l3 3 5-6',
-          merge: 'M6 8v8M6 8c1 5 5 5 10 5M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 13a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+          ticket: 'M4 5h16a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6V7a2 2 0 0 1 2-2ZM15 5v2m0 4v2m0 4v2M7 10h4m-4 4h2',
+          agent: 'M12 6V4m-2 0h4M7 7h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4ZM1 12v3m22-3v3M8 12l2 2-2 2m5 0h3',
+          code: 'M5 3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM2 8h20M6 5.5h.1m3 0h.1M8 12l-2.5 2.5L8 17m8-5 2.5 2.5L16 17m-3-6-2 7',
+          review: 'M6 3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-5a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3ZM8 10l3 3 5-5',
+          merge: 'M6 8v8M18 8c0 6-12 1-12 8M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+          file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M10 12l-2 2 2 2m4-4 2 2-2 2',
           check: 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m5 0 3 3 5-6',
           expand: 'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
-          branch: 'M6 8v8m0 0c0-6 12 0 12-8M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0'
+          branch: 'M6 8v8M6 8c0 6 12 1 12 8M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0'
         };
         const icon = (key, css="") => `<svg class="${css}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[key]}"/></svg>`;
         const row = (body, css="") => `<span class="app-row ${css}">${body}</span>`;
-        const checks = items => items.map(text=>row(icon("check","passed")+text)).join("");
-        const branch = `<svg class="branch" viewBox="0 0 360 48" aria-hidden="true">
-          <path stroke="#7f9691" d="M0 10H360"/>
-          <path stroke="#2dd4bf" d="M34 10C67 10 56 38 96 38H266C297 38 292 10 326 10"/>
-          <g stroke="#2dd4bf"><circle cx="34" cy="10" r="5"/><circle cx="113" cy="38" r="5"/><circle cx="180" cy="38" r="5"/><circle cx="247" cy="38" r="5"/></g>
-          <circle cx="326" cy="10" r="7" stroke="#c3a8ff"/></svg>`;
+        const reveal = (delay, content, css="") =>
+          `<span class="reveal ${css}" style="--delay:${delay}s">${content}</span>`;
+        const done = (delay, text) => reveal(delay, icon("check")+text, "app-row success");
+        const claude = '<span class="claude">✳</span> Claude Code';
+        const route = row(icon("branch")+'fix/auth-01 <span class="to">→</span> main',"route");
+        const colors = ["#ffcf68", "#82caff", "#b699ff", "#76efc2", "#ff90ad"];
+        const confetti = Array.from({length:24}, (_, i) => {
+          // Mais espaço à esquerda do nó final. A gravidade traz as peças de volta.
+          const angle = (i * 137.5) * Math.PI / 180;
+          const x = Math.cos(angle) * (i % 3 === 0 ? 58 : 88) - 36;
+          const y = Math.sin(angle) * 48 - 30;
+          const shape = i % 4 === 0
+            ? '<path d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z"/>'
+            : '<rect x="-2" y="-4" width="4" height="8" rx="1"/>';
+          return `<g class="confetti" fill="${colors[i % colors.length]}" stroke="none"
+            style="--x:${x}px;--y:${y}px;--spin:${i % 2 ? -320 : 280}deg;--delay:${2.95 + i % 6 * .045}s">${shape}</g>`;
+        }).join("");
+        const graph = `<svg class="history" viewBox="0 0 400 80" aria-hidden="true">
+          <path stroke="#52688e" d="M0 21H400"/>
+          <path class="trace" pathLength="1" stroke="#729eff" d="M32 21C75 21 57 60 111 60H277C323 60 312 21 363 21"/>
+          <g stroke="#90b6ff">
+            <circle cx="32" cy="21" r="5"/>
+            <circle cx="116" cy="60" r="5" style="--delay:.7s"/>
+            <circle cx="196" cy="60" r="5" style="--delay:1.2s"/>
+            <circle cx="276" cy="60" r="5" style="--delay:1.7s"/>
+          </g>
+          <g transform="translate(363 21)">
+            ${confetti}
+            <g class="reveal" style="--delay:2.5s">
+              <circle class="merge-halo" r="14" stroke="#bda7ff" opacity=".4"/>
+              <g class="merge-node">
+                <circle r="11" stroke="#c9baff" style="fill:#8051ee"/>
+                <path d="M-5 0l3.5 3.5L5-3.5" stroke="white" stroke-width="2.4"/>
+              </g>
+            </g>
+          </g>
+        </svg>`;
         const stages = [
           {
             label:"Ticket", key:"ticket", part:"sessions",
             title:t("Corrigir o retorno após o login","Fix the sign-in redirect"),
             text:t("A sessão expira e a pessoa perde a página em que estava. Abra o ticket e escolha um agente para investigar.","The session expires and the user loses their place. Open the ticket and choose an agent to investigate."),
             head:t("Tarefas","Tasks"), ref:"AUTH-01",
-            body:`<span class="task">${t("Restaurar a página após o login","Return to the previous page after sign-in")}</span>`+
-              row(icon("branch","teal")+"bosun / web")+
-              row(icon("agent","teal")+"Claude Code"+`<span class="push muted">${t("Agente","Agent")}</span>`),
-            foot:icon("ticket")+t("Bug · Autenticação","Bug · Authentication")+`<span class="push teal">${t("Em andamento","In progress")}</span>`
+            body:row('<span class="bug">Bug</span>'+t("Autenticação","Authentication"),"meta")+
+              '<strong class="issue">'+t("Restaurar a página após o login","Return to the previous page after sign-in")+'</strong>'+
+              row(icon("branch")+t("Repositório","Repository")+'<b>bosun / web</b>',"field")+
+              row(icon("agent")+t("Agente","Agent")+reveal(.85,claude,"app-row assignee"),"field"),
+            foot:reveal(1.8,'<i></i>'+t("Em andamento","In progress"),"app-row active")
           },
           {
             label:t("Agente","Agent"), key:"agent", part:"chat",
             title:t("Delegar a correção","Delegate the fix"),
             text:t("O agente trabalha em uma cópia isolada do repositório. Acompanhe o plano e confira o resultado dos testes.","The agent works in an isolated worktree. Follow the plan and check the test results."),
-            head:"Claude Code", ref:"AUTH-01",
-            body:checks([t("Reproduzir a expiração da sessão","Reproduce the expired session"),t("Preservar o caminho de volta","Preserve the return path"),t("Executar os testes","Run the tests")])+'<span class="progress"></span>',
-            foot:icon("check","passed")+t("24 testes passaram","24 tests passed")+'<span class="push">3/3</span>'
+            head:t("Sessão","Session"), ref:"AUTH-01",
+            body:row(claude+'<span class="ref">fix/auth-01</span>',"session")+
+              [t("Reproduzir a expiração da sessão","Reproduce the expired session"),t("Preservar o caminho de volta","Preserve the return path"),t("Executar os testes","Run the tests")].map((task,i)=>
+                row(reveal(.65+i,icon("check"),"success")+task,"job")).join("")+
+              '<span class="meter"></span>',
+            foot:done(3,t("24 testes passaram","24 tests passed"))
           },
           {
             label:t("Código","Code"), key:"code", part:"changes",
             title:t("Conferir as mudanças","Inspect the changes"),
             text:t("O agente ajustou o redirecionamento e adicionou um teste de regressão. Confira os dois arquivos no PR #2001.","The agent updated the redirect and added a regression test. Inspect both files in PR #2001."),
             head:t("Alterações","Changes"), ref:"#2001",
-            body:row(icon("code","teal")+'src/app.js<span class="push passed">+1</span><span style="color:#ffb0b7">−1</span>')+
-              '<span class="code"><span class="diff removed">− redirect("/");</span><span class="diff added">+ redirect(returnTo || "/");</span></span>'+
-              row(icon("code","teal")+'src/app.test.js<span class="push passed">+2</span>'),
-            foot:icon("branch")+t("2 arquivos alterados","2 files changed")
+            body:row(icon("file")+'src/app.js <b class="success">+1</b><b class="minus">−1</b>',"file")+
+              `<span class="source"><span>1   <em>if</em> (session) {</span>
+                ${reveal(.45,'2 −   redirect("/");',"minus")}
+                ${reveal(1.25,'2 +   redirect(returnTo || "/");',"plus")}
+                <span>3   }</span></span>`+
+              reveal(2,icon("file")+'src/app.test.js <b class="success">+2</b>',"app-row file"),
+            foot:done(2.6,t("2 arquivos alterados","2 files changed"))
           },
           {
             label:t("Revisão","Review"), key:"review", part:"comments",
             title:t("Resolver o comentário","Address the review"),
             text:t("O revisor quer garantir que o teste cubra a sessão expirada. Confira a resposta ou envie o comentário ao agente.","The reviewer wants to make sure the test covers expired sessions. Read the response or send the comment to the agent."),
             head:t("Comentários","Comments"), ref:"#2001",
-            body:row(icon("review","violet")+"src/app.js:2","muted")+
-              `<span>${t("O teste cobre o retorno após o login?","Does the test cover the return after sign-in?")}</span>
-              <span class="message">${t("Sim. O novo teste simula a sessão expirada e verifica a página de destino.","Yes. The new test simulates session expiry and checks the destination page.")}</span>`,
-            foot:icon("check","passed")+t("Revisão aprovada","Review approved")
+            body:row('<span class="avatar">AL</span> Alex <span class="ref">src/app.js:2</span>',"author")+
+              '<span>'+t("O teste cobre o retorno após o login?","Does the test cover the return after sign-in?")+'</span>'+
+              '<span class="reply">'+row(claude)+
+              '<span class="typing">•••</span>'+reveal(1.45,t("Sim. O teste simula a sessão expirada e verifica a página de destino.","Yes. The test simulates session expiry and checks the destination page."))+'</span>',
+            foot:done(2.8,t("Revisão aprovada","Review approved"))
           },
           {
             label:"Merge", key:"merge", part:"checks",
             title:t("Tudo pronto para o merge","Ready to merge"),
             text:t("A revisão foi aprovada e todas as verificações passaram. Você decide quando integrar a correção à branch principal.","The review is approved and all checks passed. You decide when to merge the fix into the main branch."),
             head:t("Verificações","Checks"), ref:"#2001",
-            body:checks(["Lint",t("Testes","Tests"),"Build"].map(x=>x+'<span class="push muted">2m 14s</span>'))+branch,
-            foot:icon("merge","violet")+'Merge PR #2001<span class="ready">3/3</span>'
+            body:route+graph+'<span class="checks">'+["Lint",t("Testes","Tests"),"Build"].map((name,i)=>
+              `<span>${reveal(.7+i*.85,icon("check"),"success")}${name}<small>${["8s","1m 42s","24s"][i]}</small></span>`).join("")+'</span>',
+            foot:done(2.95,t("3/3 verificações","3/3 checks"))+reveal(3.3,icon("merge")+"Merge PR","app-row merge-action")
           }
         ];
         const art = $("#step-image"), modal = $("#enlarge");
@@ -3150,9 +3105,17 @@ for (const el of document.querySelectorAll('[data-bot]')) {
           $("#step-title").textContent = step.title;
           $("#description").textContent = step.text;
           $("#previous").disabled = index === 0;
-          $("#next span").textContent = index === stages.length-1 ? t("Recomeçar","Restart") : t("Próxima etapa","Next step");
-          art.innerHTML = row(icon(step.key,"teal")+`<strong>${step.head}</strong><span class="push muted">${step.ref}</span>`+icon("expand"),"app-head")+
-            `<span class="app-body">${step.body}</span>`+row(step.foot,"app-foot");
+          const restart = index === stages.length-1;
+          $("#next").classList.toggle("restart", restart);
+          $("#next svg").setAttribute("viewBox","0 0 24 24");
+          $("#next svg").innerHTML = restart ? '<path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>' : '<use href="#arrow"/>';
+          $("#next span").textContent = restart ? t("Recomeçar","Restart") : t("Próxima etapa","Next step");
+          // Ao navegar manualmente em pausa, mostre a prévia completa.
+          art.classList.toggle("animate-step", !paused);
+          art.innerHTML = row('<img src="assets/icon.png" alt=""/>bosun<span class="divider">/</span>'+step.head+
+            `<span class="ref">${step.ref}</span>`+icon("expand"),"app-head")+
+            `<span class="app-body scene-${step.key}">${step.body}</span>`+
+            row(step.foot,"app-foot");
         }
         const buttons = stages.map(({label,key},i) => {
           const button = document.createElement("button");
@@ -3163,18 +3126,49 @@ for (const el of document.querySelectorAll('[data-bot]')) {
         });
         $("#previous").onclick = () => selectStage(current-1);
         $("#next").onclick = () => selectStage((current+1)%stages.length);
+        const track = $(".stages"), playback = $("#flow-playback");
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        let paused = reduceMotion.matches;
+        function syncPlayback() {
+          const playing = !paused && track.classList.contains("in-view") && !document.hidden && !modal.open;
+          track.classList.toggle("playing", playing);
+          $("#flow-details").setAttribute("aria-live", playing ? "off" : "polite");
+          playback.title = paused ? t("Reproduzir etapas","Play steps") : t("Pausar etapas","Pause steps");
+          playback.setAttribute("aria-label", playback.title);
+          playback.querySelector("path").setAttribute("d", paused ? "M7 4L19 12L7 20Z" : "M8 5V19M16 5V19");
+        }
+        playback.onclick = () => {
+          paused = !paused;
+          syncPlayback();
+        };
+        track.addEventListener("animationend", event => {
+          if (event.animationName === "stage-progress" && event.target === buttons[current]) {
+            selectStage((current+1)%stages.length);
+          }
+        });
+        new IntersectionObserver(([entry]) => {
+          track.classList.toggle("in-view", entry.isIntersecting);
+          syncPlayback();
+        }, { rootMargin:"-80px 0px -15% 0px" }).observe($(".flow-scene"));
+        document.addEventListener("visibilitychange", syncPlayback);
+        reduceMotion.addEventListener("change", () => {
+          paused = reduceMotion.matches;
+          syncPlayback();
+        });
+        modal.addEventListener("close", syncPlayback);
         selectStage(0);
+        syncPlayback();
         art.onclick = () => {
           const zoom = modal.querySelector("img");
           const part = stages[current].part;
           zoom.src = "assets/demo/" + lang + "/login-" + part + ".png";
           zoom.alt = stages[current].title;
           modal.showModal();
+          syncPlayback();
         };
         modal.onclick = () => modal.close();
       }
     </script>
-  <script src="assets/site.js" defer></script>
-  <script src="assets/preview.js" defer></script>
+  <script src="assets/site.js?v=workbench" defer></script>
   </body>
 </html>

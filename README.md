@@ -20,7 +20,7 @@ Abra http://localhost:8080.
 
 ## Prévia do app
 
-A seção `#produto` usa telas do Bosun com dados fictícios, em português e inglês, para desktop e celular. O arquivo `assets/preview.js` inclui as telas e controla o avanço automático e a seleção de etapas. A demonstração funciona sem conexão com o backend do app.
+A seção `#produto` usa telas do Bosun com dados fictícios, em português e inglês, em telas acima de 895 px. Em telas menores, a página segue diretamente para as integrações. O arquivo `assets/preview.js` inclui as telas e controla o avanço automático e a seleção de etapas. A demonstração funciona sem conexão com o backend do app.
 
 ## Publicação
 

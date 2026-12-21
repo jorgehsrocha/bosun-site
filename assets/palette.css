@@ -1,0 +1,67 @@
+:root {
+  --accent: #2455f5;
+  --letter: #1846d6;
+  --surface: #fcfbf9;
+  --sheet: #fff;
+  --body-ink: #111623;
+  --subtle: #515a70;
+  --edge: #d6deef;
+  --soft: #eaf0ff;
+  --quiet: #f3f6ff;
+  --navy: #101a38;
+  --panel: #19284d;
+  --panel-raised: #233761;
+  --panel-edge: #374e7d;
+  --on-navy: #cbd7f4;
+  --accent-light: #94b6ff;
+}
+
+::selection {background:var(--accent);color:white}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+
+/* Tema das demonstrações do aplicativo, independente do fundo das seções. */
+:is(#produto, #step-image, #enlarge, .m-sessions, #case-shells, .vp-browser, .ci) {
+  --navy: #060d1e;
+  --panel: #0d172d;
+  --panel-raised: #172747;
+  --panel-edge: #2c4064;
+}
+
+:root {
+  --paper:#fcfbf9;
+  --hover:#1846d6;
+  --accent-text:var(--accent);
+  --secondary:#424d66;
+  --selected:#dce6ff;
+  --chart-bar:var(--navy);
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --surface:#080f21;
+  --sheet:#101c36;
+  --soft:#122241;
+  --quiet:#0a152e;
+  --body-ink:#f3f6ff;
+  --subtle:#b1bfdb;
+  --secondary:#c2cfea;
+  --letter:#9bbaff;
+  --edge:#2a3b5c;
+  --accent-text:#81a8ff;
+  --selected:#203662;
+  --chart-bar:#a4bffa;
+}
+header .theme-toggle {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  flex:none;
+  border:1px solid var(--edge);
+  border-radius:50%;
+  background:transparent;
+  color:var(--body-ink);
+  cursor:pointer;
+  padding:0;
+}
+header .theme-toggle:hover {background:var(--soft);color:var(--letter)}
+[data-theme="dark"] .moon,[data-theme="light"] .sun {display:none}

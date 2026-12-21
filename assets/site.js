@@ -2,6 +2,16 @@
   const q = selector => document.querySelector(selector);
   const en = document.documentElement.lang === "en";
   const t = (pt, english) => en ? english : pt;
+  // Carrega a demonstração apenas quando o layout exibe a prévia.
+  const demoObserver = new ResizeObserver(([entry]) => {
+    if (!entry.contentRect.width) return;
+    demoObserver.disconnect();
+    const script = document.createElement("script");
+    script.src = "assets/preview.js?v=desktop-preview";
+    document.head.append(script);
+  });
+  demoObserver.observe(q("#produto"));
+
   const menu = q("#mobile-menu");
   const links = [...menu.querySelectorAll("a")];
   const targets = links.map(link => q(link.hash));
@@ -11,7 +21,7 @@
   function position() {
     queued = false;
     progress.style.transform = "scaleX("+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+")";
-    const section = targets.findLast(el=>el.getBoundingClientRect().top <= Math.min(280,innerHeight*.34));
+    const section = targets.findLast(el=>el.getClientRects().length && el.getBoundingClientRect().top <= Math.min(280,innerHeight*.34));
     const hash = section ? "#"+section.id : "";
     if (previous===hash) return;
     previous=hash;
@@ -60,46 +70,113 @@
     });
     options[initial].click();
   }
-  bind("#profiles",index=>{
-    const [title,copy,repo,jobs,url,action]=profiles[index];
-    q("#case-title").textContent=title;
-    q("#case-copy").textContent=copy;
+  const tasks = [
+    [t("Corrigir login","Fix sign-in"),t("Adicionar busca","Add search"),t("Testar checkout","Test checkout")],
+    [t("Verificar checkout","Check checkout"),t("Revisar acesso","Review auth"),t("Validar cobrança","Verify billing")],
+    [t("Corrigir carrinho","Fix cart"),t("Calcular entrega","Estimate delivery"),t("Testar pedidos","Test orders")]
+  ];
+  const caseIcons = [
+    "M2 12h5l3-8 4 16 3-8h5",
+    "M3 12Q12-3 21 12Q12 27 3 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
+    "M4 12l5 5L20 6"
+  ];
+  const branchIcon = "M6 8v8m0 0c0-6 12 0 12-8M3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0";
+  const caseIcon = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+  // Sobrepor os textos reserva a altura do mais longo sem medir o DOM.
+  const stories = profiles.map(([title,copy]) => {
+    const story = document.createElement("div");
+    story.innerHTML = `<h3>${title}</h3><p>${copy}</p>`;
+    q("#case-stories").append(story);
+    return story;
+  });
+  function renderProfile(index) {
+    const [,,repo,jobs,url,action]=profiles[index];
+    stories.forEach((story,i)=>story.setAttribute("aria-hidden", i !== index));
     q("#case-repo").textContent=repo;
     q("#case-link").href = url.startsWith("#") ? url :
       (location.pathname.endsWith("/bosun-teste.html") ? "site/" : location.pathname.endsWith("/proposta.html") ? "../work/site/" : "") +
         (en?"en/":"")+url+(location.protocol==="file:"?"index.html":"");
     q("#case-link").textContent=action+" →";
     const labels=[t("Em execução","Running"), t("Aguarda revisão","Needs review"),t("Concluída","Done")];
+    const agents = ["Claude Code","Codex","Gemini CLI"];
     q("#case-shells").replaceChildren(...jobs.map((job,i)=>{
       const shell = document.createElement("div");
-      const title = document.createElement("span");
-      const command = document.createElement("code");
-      title.textContent = "●  ●  ●     Terminal "+(i+1);
-      command.textContent = "$ "+job;
-      shell.append(title,command);
+      shell.innerHTML = `<span><i></i>Terminal 0${i+1} · ${agents[i]}</span>
+        <code><b>❯</b> ${job} <small>${labels[i]}</small></code>`;
       return shell;
     }));
     q("#case-list").replaceChildren(...jobs.map((job,i)=>{
-      const row=document.createElement("div");
-      const name=document.createElement("code"),state=document.createElement("span");
-      name.textContent=job;
-      state.textContent=labels[i];
-      row.append(name,state);
+      const row = document.createElement("div");
+      row.innerHTML = `<span class="case-icon">${caseIcon(caseIcons[i])}</span>
+        <span class="case-task">${tasks[index][i]}
+          <code>${caseIcon(branchIcon)}${job}</code>
+        </span>
+        <span class="case-state">${labels[i]}</span>`;
       return row;
     }));
-  });
-  const switches = [...q("#case-mode").children];
-  switches.forEach((button,index)=>button.onclick=()=>{
-    switches.forEach(b=>b.setAttribute("aria-pressed",b===button));
-    q("#case-shells").hidden = index === 1;
-    q(".m-sessions").hidden = index === 0;
-  });
+  }
+
+  const profileButtons = [...q("#profiles").children];
+  const modes = [...q("#case-mode").children];
+  const playback = q("#case-playback");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const caseLink = q("#case-link");
+  let profile = 0, bosun = motion.matches, paused = motion.matches, visible = false;
+  let timer;
+
+  function scheduleCase() {
+    clearTimeout(timer);
+    const running = visible && !document.hidden && !paused && !caseLink.matches(":focus,:hover");
+    caseLink.parentElement.setAttribute("aria-live",running ? "off" : "polite");
+    if (!running) return;
+    timer = setTimeout(() => {
+      if (bosun) selectProfile((profile+1) % profiles.length);
+      else showMode(true);
+    }, bosun ? 4500 : 3000);
+  }
+
+  function showMode(unified) {
+    bosun = unified;
+    modes.forEach((button,i)=>button.setAttribute("aria-pressed", (i === 1) === bosun));
+    q("#case-shells").setAttribute("aria-hidden", bosun);
+    q(".m-sessions").setAttribute("aria-hidden", !bosun);
+    scheduleCase();
+  }
+
+  function selectProfile(index) {
+    profile = index;
+    profileButtons.forEach((button,i)=>button.setAttribute("aria-pressed",i === profile));
+    renderProfile(profile);
+    showMode(paused ? bosun : false);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    playback.title = paused ? t("Reproduzir casos de uso","Play use cases") : t("Pausar casos de uso","Pause use cases");
+    playback.setAttribute("aria-label", playback.title);
+    playback.querySelector("path").setAttribute("d", paused ? "M7 4L19 12L7 20Z" : "M8 5V19M16 5V19");
+    scheduleCase();
+  }
+
+  profileButtons.forEach((button,i)=>button.onclick=()=>selectProfile(i));
+  modes.forEach((button,i)=>button.onclick=()=>showMode(i === 1));
+  playback.onclick = () => setPaused(!paused);
+  selectProfile(0);
+  setPaused(paused);
+  new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting;
+    scheduleCase();
+  }, {rootMargin:"-80px 0px -10% 0px"}).observe(q(".m-switcher"));
+  motion.addEventListener("change",()=>setPaused(motion.matches));
+  document.addEventListener("visibilitychange",scheduleCase);
+  for (const event of ["mouseenter","mouseleave","focus","blur"]) caseLink.addEventListener(event,scheduleCase);
+
   const preview = q("#preview"), expand = q("#vp-expand");
   function setExpanded(open) {
     preview.classList.toggle("is-wide",open);
     expand.setAttribute("aria-pressed",open);
     expand.textContent=open?t("Sair da tela cheia","Exit full screen"):t("Tela cheia","Full screen");
-    for(const el of document.querySelectorAll("header#top,footer.wrap,main>section:not(#interface),#interface>div:first-child"))el.inert=open;
+    for(const el of document.querySelectorAll("header#top,footer.wrap,main>section,#bots,#interface>div:first-child"))el.inert=open;
     expand.focus({preventScroll:true});
   }
   expand.onclick=()=>setExpanded(!preview.classList.contains("is-wide"));
@@ -126,4 +203,63 @@
     a.href = folder +
       (en?"en/":"")+slug+(location.protocol==="file:" ? "index.html":"");
   }
+})();
+
+// Cada célula pulsa em um ritmo próprio, somente enquanto o mosaico está visível.
+(() => {
+  const canvas = document.querySelector("#comparar .activity");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const mobile = matchMedia("(max-width: 760px)");
+  let visible = false;
+  let timer;
+  let cells = [];
+
+  function resize() {
+    const step = mobile.matches ? 14 : 19;
+    const scale = Math.min(devicePixelRatio, 2);
+    canvas.width = canvas.clientWidth * scale;
+    canvas.height = canvas.clientHeight * scale;
+    ctx.scale(scale, scale);
+    cells = [];
+    for (let x = canvas.clientWidth - step; x > -step; x -= step) {
+      for (let y = 0; y < canvas.clientHeight; y += step) {
+        const tile = new Path2D();
+        tile.roundRect(x, y, step - 4, step - 4, 3);
+        cells.push({ tile, phase: Math.random(), period: 2400 + Math.random() * 4300, peak: .3 + Math.random() * .6 });
+      }
+    }
+  }
+
+  function draw() {
+    const now = performance.now();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--accent-text");
+    for (const { tile, phase, period, peak } of cells) {
+      const t = (now / period + phase) % 1;
+      const pulse = t < .32 ? Math.sin(Math.PI * t / .32) ** 2 : 0;
+      ctx.globalAlpha = .11 + peak * pulse;
+      ctx.fill(tile);
+    }
+  }
+
+  function update() {
+    clearInterval(timer);
+    if (!visible || !motion.matches || document.hidden) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    resize();
+    draw();
+    timer = setInterval(draw, 50);
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(canvas);
+  new ResizeObserver(update).observe(canvas);
+  motion.addEventListener("change", update);
+  document.addEventListener("visibilitychange", update);
 })();
