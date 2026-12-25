@@ -195,13 +195,13 @@
     else if(el.matches(".stages button,.vp-switch button,#profiles button,#case-mode button,#vp-expand")) signal("demo_click",el.closest("section")?.id||"produto");
   });
   // Propagar o idioma também quando o visitante usa ?lang= sem armazenamento local.
-  for(const a of document.querySelectorAll('a[href$="/"]:not(#case-link)')) {
-    if (a.origin !== location.origin || a.hash) continue;
-    const slug = a.getAttribute("href");
+  for(const a of document.querySelectorAll('a[href$="/"]:not(#case-link), .m-release a[href^="changelog/#"]')) {
+    if (a.origin !== location.origin) continue;
+    const slug = a.getAttribute("href").split("#")[0];
     const folder = location.pathname.endsWith("/bosun-teste.html") ? "site/" :
       location.pathname.endsWith("/proposta.html") ? "../work/site/" : "";
     a.href = folder +
-      (en?"en/":"")+slug+(location.protocol==="file:" ? "index.html":"");
+      (en?"en/":"")+slug+(location.protocol==="file:" ? "index.html":"")+a.hash;
   }
 })();
 
