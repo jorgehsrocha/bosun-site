@@ -4,7 +4,8 @@
 //
 //   node scripts/changelog.mjs <versão> --pt <texto | @arquivo> --en <texto | @arquivo> [--date AAAA-MM-DD]
 //
-// O texto entra como HTML no <p> da versão (links permitidos). Sem --date, usa a data de hoje.
+// O texto entra como HTML (links permitidos). Linhas iniciadas por "- " viram lista; as demais, parágrafos.
+// Sem --date, usa a data de hoje.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,7 +22,7 @@ let version;
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === "-h" || a === "--help") {
-    console.log(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 7).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"));
+    console.log(fs.readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 8).map((l) => l.replace(/^\/\/ ?/, "")).join("\n"));
     process.exit(0);
   }
   if (a.startsWith("--")) {
@@ -33,12 +34,30 @@ for (let i = 0; i < args.length; i++) {
 if (!version || !/^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(version)) die("informe a versão (ex.: 0.5.9)");
 for (const k of Object.keys(opts)) if (!["pt", "en", "date"].includes(k)) die(`opção desconhecida: --${k}`);
 
+// "- item" abre um item de lista; linha em branco encerra o bloco; outra linha continua o bloco atual
+const toHtml = (source) => {
+  const blocks = [];
+  let open = false;
+  for (const line of source.split("\n").map((l) => l.trim())) {
+    if (!line) { open = false; continue; }
+    const last = blocks.at(-1);
+    if (line.startsWith("- ")) {
+      if (last?.items) last.items.push(line.slice(2).trim());
+      else blocks.push({ items: [line.slice(2).trim()] });
+    } else if (open && last.items) last.items.push(`${last.items.pop()} ${line}`);
+    else if (open) last.p += ` ${line}`;
+    else blocks.push({ p: line });
+    open = true;
+  }
+  return blocks.map((b) => (b.items ? `<ul>${b.items.map((i) => `<li>${i}</li>`).join("")}</ul>` : `<p>${b.p}</p>`)).join("");
+};
+
 const text = (lang) => {
   const v = opts[lang];
   if (!v) die(`--${lang} é obrigatório`);
-  const t = (v.startsWith("@") ? fs.readFileSync(v.slice(1), "utf8") : v).trim().replace(/\s*\n\s*/g, " ");
+  const t = (v.startsWith("@") ? fs.readFileSync(v.slice(1), "utf8") : v).trim();
   if (!t) die(`--${lang} vazio`);
-  return t;
+  return toHtml(t);
 };
 const pt = text("pt");
 const en = text("en");
@@ -63,7 +82,7 @@ function addEntry(file, date, body) {
   if (new RegExp(`<h2>${escapeRe(version)} · `).test(html)) die(`${file} já tem a versão ${version}`);
   const at = html.search(SECTION);
   if (at < 0) die(`${file}: nenhuma <section> de versão encontrada`);
-  const entry = `<section><span>01</span><div><h2>${version} · ${date}</h2><p>${body}</p></div></section>\n`;
+  const entry = `<section><span>01</span><div id="v${version.replace(/[^0-9A-Za-z]+/g, "-")}"><h2>${version} · ${date}</h2>${body}</div></section>\n`;
   html = html.slice(0, at) + entry + html.slice(at);
   let n = 0;
   html = html.replace(SECTION, () => `<section><span>${String(++n).padStart(2, "0")}</span>`);
