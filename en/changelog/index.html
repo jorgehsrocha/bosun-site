@@ -10,24 +10,24 @@
 <section><span>01</span><div id="v0-5-16"><h2>0.5.16 · Dec 29, 2026</h2>
 <h3>🚀 New features</h3>
 <ul>
-<li><strong>Conflict Radar</strong> — Filter alerts by severity or session, compare edits to shared files, and notify the agent responsible.</li>
-<li><strong>Quality Gates for each task</strong> — Set required and optional checks for a repository, add project rules, and review the results on the task.</li>
-<li><strong>AI code review</strong> — Enable background reviews to send only your code changes to Claude. Reviews may incur charges.</li>
-<li><strong>CI Auto-fix</strong> — Chat suggests fixes when code errors cause GitHub Actions checks to fail. Choose which checks the agent can fix, authorize pushes to the PR branch, and set a retry limit.</li>
-<li><strong>Error logs</strong> — Go to Settings → Error logs to download a report without restarting the app. You decide whether to share it with support.</li>
+<li><strong>Conflict Radar:</strong> Filter alerts by severity or session, compare edits to shared files, and notify the agent responsible.</li>
+<li><strong>Quality Gates for each task:</strong> Set required and optional checks for a repository, add project rules, and review the results on the task.</li>
+<li><strong>AI code review:</strong> Enable background reviews to send only your code changes to Claude. Reviews may incur charges.</li>
+<li><strong>CI Auto-fix:</strong> Chat suggests fixes when code errors cause GitHub Actions checks to fail. Choose which checks the agent can fix, authorize pushes to the PR branch, and set a retry limit.</li>
+<li><strong>Error logs:</strong> Go to Settings → Error logs to download a report without restarting the app. You decide whether to share it with support.</li>
 </ul>
 <h3>✨ Improvements</h3>
 <ul>
-<li><strong>Command detection</strong> — Bosun suggests test, build, and lint commands it finds in your repository. Review them before running them in the session’s worktree.</li>
-<li><strong>Validation evidence</strong> — Inspect check output and download browser screenshots. If you accept an exception, record the reason. The task remains unvalidated.</li>
-<li><strong>Control over automatic fixes</strong> — Pause or resume CI Auto-fix and take over a PR when you want to fix it yourself.</li>
-<li><strong>PR feedback</strong> — See which checks failed, how many comments came in, and whether there’s a merge conflict before sending feedback to the agent.</li>
+<li><strong>Command detection:</strong> Bosun suggests test, build, and lint commands it finds in your repository. Review them before running them in the session’s worktree.</li>
+<li><strong>Validation evidence:</strong> Inspect check output and download browser screenshots. If you accept an exception, record the reason. The task remains unvalidated.</li>
+<li><strong>Control over automatic fixes:</strong> Pause or resume CI Auto-fix and take over a PR when you want to fix it yourself.</li>
+<li><strong>PR feedback:</strong> See which checks failed, how many comments came in, and whether there’s a merge conflict before sending feedback to the agent.</li>
 </ul>
 <h3>🛠️ Fixes</h3>
 <ul>
-<li><strong>Interface recovery</strong> — If the window goes blank after a crash, reload the interface to return to the same page without restarting the server. You may lose unsaved changes.</li>
-<li><strong>Workspace sync</strong> — Temporary errors while refreshing workspaces now leave your session open. GitHub, Jira, and Linear each show fresh data as soon as their sync finishes.</li>
-<li><strong>Terminals and browser</strong> — Floating terminals no longer keep a second copy of the history in memory. If the browser preview disconnects, the last preview stays visible while you reconnect.</li>
+<li><strong>Interface recovery:</strong> If the window goes blank after a crash, reload the interface to return to the same page without restarting the server. You may lose unsaved changes.</li>
+<li><strong>Workspace sync:</strong> Temporary errors while refreshing workspaces now leave your session open. GitHub, Jira, and Linear each show fresh data as soon as their sync finishes.</li>
+<li><strong>Terminals and browser:</strong> Floating terminals no longer keep a second copy of the history in memory. If the browser preview disconnects, the last preview stays visible while you reconnect.</li>
 </ul>
 </div></section>
 <section><span>02</span><div id="v0-5-15"><h2>0.5.15 · Dec 26, 2026</h2><ul><li><strong>Switch agents in the same session:</strong> change the agent, account, or model while keeping your history and worktree. Preview the context before you confirm.</li><li><strong>Code checkpoints:</strong> compare versions, restore selected files, undo a restore, or fork the session.</li><li><strong>Chat restore:</strong> go back to an earlier point and choose whether to recover the conversation, the files, or both.</li><li><strong>Browser for agents:</strong> ask your agent to open pages, fill in forms, check the console and network, and take screenshots. Watch live and take control at any time. Requires Google Chrome.</li><li><strong>Pause idle agents:</strong> pause them yourself or set a time limit in Settings. When you resume, the session’s history and files are still there.</li><li><strong>Bosun Studio:</strong> create themes with a live preview, adjust colors, fonts, and navigation, import VS Code colors, and share themes as JSON.</li><li><strong>Pinned sessions:</strong> keep important sessions at the top of the sidebar. Recent ones have their own section.</li><li><strong>Session filters:</strong> show only sessions that are running, waiting for input, completed, unread, or archived.</li><li><strong>Refreshed sidebar:</strong> a cleaner look with reorganized sections, new icons, and keyboard shortcuts.</li><li><strong>Change status:</strong> see each file’s Git status, filter the list, switch between tree and list views, and mark files as reviewed while tracking your progress.</li><li><strong>Message box:</strong> choose the effort level for each model, use the new attachment menu, and edit an earlier message in your draft.</li><li><strong>Usage by provider:</strong> filter agent usage metrics.</li><li><strong>Clearer errors when starting an agent:</strong> Bosun shows which field, repository, or branch needs attention. Sessions must now start from a branch. Tags and SHAs are no longer accepted.</li><li><strong>Notification fix:</strong> switching workspaces no longer repeats alerts for completed sessions.</li></ul><p><a href="../../index.html?lang=en#download">View installers</a>.</p></div></section>
