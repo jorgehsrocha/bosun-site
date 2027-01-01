@@ -14,6 +14,52 @@
 .hint .m-link{margin-inline:10px}
 #review-cta{margin-bottom:22px}
 #review-cta a{color:var(--accent-light)}
+#review {flex-wrap:wrap}
+#review button {padding-inline:clamp(7px,1vw,15px)}
+#revisao .checks-guide {display:flex;width:fit-content;margin-top:18px;color:var(--accent-light)}
+.more-integrations {color:var(--subtle);text-align:center;text-wrap:balance;margin:20px auto 0}
+.session-tools {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(24px,3.5vw,54px);
+  margin-top:44px;
+}
+.session-tools article {display:flex;flex-direction:column;align-items:start}
+.session-tools h3 {display:flex;gap:10px;align-items:center;font-size:21px;line-height:1.2;letter-spacing:-.03em}
+.session-tools h3 svg {color:var(--accent-text);flex:none}
+.session-tools p {color:var(--subtle);margin:12px 0 16px;text-wrap:pretty}
+.session-tools a {margin-top:auto;font-size:15px}
+.cli {
+  display:grid;
+  grid-template-columns:1fr 44%;
+  gap:7%;
+  align-items:center;
+  padding:clamp(44px,5vw,72px) 0;
+  border-top:1px solid var(--edge);
+}
+.cli h2 {font-size:clamp(30px,3vw,42px);line-height:1.1}
+.cli p {color:var(--subtle);font-size:18px;margin:18px 0;text-wrap:pretty}
+.cli-example {
+  background:var(--navy);
+  color:var(--paper);
+  border-radius:16px;
+  padding-bottom:24px;
+  box-shadow:0 14px 32px #03113226;
+  min-width:0;
+}
+.cli-example div {display:flex;align-items:center;gap:10px;color:var(--on-navy);padding:14px 6%;border-bottom:1px solid var(--panel-edge)}
+.cli-example code {display:block;margin:18px 6% 0;font:clamp(12px,1.45vw,16px)/1.55 var(--mono);overflow-wrap:anywhere}
+.cli-example code::before {content:"$ ";color:var(--accent-light)}
+@media(max-width:840px){
+  .session-tools,.cli {grid-template-columns:1fr;gap:26px}
+  .session-tools {margin-top:32px}
+  .session-tools p {margin:8px 0}
+  .cli p {font-size:16px}
+  .cli-example code {font-size:clamp(12px,3.7vw,16px)}
+}
+@media(max-width:380px){
+  #review button {font-size:12px;padding-inline:5px}
+}
 .flow-cta{background:var(--accent);color:white;padding:10px 14px;border-radius:8px}
 .flow-cta[hidden]{display:none}
 .flow-nav:has(.flow-cta:not([hidden])) #next{background:none;color:var(--letter);padding-inline:5px}
@@ -173,6 +219,7 @@
 .m-private .feature{border:0}
 .m-private .tag{color:var(--accent-light)}
 .m-private p{color:var(--on-navy);margin:20px 0 0}
+.m-private .m-link{margin-top:20px;color:var(--accent-light)}
 .m-map{text-align:center}
 .m-machine,.m-remote>div{border:1px solid var(--panel-edge);border-radius:17px;background:var(--panel);padding:24px}
 .m-machine strong{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:560}

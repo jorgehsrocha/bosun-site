@@ -7,7 +7,7 @@
     <title>Bosun — Do backlog à produção</title>
     <meta
       name="description"
-      content="Coordene Claude Code, Codex e outros agentes em paralelo com o Bosun. Acompanhe testes, revise código e gerencie custos no macOS, Windows ou Linux."
+      content="Coordene agentes de código em paralelo com o Bosun. Detecte conflitos entre sessões, restaure arquivos e valide cada entrega no macOS, Windows ou Linux."
     />
     <link rel="canonical" href="https://usebosun.dev/" />
     <!-- Card de compartilhamento (WhatsApp, Slack, LinkedIn, X): imagem 1200x630 com URL absoluta; a miniatura quadrada recorta o centro, onde fica o veleiro -->
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Bosun — Do backlog à produção" />
     <meta
       property="og:description"
-      content="Coordene agentes de código em paralelo, agende tarefas e acompanhe testes, revisões e custos em um único app."
+      content="Troque de agente na mesma sessão, detecte conflitos entre worktrees e automatize correções de CI com o Bosun."
     />
     <meta property="og:image" content="https://usebosun.dev/assets/og.jpg?v=cobalt" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -1585,7 +1585,7 @@
         .extra .intro { margin:16px 0 22px }
       }
     </style>
-    <link rel="stylesheet" href="assets/site.css?v=workbench" />
+    <link rel="stylesheet" href="assets/site.css?v=sessions" />
     <link rel="stylesheet" href="assets/flow.css?v=celebrate" />
     <link rel="stylesheet" href="assets/typography.css" />
   </head>
@@ -1597,7 +1597,7 @@
     </svg>
     <header id="top" class="wrap">
       <a href="#inicio" class="brand"><img src="assets/icon.png?v=cobalt" alt="" />bosun<b>_</b></a>
-<nav aria-label="Principal" data-label-en="Main"><a href="#produto" class="" data-en="Product">Produto</a><a href="#fluxo" class="" data-en="How it works">Como funciona</a><a href="#bots" class="" data-en="Bots">Bots</a><a href="#interface" class="" data-en="Visual editor">Editor visual</a><a href="#custos" class="" data-en="Metrics">Métricas</a><a href="#faq" class="" data-en="FAQ">FAQ</a></nav>
+<nav aria-label="Principal" data-label-en="Main"><a href="#produto" class="" data-en="Product">Produto</a><a href="#fluxo" class="" data-en="How it works">Como funciona</a><a href="#bots" class="" data-en="Bots">Bots</a><a href="#cli">CLI</a><a href="#interface" class="" data-en="Visual editor">Editor visual</a><a href="#revisao" data-en="Review">Revisão</a><a href="#custos" class="" data-en="Metrics">Métricas</a><a href="#faq" class="" data-en="FAQ">FAQ</a></nav>
       <div class="headActions">
         <div class="langs" role="group" aria-label="Idioma" data-label-en="Language">
           <button id="lang-pt" lang="pt-BR" aria-label="Português" data-lang="pt">PT</button
@@ -1608,7 +1608,7 @@
         <button id="menu-trigger" popovertarget="mobile-menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </header>
-    <div id="mobile-menu" popover><a href="#produto" class="" data-en="Product">Produto</a><a href="#fluxo" class="" data-en="How it works">Como funciona</a><a href="#comparar" class="" data-en="Use cases">Casos de uso</a><a href="#bots" class="" data-en="Bots">Bots</a><a href="#interface" class="" data-en="Visual editor">Editor visual</a><a href="#revisao" class="" data-en="Review">Revisão</a><a href="#custos" class="" data-en="Metrics">Métricas</a><a href="#privacidade" class="" data-en="Privacy">Privacidade</a><a href="#baixar" class="" data-en="Download">Download</a><a href="#faq" class="" data-en="FAQ">FAQ</a></div>
+    <div id="mobile-menu" popover><a href="#produto" class="" data-en="Product">Produto</a><a href="#fluxo" class="" data-en="How it works">Como funciona</a><a href="#comparar" class="" data-en="Use cases">Casos de uso</a><a href="#bots" class="" data-en="Bots">Bots</a><a href="#cli">CLI</a><a href="#interface" class="" data-en="Visual editor">Editor visual</a><a href="#revisao" class="" data-en="Review">Revisão</a><a href="#custos" class="" data-en="Metrics">Métricas</a><a href="#privacidade" class="" data-en="Privacy">Privacidade</a><a href="#baixar" class="" data-en="Download">Download</a><a href="#faq" class="" data-en="FAQ">FAQ</a></div>
     <main>
       <section class="hero">
         <div class="masthead">
@@ -1622,7 +1622,7 @@
             </div>
             <h1 id="hero-title" data-en="From backlog">Do backlog <span data-en="to production.">à produção.</span></h1>
 
-            <p data-en="Run Claude Code, Codex and other agents in parallel. Assign tasks, track tests and decide what to merge in one app.">Coordene Claude Code, Codex e outros agentes em paralelo. Distribua tarefas, acompanhe os testes e decida o que entra no merge em um só app.</p>
+            <p data-en="Run coding agents in parallel. Spot conflicts between sessions, check test results and decide what to merge.">Coordene agentes de código em paralelo. Detecte conflitos entre sessões, confira os testes e decida o que entra no merge.</p>
             <div class="actions">
               <a class="btn" id="get-bosun" href="#baixar"><span data-en="Download Bosun">Baixar o Bosun</span><svg class="ic" aria-hidden="true"><use href="#download-icon"/></svg></a>
               <a class="watch" href="#produto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/></svg><span data-en="Watch demo">Ver demonstração</span></a>
@@ -1702,6 +1702,7 @@
             Jira</span
           >
         </div>
+        <p class="more-integrations" data-en="You can also track pull requests from Bitbucket Cloud and Gitea and merge requests from GitLab.">Acompanhe também os merge requests do GitLab e os pull requests do Bitbucket Cloud e do Gitea.</p>
         <div id="moreList" hidden>
           <div class="tag" data-en="16 SUPPORTED AGENTS">16 AGENTES COMPATÍVEIS</div>
           <div class="directory">
@@ -1777,9 +1778,9 @@
             ><span><i>G</i> Grok</span><span><i>K</i> Kilo Code</span>
           </div>
           <p
-            data-en="Keep your existing CLIs and subscriptions. Choose an agent for each session or run the same agent in several sessions at once."
+            data-en="Use your existing CLIs and subscriptions. Run the same agent in several sessions or switch agents mid-task. Available features vary by provider."
           >
-            Use as CLIs e assinaturas que você já tem. Escolha um agente por sessão e abra várias sessões com o mesmo agente.
+            Use as CLIs e assinaturas que você já tem. Abra várias sessões com o mesmo agente ou troque de agente durante a tarefa. Os recursos variam conforme o provedor.
           </p>
         </div>
       </section>
@@ -1809,6 +1810,23 @@
           </div>
         </div>
         <dialog id="enlarge" aria-label="Captura do aplicativo" data-label-en="App screenshot"><img alt="" /><button aria-label="Fechar" data-label-en="Close">×</button></dialog>
+        <div class="session-tools">
+          <article>
+            <h3 data-en="Switch agents"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4M20 7l-4 4M4 17l4-4"/></svg>Troca de agente</h3>
+            <p data-en="Let one agent investigate a bug and another fix it in the same worktree. Preview the context before you switch.">Peça a um agente para investigar um erro e a outro para corrigi-lo no mesmo worktree. Confira o contexto antes da troca.</p>
+            <a class="m-link" href="multi-agent/#troca" data-en="Switch mid-task →">Trocar na mesma sessão →</a>
+          </article>
+          <article>
+            <h3 data-en="Conflict Radar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.7 9.6A10 10 0 1 1 14.4 2.3M17.7 10a6 6 0 1 1-3.8-3.7M12 12l9-9"/><circle cx="12" cy="12" r="1"/></svg>Radar de conflitos</h3>
+            <p data-en="See when two sessions touch the same file. Compare their changes and notify the agent before merging.">Veja quando duas sessões alteram o mesmo arquivo. Compare as mudanças e avise o agente responsável antes do merge.</p>
+            <a class="m-link" href="git-worktrees/#radar" data-en="Check for conflicts →">Verificar conflitos →</a>
+          </article>
+          <article>
+            <h3 data-en="Code checkpoints"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></svg>Checkpoints de código</h3>
+            <p data-en="Compare the current code with an earlier version. Restore individual files or fork the session to try a different approach.">Compare o código com uma versão anterior. Restaure arquivos específicos ou bifurque a sessão para testar outra solução.</p>
+            <a class="m-link" href="git-worktrees/#checkpoints" data-en="Restore files →">Restaurar arquivos →</a>
+          </article>
+        </div>
       </section>
 
 
@@ -1847,9 +1865,9 @@
 <thead><tr><th data-en="Step">Etapa</th><th data-en="Separate CLIs">Com CLIs separadas</th><th data-en="With Bosun"><img src="assets/icon.png" width="19" height="19" alt="">Com o Bosun</th></tr></thead>
 <tbody>
 <tr><th data-en="Context">Contexto</th><td data-en="Copy the ticket into each conversation.">Copiar o ticket para cada conversa.</td><td data-en="Start a session directly from the ticket.">Iniciar uma sessão a partir do ticket.</td></tr>
-<tr><th data-en="Execution">Execução</th><td data-en="Prepare a folder or branch for each agent.">Preparar uma pasta ou branch por agente.</td><td data-en="Work in a dedicated worktree created for each session.">Trabalhar em um worktree criado para cada sessão.</td></tr>
+<tr><th data-en="Execution">Execução</th><td data-en="Prepare a folder or branch for each agent.">Preparar uma pasta ou branch por agente.</td><td data-en="Work in the repository folder or create an isolated worktree.">Trabalhar na pasta do repositório ou criar um worktree isolado.</td></tr>
 <tr><th data-en="Supervision">Supervisão</th><td data-en="Switch terminals to find out who needs help.">Alternar entre terminais para ver quem precisa de ajuda.</td><td data-en="See which agents need your input in one place.">Ver quais agentes aguardam sua decisão no mesmo painel.</td></tr>
-<tr><th data-en="Review">Revisão</th><td data-en="Copy CI errors back into the terminal.">Copiar os erros do CI de volta para o terminal.</td><td data-en="Send failures and comments to the agent from the PR.">Enviar falhas e comentários ao agente pelo próprio PR.</td></tr>
+<tr><th data-en="Review">Revisão</th><td data-en="Copy CI errors back into the terminal.">Copiar os erros da CI de volta para o terminal.</td><td data-en="Send PR feedback to the agent or enable automatic fixes for selected GitHub Actions checks.">Enviar feedback do PR ao agente ou ativar correções automáticas para verificações específicas do GitHub Actions.</td></tr>
 <tr><th data-en="Usage">Consumo</th><td data-en="Check usage across different accounts.">Consultar o uso em diferentes contas.</td><td data-en="Track estimated costs by session, task and PR.">Acompanhar o custo estimado por sessão, tarefa e PR.</td></tr>
 </tbody>
 </table></details>
@@ -1893,14 +1911,28 @@
 </div>
 </section>
 
+      <section class="wrap cli" id="cli" aria-labelledby="cli-title">
+        <div>
+          <div class="tag">BOSUN CLI</div>
+          <h2 id="cli-title" data-en="Work from your terminal.">Use o Bosun pelo terminal.</h2>
+          <p data-en="Find a task, start an agent session and track its progress. You can also run a bot from GitHub Actions.">Consulte tarefas, inicie uma sessão com um agente e acompanhe o progresso. Você também pode acionar um bot pelo GitHub Actions.</p>
+          <a href="docs/#cli" class="m-link" data-en="Install and configure the CLI →">Instalar e configurar a CLI →</a>
+        </div>
+        <div class="cli-example">
+          <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Terminal</div>
+          <code>npm install -g @bosun-app/cli</code>
+          <code>bosun help</code>
+        </div>
+      </section>
+
       <section id="interface" class="feature wrap">
         <div>
-          <div class="tag" data-en="VISUAL EDITOR">EDITOR VISUAL</div>
+          <div class="tag" data-en="BROWSER AND VISUAL EDITOR">NAVEGADOR E EDITOR VISUAL</div>
           <h2 data-en="Your agent makes it."><span data-en="Point to a change.">Aponte na tela.</span> O agente ajusta.</h2>
           <p
-            data-en="Edit text, colors and spacing in the Bosun browser, or draw on the page to show your agent what needs to change."
+            data-en="Watch the agent test a form live. Take control and keep chatting while automation is paused. In the visual editor, adjust text, colors and spacing or draw on the page."
           >
-            Ajuste o texto, as cores e o espaçamento no navegador do Bosun ou desenhe na página para mostrar ao agente o que mudar.
+            Acompanhe ao vivo enquanto o agente testa um formulário. Assuma o controle e converse com ele durante a pausa. No editor visual, ajuste textos, cores e espaçamentos ou desenhe na página.
           </p>
           <div class="try" data-en="Try it in the demo">Experimente no exemplo</div>
           <div id="guide" aria-live="polite" hidden></div>
@@ -2040,26 +2072,27 @@
               ><small>DEMO · CHECKOUT</small>
             </div>
             <div id="checks" aria-live="polite"></div>
-            <button class="demoBtn" id="feedback" data-en="Send feedback to agent">
-              Enviar feedback ao agente <svg class="ic"><use href="#arrow" /></svg>
+            <button class="demoBtn" id="feedback" data-en="Simulate CI Auto-fix">
+              Simular CI Auto-fix <svg class="ic"><use href="#arrow" /></svg>
             </button>
           </div>
           <div>
             <div class="tag" data-en="CI AND CODE REVIEW">CI E REVISÃO DE CÓDIGO</div>
-            <h2 data-en="Send the error to your agent.">
-              <span data-en="CI failed?">A CI falhou?</span> Envie o erro ao&nbsp;agente.
+            <h2 data-en="Decide what gets fixed.">
+              <span data-en="CI failed?">A CI falhou?</span> Escolha o que corrigir.
             </h2>
             <p
-              data-en="Send CI failures and review comments to the agent that made the change in one click. It already has the PR context. Track the fix and check the tests before merging."
+              data-en="Use Quality Gates to set required checks and inspect test output for each task. When a GitHub Actions check fails, send feedback or let CI Auto-fix push fixes to the PR branch. You choose the checks and retry limit."
             >
-              Com um clique, envie as falhas da CI e os comentários de revisão ao agente que fez a alteração. Ele já tem o
-              contexto do PR. Acompanhe a correção e confira os testes antes do merge.
+              Defina os testes obrigatórios em Quality Gates e confira os resultados por tarefa. Se um teste falhar no GitHub Actions, envie o erro ao agente ou autorize o CI Auto-fix a publicar correções na branch do PR. Você limita as tentativas.
             </p>
             <div id="review-cta" hidden><a href="#baixar" class="m-link" data-en="Try it on my project →">Usar no meu projeto →</a></div>
-            <div class="control" id="review">
-              <button aria-pressed="true" data-en="CI failure">Falha na CI</button
-              ><button aria-pressed="false" data-en="AI review">Revisão com IA</button>
+            <div class="control" id="review" role="group" aria-label="Exemplos de revisão" data-label-en="Review examples">
+              <button aria-pressed="true" data-mode="auto">CI Auto-fix</button>
+              <button aria-pressed="false" data-mode="manual">Feedback</button>
+              <button aria-pressed="false" data-mode="review" data-en="AI review">Revisão com IA</button>
             </div>
+            <a class="m-link checks-guide" href="ai-code-review/" data-en="Set up checks and fixes →">Configurar verificações e correções →</a>
           </div>
         </div>
       </section>
@@ -2094,9 +2127,10 @@
         <div class="wrap feature">
           <div>
             <div class="tag" data-en="PRIVACY">PRIVACIDADE</div>
-            <h2  data-en="Your session history stays on your device.">Seu histórico de sessões fica na sua máquina.</h2>
-            <p  data-en="Bosun runs on your computer. The local database stores sessions, and system secure storage protects installation secrets.">O Bosun roda no seu computador. O banco local guarda as sessões e o armazenamento seguro do sistema protege os segredos da instalação.</p>
-            <p  data-en="Your CLIs may send code and context to AI providers. Check each agent’s settings before using a private project.">Suas CLIs podem enviar código e contexto aos provedores de IA. Confira as configurações de cada agente antes de usar um projeto privado.</p>
+            <h2 data-en="Local by default.">Local por padrão.</h2>
+            <p data-en="On your computer, Bosun stores session history in a local database and backs it up automatically. Your operating system’s secure storage protects installation secrets.">No seu computador, o Bosun guarda o histórico de sessões em um banco local e faz backups automáticos. O armazenamento seguro do sistema protege os segredos da instalação.</p>
+            <p data-en="If you use the experimental SSH option, remote session data stays on your server. In either mode, your CLIs may send code and context to AI providers.">Se você usar a opção experimental de SSH, os dados das sessões remotas ficam no seu servidor. Nos dois modos, as CLIs podem enviar código e contexto aos provedores de IA.</p>
+            <a class="m-link" href="docs/#backups" data-en="Review and restore backups →">Conferir e restaurar backups →</a>
           </div>
           <div class="m-map">
             <div class="m-machine"><strong><img src="assets/icon.png" width="32" height="32" alt=""/> <span  data-en="Your computer">Seu computador</span></strong>
@@ -2110,7 +2144,7 @@
       </section>
       <section class="end" id="baixar">
         <h2 id="dl-title" data-en="Download Bosun">Baixe o Bosun</h2>
-        <p data-en="Create a project, add a repository and start your first session.">Crie um projeto, adicione um repositório e abra sua primeira sessão.</p>
+        <p data-en="Open a chat at the root of your repository or start a session in an isolated worktree.">Abra uma conversa na raiz do repositório ou inicie uma sessão em um worktree isolado.</p>
         <div id="download" class="installers">
           <div class="m-choices" role="group" aria-label="Sistema operacional" data-label-en="Operating system" hidden>
             <button type="button" aria-controls="dl-mac">
@@ -2158,16 +2192,14 @@
         <h2 id="facts" data-en="Frequently asked questions.">Perguntas frequentes.</h2>
         <div>
 <details><summary  data-en="Can I try it without installing?">Posso testar sem instalar?</summary><p  data-en="Yes. Try the visual editor or send feedback on a failed test. These examples use sample data and leave your repositories untouched.">Sim. Experimente o editor visual ou envie feedback sobre um teste que falhou. As simulações usam dados de exemplo e não alteram seus repositórios.</p></details>
-<details><summary  data-en="What do I need to get started?">O que preciso para começar?</summary><p  data-en="To work on code, set up Git, a repository and a supported CLI. Jira and Linear are optional.">Para trabalhar em código, tenha Git, um repositório e uma CLI compatível configurada. Jira e Linear são opcionais.</p></details>
+          <details>
+            <summary data-en="What do I need to get started?">O que preciso para começar?</summary>
+            <p data-en="Install Git and sign in to a supported agent CLI. Open an existing repository or initialize Git in a folder. The Bosun CLI, Jira and Linear are optional.">Instale o Git e faça login na CLI de um agente compatível. Abra um repositório ou inicialize o Git em uma pasta. A CLI do Bosun, o Jira e o Linear são opcionais.</p>
+          </details>
 <details><summary  data-en="How is agent usage billed?">Como funciona a cobrança dos agentes?</summary><p  data-en="Each provider bills the account used by its CLI. Check your plan and limits with your provider. Dashboard estimates are not invoices.">Cada provedor cobra de acordo com a conta que você usa na CLI. Confira a assinatura e os limites no provedor. As estimativas do painel não são uma fatura.</p></details>
           <details>
-            <summary data-en="Do I need to switch agents?">Preciso trocar de agente?</summary>
-            <p
-              data-en="Bosun uses the command-line tools already on your machine with your existing accounts and subscriptions. Choose an agent for each session."
-            >
-              O Bosun usa as ferramentas de linha de comando já instaladas na sua máquina, com os seus logins e assinaturas. Você
-              escolhe o agente de cada sessão.
-            </p>
+            <summary data-en="Can I switch agents mid-task?">Posso trocar de agente durante a tarefa?</summary>
+            <p data-en="Yes. In a supported session, switch agents, accounts or models while keeping the task and worktree. Check the preview to see which messages the next agent will receive. Long conversations may be shortened.">Sim. Nas sessões compatíveis, troque de agente, conta ou modelo mantendo a tarefa e o worktree. A prévia mostra quais mensagens o próximo agente vai receber. Conversas longas podem ser resumidas.</p>
           </details>
           <details>
             <summary data-en="How do I keep tasks separate?">Como evito que uma tarefa interfira na outra?</summary>
@@ -2181,11 +2213,14 @@
           <details>
             <summary data-en="Where is my code processed?">Onde meu código é processado?</summary>
             <p
-              data-en="The app, database, and worktrees stay on your computer. Agents may send code and context to AI providers based on each tool’s settings."
+              data-en="By default, sessions run on your computer. If your account has experimental SSH access and you choose a remote environment, the session runs on your server and its data stays there. In either case, agents may send code and context to AI providers."
             >
-              O app, o banco de dados e os worktrees ficam no computador. Os agentes podem enviar código e contexto aos provedores
-              de IA conforme a configuração de cada ferramenta.
+              Por padrão, as sessões rodam no seu computador. Se sua conta tiver acesso experimental ao SSH e você escolher um ambiente remoto, a sessão roda no seu servidor e os dados dela ficam lá. Nos dois casos, os agentes podem enviar código e contexto aos provedores de IA.
             </p>
+          </details>
+          <details>
+            <summary data-en="Can I customize the app’s appearance?">Posso personalizar a aparência do app?</summary>
+            <p data-en="Use Bosun Studio to preview colors and fonts, import colors from a VS Code theme and share your theme as JSON.">No Bosun Studio, veja uma prévia das cores e fontes, importe cores de um tema do VS Code e compartilhe seu tema em JSON.</p>
           </details>
           <details id="limites">
             <summary data-en="How does Bosun estimate costs?">Como o Bosun estima os custos?</summary>
@@ -2208,7 +2243,7 @@
         </div>
       </section>
     </main>
-<footer class="wrap"><div><a class="brand" href="#inicio"><img src="assets/icon.png" width="30" height="30" alt=""/>bosun<b>_</b></a></div><div><strong  data-en="Product">Produto</strong><a href="#produto" class="" data-en="Demo">Demonstração</a><a href="#privacidade" class="" data-en="Privacy">Privacidade</a><a href="#baixar" class="" data-en="Download">Download</a></div><div><strong  data-en="Agents">Agentes</strong><a href="claude-code/" class="" data-en="Claude Code">Claude Code</a><a href="codex/" class="" data-en="Codex">Codex</a><a href="multi-agent/" class="" data-en="Multiple agents">Múltiplos agentes</a><a href="automations/" class="" data-en="Automations">Automações</a></div><div><strong  data-en="Resources">Recursos</strong><a href="git-worktrees/" class="" data-en="Git worktrees">Git worktrees</a><a href="ai-code-review/" class="" data-en="AI code review">Revisão com IA</a><a href="docs/" class="" data-en="Installation guide">Guia de instalação</a><a href="changelog/" class="" data-en="Release notes">Histórico de versões</a></div><a href="#inicio" class="" data-en="Back to top ↑">Voltar ao topo ↑</a></footer>
+<footer class="wrap"><div><a class="brand" href="#inicio"><img src="assets/icon.png" width="30" height="30" alt=""/>bosun<b>_</b></a></div><div><strong  data-en="Product">Produto</strong><a href="#produto" class="" data-en="Demo">Demonstração</a><a href="#cli">Bosun CLI</a><a href="#privacidade" class="" data-en="Privacy">Privacidade</a><a href="#baixar" class="" data-en="Download">Download</a></div><div><strong  data-en="Agents">Agentes</strong><a href="claude-code/" class="" data-en="Claude Code">Claude Code</a><a href="codex/" class="" data-en="Codex">Codex</a><a href="multi-agent/" class="" data-en="Multiple agents">Múltiplos agentes</a><a href="automations/" class="" data-en="Automations">Automações</a></div><div><strong  data-en="Resources">Recursos</strong><a href="git-worktrees/" class="" data-en="Git worktrees">Git worktrees</a><a href="ai-code-review/" class="" data-en="AI code review">Revisão com IA</a><a href="docs/" class="" data-en="Installation guide">Guia de instalação</a><a href="changelog/" class="" data-en="Release notes">Histórico de versões</a></div><a href="#inicio" class="" data-en="Back to top ↑">Voltar ao topo ↑</a></footer>
     <script>
       function language() {
         const query = new URL(location.href).searchParams.get("lang");
@@ -2766,11 +2801,13 @@
         new ResizeObserver(renderInk).observe(canvas);
         sample();
       }
-      let mode = 0,
+      let mode = "auto",
         phase = 0,
         timer;
       function ci() {
-        const steps = mode
+        const review = mode === "review";
+        const auto = mode === "auto";
+        const steps = review
           ? [
               translate("Revisão com IA", "AI review"),
               translate("Sugestão preparada", "Suggestion ready"),
@@ -2778,10 +2815,10 @@
             ]
           : [
               translate("1 teste falhou", "1 test failed"),
-              translate("Correção em andamento", "Fix in progress"),
+              auto ? translate("Tentativa 1 de 2", "Attempt 1 of 2") : translate("Correção em andamento", "Fix in progress"),
               translate("3 verificações aprovadas", "3 checks passed"),
             ];
-        const logs = mode
+        const logs = review
           ? [
               translate(
                 "O teste procura “Pagar”, mas o botão agora se chama “Finalizar compra”.",
@@ -2798,10 +2835,9 @@
             ]
           : [
               translate("Esperado “Pagar” · Encontrado “Finalizar compra”", "Expected “Pay” · Found “Place order”"),
-              translate(
-                "O agente recebeu a falha e o comentário do PR. Atualizando o teste e verificando a suíte…",
-                "The agent received the failure and PR comment. Updating the test and running the suite…",
-              ),
+              auto
+                ? translate("O agente atualizou o teste e enviou a correção para a branch do PR. Aguardando o GitHub Actions…", "The agent updated the test and pushed the fix to the PR branch. Waiting for GitHub Actions…")
+                : translate("O agente recebeu a falha e o comentário do PR. Atualizando o teste e verificando a suíte…", "The agent received the failure and PR comment. Updating the test and running the suite…"),
               translate(
                 "O teste agora procura “Finalizar compra”. Todos os 24 testes passaram.",
                 "The test now looks for “Place order”. All 24 tests passed.",
@@ -2815,7 +2851,7 @@
           '">' +
           steps[phase] +
           "</h3>" +
-          (mode
+          (review
             ? ""
             : '<div class="checklist">' +
               ["Lint", translate("Testes", "Tests"), "Build"]
@@ -2833,35 +2869,37 @@
               "</div>") +
           '<div class="ciLog"><code>Checkout.test.tsx · 18</code><div id="message"></div></div>';
         $("#message").textContent = logs[phase];
-        if (mode && phase === 1) {
+        if (review && phase === 1) {
           const t = document.createElement("textarea");
           t.setAttribute("aria-label", translate("Editar comentário de revisão", "Edit review comment"));
           t.value = translate("Atualize o teste para buscar “Finalizar compra”.", "Update the test to look for “Place order”.");
           c.append(t);
         }
-        if (!mode && phase === 0)
+        if (!review && phase === 0)
           c.insertAdjacentHTML(
             "beforeend",
             '<div class="note">' +
-              translate("Revisão · “Atualize também o teste do botão.”", "Review · “Please update the button test too.”") +
+              (auto
+                ? translate("CI Auto-fix · Só testes · Até 2 tentativas por PR", "CI Auto-fix · Tests only · Up to 2 attempts per PR")
+                : translate("Revisão · “Atualize também o teste do botão.”", "Review · “Please update the button test too.”")) +
               "</div>",
           );
-        if (!mode && phase === 2)
+        if (!review && phase === 2)
           c.insertAdjacentHTML(
             "beforeend",
             '<div class="note">✓ ' + translate("Correção pronta para revisão", "Fix ready for review") + "</div>",
           );
         $("#review-cta").hidden = phase !== 2;
-        btn.disabled = !mode && phase === 1;
+        btn.disabled = !review && phase === 1;
         btn.textContent = (
-          mode
+          review
             ? [
                 translate("Editar sugestão", "Edit suggestion"),
                 translate("Concluir revisão", "Finish review"),
                 translate("Repetir exemplo", "Try again"),
               ]
             : [
-                translate("Enviar feedback ao agente", "Send feedback to agent"),
+                auto ? translate("Simular CI Auto-fix", "Simulate CI Auto-fix") : translate("Enviar feedback ao agente", "Send feedback to agent"),
                 translate("Executando testes…", "Running tests…"),
                 translate("Simular outra vez", "Try again"),
               ]
@@ -2874,7 +2912,7 @@
         ci();
         if (edited)
           $("#message").textContent = "“" + edited + translate("” — prévia local, sem publicação.", "” — local preview only.");
-        if (!mode && phase === 1)
+        if (mode !== "review" && phase === 1)
           timer = setTimeout(() => {
             phase = 2;
             ci();
@@ -2882,7 +2920,7 @@
       };
       group("#review", (i) => {
         clearTimeout(timer);
-        mode = i;
+        mode = $("#review").children[i].dataset.mode;
         phase = 0;
         ci();
       });
@@ -3049,7 +3087,7 @@ for (const el of document.querySelectorAll('[data-bot]')) {
           {
             label:t("Agente","Agent"), key:"agent", part:"chat",
             title:t("Delegar a correção","Delegate the fix"),
-            text:t("O agente trabalha em uma cópia isolada do repositório. Acompanhe o plano e confira o resultado dos testes.","The agent works in an isolated worktree. Follow the plan and check the test results."),
+            text:t("Para corrigir o login enquanto outra tarefa avança, escolha um worktree isolado. O agente reproduz o erro e testa a correção.","Choose an isolated worktree to fix sign-in while another task is underway. The agent reproduces the bug and tests the fix."),
             head:t("Sessão","Session"), ref:"AUTH-01",
             body:row(claude+'<span class="ref">fix/auth-01</span>',"session")+
               [t("Reproduzir a expiração da sessão","Reproduce the expired session"),t("Preservar o caminho de volta","Preserve the return path"),t("Executar os testes","Run the tests")].map((task,i)=>
@@ -3084,7 +3122,7 @@ for (const el of document.querySelectorAll('[data-bot]')) {
           {
             label:"Merge", key:"merge", part:"checks",
             title:t("Tudo pronto para o merge","Ready to merge"),
-            text:t("A revisão foi aprovada e todas as verificações passaram. Você decide quando integrar a correção à branch principal.","The review is approved and all checks passed. You decide when to merge the fix into the main branch."),
+            text:t("A revisão foi aprovada. Confira em Quality Gates se os testes, o lint e o build passaram antes de integrar a correção.","The review is approved. Check the test, lint and build results in Quality Gates before merging the fix."),
             head:t("Verificações","Checks"), ref:"#2001",
             body:route+graph+'<span class="checks">'+["Lint",t("Testes","Tests"),"Build"].map((name,i)=>
               `<span>${reveal(.7+i*.85,icon("check"),"success")}${name}<small>${["8s","1m 42s","24s"][i]}</small></span>`).join("")+'</span>',
@@ -3169,6 +3207,6 @@ for (const el of document.querySelectorAll('[data-bot]')) {
         modal.onclick = () => modal.close();
       }
     </script>
-  <script src="assets/site.js?v=0.5.14" defer></script>
+  <script src="assets/site.js?v=sessions" defer></script>
   </body>
 </html>

@@ -25,7 +25,7 @@
     const hash = section ? "#"+section.id : "";
     if (previous===hash) return;
     previous=hash;
-    const desktop = {"#comparar":"#fluxo","#revisao":"#interface","#privacidade":"#custos"};
+    const desktop = {"#comparar":"#fluxo","#privacidade":"#custos"};
     for(const a of document.querySelectorAll("header nav a,#mobile-menu a")) {
       if(a.hash===(a.closest("nav") ? desktop[hash] || hash : hash)) a.setAttribute("aria-current","location");
       else a.removeAttribute("aria-current");
@@ -53,10 +53,10 @@
   }, Math.max(0, platform));
   const profiles = [
     [t("Corrija um bug enquanto desenvolve uma funcionalidade.","A bug fix and a feature in parallel."),
-     t("Um agente corrige o login enquanto outro implementa a busca. Cada um trabalha em seu próprio worktree. Revise os dois diffs na mesma janela.","Let one agent fix sign-in while another builds search. Use separate worktrees and review both diffs in one window."),
+     t("Um agente corrige o login enquanto outro implementa a busca. Use worktrees separados e consulte o Radar de conflitos para ver se os dois editaram o mesmo arquivo.","Let one agent fix sign-in while another builds search. Use separate worktrees and check Conflict Radar to see if they edited the same file."),
      "acme / web",["fix/login","feat/search","test/checkout"],"git-worktrees/",t("Separar tarefas com Git","Separate tasks with Git")],
     [t("Veja onde o time precisa de você.","See where your team needs you."),
-     t("Encontre a revisão que bloqueia o merge, devolva o erro da CI ao agente e confira quais PRs já podem avançar.","Find the review blocking a merge, return the CI failure to the agent and check which PRs are ready to move forward."),
+     t("Defina os testes obrigatórios em Quality Gates e consulte os resultados em cada tarefa. Se a CI falhar, escolha quais verificações o agente pode corrigir.","Set required tests in Quality Gates and check results on each task. If CI fails, choose which checks the agent can fix."),
      "acme / team",["PR #248 · checkout","PR #250 · auth","PR #251 · billing"],"#revisao",t("Testar a revisão","Try the review")],
     [t("Um espaço para cada cliente.","A workspace for each client."),
      t("Separe os repositórios por cliente. Confira o custo estimado das sessões antes de começar o próximo trabalho.","Keep each client’s repositories together. Check estimated session costs before taking on the next project."),
@@ -176,7 +176,7 @@
     preview.classList.toggle("is-wide",open);
     expand.setAttribute("aria-pressed",open);
     expand.textContent=open?t("Sair da tela cheia","Exit full screen"):t("Tela cheia","Full screen");
-    for(const el of document.querySelectorAll("header#top,footer.wrap,main>section,#bots,#interface>div:first-child"))el.inert=open;
+    for(const el of document.querySelectorAll("header#top,footer.wrap,main>section,.workbench>section:not(#interface),#interface>div:first-child"))el.inert=open;
     expand.focus({preventScroll:true});
   }
   expand.onclick=()=>setExpanded(!preview.classList.contains("is-wide"));
@@ -195,7 +195,7 @@
     else if(el.matches(".stages button,.vp-switch button,#profiles button,#case-mode button,#vp-expand")) signal("demo_click",el.closest("section")?.id||"produto");
   });
   // Propagar o idioma também quando o visitante usa ?lang= sem armazenamento local.
-  for(const a of document.querySelectorAll('a[href$="/"]:not(#case-link), .m-release a[href^="changelog/#"]')) {
+  for(const a of document.querySelectorAll('a[href$="/"]:not(#case-link), a[href*="/#"]')) {
     if (a.origin !== location.origin) continue;
     const slug = a.getAttribute("href").split("#")[0];
     const folder = location.pathname.endsWith("/bosun-teste.html") ? "site/" :
